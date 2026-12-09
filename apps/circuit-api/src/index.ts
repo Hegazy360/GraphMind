@@ -1,6 +1,6 @@
 /**
  * Circuit control plane (v1). A Hono app factory over an Executor — the API
- * surface spec'd in docs/plans/hosted-workflow-platform.md §3.6, minus the
+ * surface described in docs/circuit/USAGE.md, minus the
  * hosted-only parts (deployment bundles, MCP endpoint — M6+).
  *
  * Auth, in order of preference:

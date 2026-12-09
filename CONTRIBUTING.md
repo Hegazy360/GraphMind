@@ -113,8 +113,7 @@ The service side of the repo is a separate matter: GraphMind Circuit (durable
 workflows) and GraphMind Jack (your API as an MCP server) are dashboards with
 accounts, built to be hosted and running locally today. Their scope is in
 [`docs/circuit/USAGE.md`](./docs/circuit/USAGE.md),
-[`docs/jack/USAGE.md`](./docs/jack/USAGE.md) and the plans under
-[`docs/plans/`](./docs/plans/). Plans, quotas and payments are deliberately
+and [`docs/jack/USAGE.md`](./docs/jack/USAGE.md). Plans, quotas and payments are deliberately
 not built there either; `--no-signup` is the only knob on registration.
 
 By contributing you agree your work is licensed under the MIT License.

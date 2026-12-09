@@ -156,8 +156,8 @@ repository root on every push to `master`:
 
 - **Production** (`POSTGRES_URL` set): Supabase Postgres for every store and
   Supabase Auth for accounts. The build applies migrations first. The
-  environment variables are listed, with where each one lives, in
-  [docs/plans/one-deployment.md](./docs/plans/one-deployment.md#4-secrets-what-exists-where-it-lives-who-can-read-it).
+  environment variables are read in `apps/platform/src/hosted.ts` and
+  `apps/platform/scripts/build-vercel.mjs`.
   Never pull them to a laptop (`vercel env pull`): nothing local needs them.
 - **Previews** get no database variables and boot on SQLite in the instance's
   temp directory with the in-house accounts: the whole product, throwaway data.
@@ -191,7 +191,6 @@ A static page, no build step. What is in it:
   one random session id kept in `sessionStorage`. Stored as blobs under
   `events/<event>/<day>/`, so a week's funnel is a listing. Locally the platform
   logs and drops them.
-- The research and the reasoning behind the design: `docs/plans/homepage-redesign.md`.
 
 ## The homepage clips and screenshots
 

@@ -1,5 +1,5 @@
 /**
- * The M1/M2 invariants from docs/plans/hosted-workflow-platform.md, each as
+ * The engine's M1/M2 invariants, each as
  * a test: durability (memoized re-invocation, crash recovery via lease),
  * retries with visible attempts, gates (error-pause, breakpoints), the six
  * resume actions, timers, events, approvals, child runs, divergence.

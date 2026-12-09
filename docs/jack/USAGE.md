@@ -2,8 +2,7 @@
 
 Jack turns the HTTP API you already have into a hosted MCP server. This page
 covers what exists today (milestones M0–M5). For a complete worked example, see
-[`examples/jack-tasks`](../../examples/jack-tasks/README.md). The full design is in
-[`docs/plans/hosted-mcp-jack.md`](../plans/hosted-mcp-jack.md).
+[`examples/jack-tasks`](../../examples/jack-tasks/README.md).
 
 ```bash
 pnpm build:jack

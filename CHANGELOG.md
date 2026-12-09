@@ -62,8 +62,8 @@ to the debugger's; `graphmind skill all --install` writes all three to
 `.claude/skills/`. They teach a coding agent the hosted Circuit and Jack APIs
 (runs, fix-and-resume, approvals, deploy check; import, tool shaping, deploy,
 call log) with a personal token kept in `GRAPHMIND_TOKEN`. `graphmind skill`
-with no name is unchanged. Plan for what follows (cross-run behaviour trends
-and evidence-backed recommendations): `docs/plans/behavior-insights.md`.
+with no name is unchanged. Next up: cross-run behaviour trends and
+evidence-backed recommendations.
 
 ### Added — GraphMind Circuit (durable workflows)
 
@@ -184,7 +184,7 @@ Runs from a checkout today (`pnpm jack …`); the hosted service is not live.
 
 ### Changed — graphmind.ai, redesigned around doing, not reading
 
-The page was rebuilt from the research in `docs/plans/homepage-redesign.md`:
+The page was rebuilt:
 
 - **The visitor fixes an agent in the first screen.** The hero embeds the
   viewer's real fixture run (`/try/?fixture=1&tour=1&embed=1`): the graph

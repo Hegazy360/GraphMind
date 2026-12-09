@@ -25,5 +25,5 @@ Storage is behind the `JournalStore` interface: `SqliteJournalStore`
 (`node:sqlite`, zero native deps) for dev/tests/single-node; a Postgres
 implementation serves the hosted multi-worker service.
 
-See `docs/plans/hosted-workflow-platform.md` for the architecture and
+See `docs/circuit/USAGE.md` for how it is used and
 `examples/circuit-onboarding` for a runnable workflow.

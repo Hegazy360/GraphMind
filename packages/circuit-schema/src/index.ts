@@ -1,6 +1,6 @@
 /**
  * @graphmind-ai/circuit-schema — the data contract of GraphMind Circuit,
- * the hosted workflow service. See docs/plans/hosted-workflow-platform.md.
+ * the hosted workflow service. See docs/circuit/USAGE.md.
  */
 export { jsonValue, toJsonValue, NotJsonSerializableError, type JsonValue } from './json.js';
 export { parseDuration, InvalidDurationError, type Duration } from './duration.js';

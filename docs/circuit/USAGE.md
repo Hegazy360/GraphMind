@@ -469,8 +469,7 @@ and send `Authorization: Bearer <key>`. With `--accounts` (§3a) every
 
 ## 9. The road to the hosted version
 
-To make this a service users try on graphmind.ai, the remaining work (§4 of
-`docs/plans/hosted-workflow-platform.md`):
+To make this a service users try on graphmind.ai, the remaining work:
 
 1. ~~M5 dashboard~~ done.
 2. ~~M6 MCP connectors~~ done.

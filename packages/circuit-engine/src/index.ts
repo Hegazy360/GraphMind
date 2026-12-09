@@ -1,6 +1,6 @@
 /**
  * @graphmind-ai/circuit-engine — durable execution over a step journal.
- * See docs/plans/hosted-workflow-platform.md for the architecture.
+ * See docs/circuit/USAGE.md for how it is used.
  */
 export {
   Executor,
