@@ -1,6 +1,8 @@
-// Copy the homepage's third-party files out of node_modules into vendor/,
-// which is committed: the site is static (no build on deploy) and loads
-// nothing from a CDN. Re-run after bumping a version: `pnpm --filter web vendor`.
+// Copy the homepage's third-party files out of node_modules into vendor/, so
+// the site loads nothing from a CDN. The fonts are committed; the two GSAP files
+// are not (see .gitignore): the deploy build (apps/platform/scripts/build-vercel.mjs)
+// copies them from the installed package, and this script does the same for
+// local runs. Re-run after bumping a version: `pnpm --filter web vendor`.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -69,8 +69,8 @@ describe('the platform, with the homepage in front (local dev)', () => {
     expect(clip.headers.get('content-range')).toMatch(/^bytes 0-99\/\d+$/);
     expect((await clip.arrayBuffer()).byteLength).toBe(100);
     expect((await call('GET', '/media/debugger.webp')).type).toBe('image/webp');
-    // Vendored files and the viewer for /try (the hero's live demo), when built.
-    expect((await call('GET', '/vendor/gsap.min.js')).type).toContain('javascript');
+    // Vendored files (GSAP is copied in at build, so only the committed font is checked)
+    // and the viewer for /try (the hero's live demo), when built.
     expect((await call('GET', '/vendor/bricolage-grotesque-latin-wght.woff2')).type).toBe('font/woff2');
     expect((await call('GET', '/vendor/../package.json')).status).toBe(404);
     const tryPage = await call('GET', '/try/?fixture=1');

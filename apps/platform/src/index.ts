@@ -186,7 +186,7 @@ export function createPlatform(opts: PlatformOptions): Hono {
     app.get('/favicon.ico', (c) => c.redirect('/graphmind.png', 302));
     app.get('/', () => file(site, 'index.html'));
     app.get('/:name{[a-z0-9._-]+\\.(css|js|png|svg|txt|xml|gif)}', (c) => file(site, c.req.param('name'), { cacheable: true }));
-    // Vendored libraries and fonts (apps/web/vendor, copied by `pnpm --filter web vendor`).
+    // Vendored fonts, and GSAP once `pnpm --filter web vendor` has copied it (apps/web/vendor).
     app.get('/vendor/:name{[a-zA-Z0-9._-]+\\.(js|woff2|txt)}', (c) => file(`${site}/vendor`, c.req.param('name'), { cacheable: true }));
     // The homepage's funnel events are a Vercel function in production; locally, count and drop.
     app.post('/api/events', async (c) => {

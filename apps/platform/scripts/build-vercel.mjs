@@ -66,6 +66,13 @@ cpSync(web, join(out, 'static'), {
     return rel === '' || !WEB_SKIP.has(rel.split('/')[0]);
   },
 });
+// GSAP is not committed (it is third-party code under its own licence): the
+// deployment takes the unmodified files from the installed `gsap` package.
+for (const name of ['gsap.min.js', 'ScrollTrigger.min.js']) {
+  const from = join(web, 'node_modules', 'gsap', 'dist', name);
+  if (!existsSync(from)) throw new Error(`build-vercel: ${from} is missing (run pnpm install)`);
+  cpSync(from, join(out, 'static', 'vendor', name));
+}
 cpSync(docsDist, join(out, 'static', 'docs'), { recursive: true });
 cpSync(tryDist, join(out, 'static', 'try'), { recursive: true });
 

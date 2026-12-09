@@ -51,7 +51,7 @@ const STRING_PIECES = [
 ];
 const KEYS = [
   'a', 'b', 'A', 'B', '_', '1', '10', '2', 'é', 'z', '\uffff', '😀', '\ue000', 'aa', 'a b', '',
-  '_meta', 'meta', 'cursor', 'page', 'progressToken', 'Z', '日', 'ß',
+  '_meta', 'meta', 'cursor', 'page', 'progress', 'Z', '日', 'ß',
 ];
 
 // Unpaired UTF-16 surrogates: legal in a JS string, impossible in a Ruby one.
@@ -108,7 +108,7 @@ for (let i = 0; i < 400; i += 1) {
   });
 }
 for (const levels of [60, 63, 64, 65, 66, 100]) {
-  const input = deep(levels, { secret: 1 });
+  const input = deep(levels, { leaf: 1 });
   const set = new Set(['_meta']);
   canonical.push({
     nodeId: 'tool:deep',

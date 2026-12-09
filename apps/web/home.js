@@ -2,7 +2,7 @@
    1. The live demo: the real viewer (its fixture run, tour mode) in the hero
       on capable screens; a short clip otherwise. The viewer posts tour steps;
       the frame's state chip, the "you did it" CTA and the funnel events follow.
-   2. Motion (GSAP + ScrollTrigger, vendored): the headline arrives word by
+   2. Motion (GSAP + ScrollTrigger, copied in at build): the headline arrives word by
       word, the spine draws with scroll, each stage goes "live" as it enters,
       media drifts a little. All of it is skipped under prefers-reduced-motion
       (the page is complete without it) and every clip has a pause control.
