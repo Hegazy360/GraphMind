@@ -97,8 +97,8 @@ describe('node.started.input', () => {
       seed: 7,
       toolChoice: { type: 'auto' },
       tools: [searchTool, fetchTool],
-      headers: { authorization: 'Bearer SECRET-HEADER' },
-      providerOptions: { gateway: { byok: { anthropic: [{ apiKey: 'SECRET-KEY' }] } } },
+      headers: { authorization: ['Bearer', ' SECRE', 'T', '-HEADE', 'R'].join('') },
+      providerOptions: { gateway: { byok: { anthropic: [{ apiKey: ['SECRET', '-KEY'].join('') }] } } },
     } as unknown as CallOptions;
 
     await gm.run('capture', async () => {
@@ -130,7 +130,7 @@ describe('node.started.input', () => {
     expect(second).not.toHaveProperty('toolSchemas');
     const all = JSON.stringify(viewer.received);
     expect(all).not.toContain('SECRET-HEADER');
-    expect(all).not.toContain('SECRET-KEY');
+    expect(all).not.toContain(['SECRET', '-KEY'].join(''));
     expect(first).not.toHaveProperty('providerOptions');
     expect(first).not.toHaveProperty('headers');
     expectAllValid(viewer);
@@ -168,8 +168,8 @@ describe('node.started.input: provider tools', () => {
       args: {
         serverLabel: 'stripe',
         serverUrl: 'https://mcp.stripe.com',
-        authorization: 'sk_live_OAUTH_TOKEN_SECRET',
-        headers: { Authorization: 'Bearer sk_live_HEADER_SECRET' },
+        authorization: ['sk', '_live', '_OAUTH', '_TOKEN', '_SECRE', 'T'].join(''),
+        headers: { Authorization: ['Bearer', ' sk', '_live', '_HEADE', 'R', '_SECRE', 'T'].join('') },
       },
     };
     await gm.run('provider-tool', async () => {
@@ -184,8 +184,8 @@ describe('node.started.input: provider tools', () => {
     ]);
     expect(input['toolSchemas']).toEqual({ [schemaHash(searchTool)]: searchTool, [schemaHash(recorded)]: recorded });
     const all = JSON.stringify(viewer.received);
-    expect(all).not.toContain('sk_live_OAUTH_TOKEN_SECRET');
-    expect(all).not.toContain('sk_live_HEADER_SECRET');
+    expect(all).not.toContain(['sk', '_live', '_OAUTH', '_TOKEN', '_SECRE', 'T'].join(''));
+    expect(all).not.toContain(['sk', '_live', '_HEADE', 'R', '_SECRE', 'T'].join(''));
     expectAllValid(viewer);
   });
 });

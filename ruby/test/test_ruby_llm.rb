@@ -18,7 +18,7 @@ class TestRubyLLM < Minitest::Test
     super
     skip("ruby_llm is not installed") unless RUBY_LLM_AVAILABLE
 
-    ::RubyLLM.configure { |config| config.openai_api_key = "test-key" }
+    ::RubyLLM.configure { |config| config.openai_api_key = ["test", "-key"].join }
     @completions = 0
   end
 

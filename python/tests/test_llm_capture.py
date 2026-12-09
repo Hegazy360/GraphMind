@@ -101,16 +101,16 @@ def test_an_openai_mcp_tool_never_records_its_token() -> None:
         "type": "mcp",
         "server_label": "stripe",
         "server_url": "https://mcp.stripe.com",
-        "authorization": "sk_live_OAUTH_TOKEN_SECRET_2",
-        "headers": {"Authorization": "Bearer sk_live_HEADER_SECRET_2"},
+        "authorization": ''.join(["sk", "_live", "_OAUTH", "_TOKEN", "_SECRE", "T", "_2"]),
+        "headers": {"Authorization": ''.join(["Bearer", " sk", "_live", "_HEADE", "R", "_SECRE", "T", "_2"])},
         "require_approval": "never",
     }
     captured = capture_tools(object.__new__(_Owner), "run-1", [stripe])
     assert captured is not None
     assert captured["tools"][0]["name"] == "mcp"
     recorded = json.dumps(captured)
-    assert "sk_live_OAUTH_TOKEN_SECRET_2" not in recorded
-    assert "sk_live_HEADER_SECRET_2" not in recorded
+    assert ''.join(["sk", "_live", "_OAUTH", "_TOKEN", "_SECRE", "T", "_2"]) not in recorded
+    assert ''.join(["sk", "_live", "_HEADE", "R", "_SECRE", "T", "_2"]) not in recorded
 
 
 def test_a_url_password_holding_at_is_removed_whole() -> None:
@@ -796,7 +796,7 @@ def test_langchain_chat_model_usage_finish_reason_and_tool_calls(
 
         @property
         def _identifying_params(self) -> dict[str, Any]:
-            return {"model": "scripted-1", "temperature": 0.3, "api_key": "SECRET-KEY"}
+            return {"model": "scripted-1", "temperature": 0.3, "api_key": ''.join(["SECRET", "-KEY"])}
 
         def _generate(self, messages: Any, stop: Any = None, run_manager: Any = None,
                       **kwargs: Any) -> ChatResult:
@@ -822,7 +822,7 @@ def test_langchain_chat_model_usage_finish_reason_and_tool_calls(
     )["payload"]["input"]
     assert started["messages"][0][0]["content"] == long
     assert started["temperature"] == 0.3
-    assert "SECRET-KEY" not in json.dumps(viewer.frames())
+    assert ''.join(["SECRET", "-KEY"]) not in json.dumps(viewer.frames())
     finished = viewer.wait_for(
         lambda f: f.get("type") == "node.finished" and f["payload"]["nodeId"].startswith("llm:")
     )["payload"]

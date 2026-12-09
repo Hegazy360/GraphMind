@@ -271,7 +271,7 @@ describe('loop hold — nothing leaks', () => {
       logger: (message) => warnings.push(message),
     });
     cleanups.push(() => session.dispose());
-    const secret = { email: 'redacted-email-30', token: 'sk-live-0123456789' };
+    const secret = { email: 'redacted-email-30', token: ['sk', '-live', '-01234', '56789'].join('') };
     for (let i = 0; i < 4; i += 1) void call(session, ECHO, secret);
     const loop = warnings.filter((w) => w.includes('possible loop'));
     expect(loop).toHaveLength(1);

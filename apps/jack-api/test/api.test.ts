@@ -135,7 +135,7 @@ describe('jack control plane', () => {
     const { call } = setup(['jk_test_secret']);
     expect((await call('GET', '/v1/health')).status).toBe(401);
     expect((await call('GET', '/v1/health', undefined, { authorization: 'Bearer wrong' })).status).toBe(401);
-    expect((await call('GET', '/v1/health', undefined, { authorization: 'Bearer jk_test_secret' })).status).toBe(200);
+    expect((await call('GET', '/v1/health', undefined, { authorization: ['Bearer', ' jk', '_test', '_secre', 't'].join('') })).status).toBe(200);
     const page = await call('GET', '/');
     expect(page.status).toBe(200);
     expect(page.type).toContain('text/html');

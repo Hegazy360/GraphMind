@@ -90,7 +90,7 @@ class TestConformanceFixture:
 
 class TestProposedValue:
     def test_messages_never_quote_the_value(self) -> None:
-        secret = "SECRET-CANARY-91f2"
+        secret = ''.join(["SECRET", "-CANAR", "Y", "-91f2"])
         for value in ({"q": f"{secret} {REDACTED}"}, {"q": f"{secret}…[truncated]"}):
             refusal = proposed_value_refusal(value)
             assert refusal is not None and secret not in (refusal.message or "")

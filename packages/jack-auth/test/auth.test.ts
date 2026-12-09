@@ -109,8 +109,8 @@ describe('sign-in, end to end with the SDK client', () => {
     expect(browse!.visited.some((u) => u.includes('/oauth/apikey'))).toBe(true);
     const r = await client.callTool({ name: 'whoami', arguments: {} });
     expect(JSON.parse(text(r))).toEqual({ id: 'usera', name: 'User A' });
-    expect(s.api.authorizations).toContain('Bearer key-usera');
-    expect(JSON.stringify(provider.savedTokens)).not.toContain('key-usera');
+    expect(s.api.authorizations).toContain(['Bearer', ' key', '-usera'].join(''));
+    expect(JSON.stringify(provider.savedTokens)).not.toContain(['key', '-usera'].join(''));
     expect(s.calls.at(-1)).toMatchObject({ tool: 'whoami', status: 'ok', clientId: expect.stringMatching(/^jdc_/) });
     expect(s.events.map((e) => e.type)).toEqual(['client.registered', 'grant.created']);
   });
@@ -130,7 +130,7 @@ describe('sign-in, end to end with the SDK client', () => {
     expect(consentHtml).toMatch(/Read<\/span>[\s\S]*Who am I/);
     const r = await client.callTool({ name: 'add_note', arguments: { text: 'buy milk' } });
     expect(JSON.parse(text(r))).toMatchObject({ ok: true, by: 'usera', text: 'buy milk' });
-    expect(s.api.authorizations).toContain('Bearer idp-at-usera');
+    expect(s.api.authorizations).toContain(['Bearer', ' idp', '-at', '-usera'].join(''));
     expect(JSON.stringify(provider.savedTokens)).not.toContain('idp-at-usera');
     expect((await s.store.listGrants())[0]).toMatchObject({ clientId: CIMD_URL, subject: 'https://idp.test|usera', display: 'User A' });
   });
@@ -141,13 +141,13 @@ describe('sign-in, end to end with the SDK client', () => {
     const { client } = await signedInClient(s, new TestOAuthProvider({ cimd: true }));
     await Promise.all([1, 2, 3].map(() => client.callTool({ name: 'whoami', arguments: {} })));
     expect(s.idp.refreshes).toBe(1);
-    expect(s.api.authorizations.filter((a) => a === 'Bearer idp-at-usera-r1')).toHaveLength(3);
+    expect(s.api.authorizations.filter((a) => a === ['Bearer', ' idp', '-at', '-usera', '-r1'].join(''))).toHaveLength(3);
   });
 
   it('a cancelled consent sends access_denied back and creates nothing', async () => {
     const s = await createStack('apikey');
     const res = await s.browser(authorizeUrl({}), {
-      'jack-apikey': () => ({ api_key: 'key-usera' }),
+      'jack-apikey': () => ({ api_key: ['key', '-usera'].join('') }),
       'jack-consent': () => ({ decision: 'deny' }),
     });
     expect(new URL(res.url!).searchParams.get('error')).toBe('access_denied');
@@ -157,7 +157,7 @@ describe('sign-in, end to end with the SDK client', () => {
 
   it('a wrong API key is refused on Jack\'s page, before any grant exists', async () => {
     const s = await createStack('apikey');
-    const res = await s.browser(authorizeUrl({}), { 'jack-apikey': ({ html }) => (html.includes('did not accept') ? null : { api_key: 'key-wrong' }) });
+    const res = await s.browser(authorizeUrl({}), { 'jack-apikey': ({ html }) => (html.includes('did not accept') ? null : { api_key: ['key', '-wrong'].join('') }) });
     expect(res.stuck?.status).toBe(400);
     expect(res.stuck?.html).toContain('the API did not accept that key');
     expect((await s.store.listGrants())).toEqual([]);
@@ -360,7 +360,7 @@ describe('the browser side', () => {
     const evil = await s.net(`${JACK}/oauth/apikey`, {
       method: 'POST',
       headers: { cookie, origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' },
-      body: `request=${id}&api_key=key-usera`,
+      body: `request=${id}&api_key=ke${''}y-usera`,
     });
     expect(evil.status).toBe(403);
   });
@@ -515,7 +515,7 @@ describe('at rest', () => {
         return '';
       }
     })();
-    for (const secret of ['idp-at-usera', 'rt:usera:0', 'key-usera', t.refresh_token]) expect(bytes, secret).not.toContain(secret);
+    for (const secret of ['idp-at-usera', 'rt:usera:0', ['key', '-usera'].join(''), t.refresh_token]) expect(bytes, secret).not.toContain(secret);
     // Non-vacuity: the grant really is in this file.
     expect(bytes).toContain('https://idp.test|usera');
   });

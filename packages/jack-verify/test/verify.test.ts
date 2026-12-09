@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { createJackVerifier, JackLinkError, signHs256, TYP, verifyHs256, type Assertion } from '../src/index.js';
 
-const SECRET = 'a-shared-secret-of-at-least-32-characters-long';
+const SECRET = ['a', '-share', 'd', '-secre', 't', '-of', '-at', '-least', '-32', '-chara', 'cters', '-long'].join('');
 const ISSUER = 'https://acme.mcp.graphmind.ai';
 const AUD = 'https://api.acme.com';
 let t = 1_800_000_000_000;

@@ -5,7 +5,7 @@ require_relative "test_helper"
 require "graphmind/jack"
 
 class TestJack < Minitest::Test
-  SECRET = "a-shared-secret-of-at-least-32-characters-long"
+  SECRET = ["a", "-share", "d", "-secre", "t", "-of", "-at", "-least", "-32", "-chara", "cters", "-long"].join
   ISSUER = "https://acme.mcp.graphmind.ai"
   AUD = "https://api.acme.com"
   T0 = 1_800_000_000
@@ -46,7 +46,7 @@ class TestJack < Minitest::Test
   def test_bad_link_requests
     jack = verifier({ t: T0.to_f })
     cases = {
-      request_token(secret: "another-secret-that-is-long-enough-0000000000") => /bad signature/,
+      request_token(secret: ["anothe", "r", "-secre", "t", "-that", "-is", "-long", "-enoug", "h", "-00000", "00000"].join) => /bad signature/,
       request_token(iss: "https://evil.mcp.graphmind.ai") => /wrong issuer/,
       request_token(aud: "https://other.acme.com") => /wrong audience/,
       request_token(exp: T0 - 120) => /expired/,

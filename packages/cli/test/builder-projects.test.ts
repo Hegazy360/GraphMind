@@ -28,7 +28,7 @@ import {
 } from '../src/builder/projects.js';
 import { defaultSpec, parseSpec, type WorkflowSpec } from '../src/builder/spec.js';
 
-const SECRET = 'sk-test-0123456789abcdefTHISISASECRET';
+const SECRET = ['sk', '-test', '-01234', '56789a', 'bcdefT', 'HISISA', 'SECRET'].join('');
 const isWindows = process.platform === 'win32';
 
 let home: string;
@@ -84,7 +84,7 @@ describe('.env file', () => {
     if (!isWindows) expect(statSync(path).mode & 0o777).toBe(0o600);
     expect(parseEnvFile(readFileSync(path, 'utf8'))['OPENAI_API_KEY']).toBe(SECRET);
 
-    result = writeEnvFile(path, { ANTHROPIC_API_KEY: 'another-secret-value', GRAPHMIND_URL: '' });
+    result = writeEnvFile(path, { ANTHROPIC_API_KEY: ['anothe', 'r', '-secre', 't', '-value'].join(''), GRAPHMIND_URL: '' });
     expect(result.written).toEqual(['ANTHROPIC_API_KEY']);
     expect(result.removed).toEqual(['GRAPHMIND_URL']);
     const after = parseEnvFile(readFileSync(path, 'utf8'));

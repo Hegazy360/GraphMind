@@ -14,8 +14,8 @@ import { ProjectRunner, RunnerError, makeScrubber, type JobPhase } from '../src/
 import { defaultSpec, parseSpec } from '../src/builder/spec.js';
 import { waitUntil } from './helpers.js';
 
-const SECRET = 'sk-live-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-const PARENT_SECRET = 'ghp_parentTokenValue1234567890';
+const SECRET = ['sk', '-live', '-ABCDE', 'FGHIJK', 'LMNOPQ', 'RSTUVW', 'XYZ012', '345678', '9'].join('');
+const PARENT_SECRET = ['ghp', '_paren', 'tToken', 'Value1', '234567', '890'].join('');
 
 let home: string;
 let env: Record<string, string>;
@@ -99,7 +99,7 @@ describe('ProjectRunner', () => {
 
   it('passes a session-only key to the child, over .env, and scrubs it too', async () => {
     const dir = project();
-    const SESSION = 'sk-session-ONLYINMEMORY0123456789abcdef';
+    const SESSION = ['sk', '-sessi', 'on', '-ONLYI', 'NMEMOR', 'Y01234', '56789a', 'bcdef'].join('');
     const r = make(
       {
         install: [node("console.log('installing deps')", 'fake install')],

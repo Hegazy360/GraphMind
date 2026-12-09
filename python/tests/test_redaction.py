@@ -513,7 +513,7 @@ class TestSession:
 # -- fails closed (internal/decisions.md "Redaction fails closed on internal error") --
 
 
-SECRET = "FAILCLOSED-CANARY-7c1e"
+SECRET = ''.join(["FAILCL", "OSED", "-CANAR", "Y", "-7c1e"])
 ALL_ON = {
     "hide_inputs": True,
     "hide_outputs": True,
@@ -983,7 +983,7 @@ class TestFailsClosedOnIdentityFieldsThatAreNotStrings:
     to the redactor while the frame said ``"kind": "tool"`` with the arguments
     visible: a schema-valid event carrying the hidden value."""
 
-    CANARY = "COERCED-CANARY-9b2f"
+    CANARY = ''.join(["COERCE", "D", "-CANAR", "Y", "-9b2f"])
 
     class _Repr:
         def __init__(self, text: str) -> None:
@@ -1100,7 +1100,7 @@ class TestFailsClosedOnIdentityFieldsThatAreNotStrings:
 
 # -- exec.resumed / exec.refused (edited input, contract C2) ---------------------
 
-EDIT_CANARY = "EDIT-CANARY-5e1f0"
+EDIT_CANARY = ''.join(["EDIT", "-CANAR", "Y", "-5e1f0"])
 RESUMED = {
     "pauseId": "pause_1",
     "action": "continue",

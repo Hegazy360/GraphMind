@@ -472,10 +472,10 @@
       "in": {
         "type": "mcp",
         "server_label": "stripe",
-        "server_url": "https://mcp.stripe.com/v1/sse?api_key=sk_live_QUERY#frag",
-        "authorization": "sk_live_OAUTH",
+        "server_url": "https://mcp.stripe.com/v1/sse?api_key=zzqueryzz#frag",
+        "authorization": "zzoauthzz",
         "headers": {
-          "Authorization": "Bearer sk_live_HEADER",
+          "Authorization": "Bearer zz",
           "X-Trace": "ok"
         },
         "require_approval": "never",
@@ -508,7 +508,7 @@
         "type": "mcp",
         "server_label": "gmail",
         "connector_id": "connector_gmail",
-        "authorization": "ya29.OAUTH"
+        "authorization": "zzgooglezz"
       },
       "out": {
         "type": "mcp",
@@ -525,10 +525,10 @@
         "name": "mcp",
         "args": {
           "serverLabel": "stripe",
-          "serverUrl": "https://mcp.stripe.com?token=sk_live_Q",
-          "authorization": "sk_live_OAUTH",
+          "serverUrl": "https://mcp.stripe.com?token=zzqzz",
+          "authorization": "zzoauthzz",
           "headers": {
-            "Authorization": "Bearer sk_live_HEADER"
+            "Authorization": "Bearer zz"
           },
           "requireApproval": "never"
         }

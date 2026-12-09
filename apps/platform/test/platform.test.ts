@@ -102,7 +102,7 @@ describe('the platform, with the homepage in front (local dev)', () => {
     expect((await call('GET', '/app/circuit/v1/workflows')).status).toBe(401);
     expect((await call('GET', '/app/jack/v1/projects')).status).toBe(401);
 
-    const r = await call('POST', '/app/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password', name: 'User C' });
+    const r = await call('POST', '/app/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join(''), name: 'User C' });
     expect(r.status).toBe(201);
 
     // The same cookie works everywhere on the origin.

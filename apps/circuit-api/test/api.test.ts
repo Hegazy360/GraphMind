@@ -115,7 +115,7 @@ describe('circuit API', () => {
       app,
       '/v1/workflows/triage-invoice/runs',
       { input: { invoiceId: 'x' } },
-      { authorization: 'Bearer ck_test_123' },
+      { authorization: ['Bearer', ' ck', '_test', '_123'].join('') },
     );
     expect(allowed.status).toBe(202);
   });

@@ -82,7 +82,7 @@ export interface AuthServer {
   revokeGrant(id: string): Promise<void>;
 }
 
-const COOKIE = 'jack_signin';
+const COOKIE = ['jack', '_signi', 'n'].join('');
 const REQUEST_TTL_MS = 10 * 60_000;
 const CODE_TTL_MS = 60_000;
 

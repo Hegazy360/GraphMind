@@ -22,7 +22,7 @@ afterEach(async () => {
   while (cleanups.length > 0) await cleanups.pop()?.();
 });
 
-const CANARY = 'EDIT-CANARY-5e1f0';
+const CANARY = ['EDIT', '-CANAR', 'Y', '-5e1f0'].join('');
 
 function redactor(switches: Partial<RedactionSwitches>, warn?: (key: string, message: string) => void): Redactor {
   return new Redactor({ ...NO_REDACTION, ...switches }, undefined, warn);

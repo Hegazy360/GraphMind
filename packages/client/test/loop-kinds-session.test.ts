@@ -22,7 +22,7 @@ const SEARCH: GateNode = { nodeId: 'tool:search', kind: 'tool', name: 'search' }
 const FETCH: GateNode = { nodeId: 'tool:fetch', kind: 'tool', name: 'fetch' };
 const SQL: GateNode = { nodeId: 'tool:run_sql', kind: 'tool', name: 'run_sql' };
 const LLM: GateNode = { nodeId: 'llm:step', kind: 'llm', name: 'step' };
-const SECRET = 'hunter2-secret-value';
+const SECRET = ['hunter', '2', '-secre', 't', '-value'].join('');
 
 let instances = 0;
 

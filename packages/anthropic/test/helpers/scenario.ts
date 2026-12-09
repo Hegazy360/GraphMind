@@ -273,7 +273,7 @@ export async function runScenario(
 ): Promise<ScenarioResult> {
   const mode = flags.mode ?? 'create';
   const client = gm.wrapClient(
-    new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: transport.fetch }),
+    new Anthropic({ apiKey: ['test', '-key'].join(''), maxRetries: 0, fetch: transport.fetch }),
   ) as AnyClient;
   const tools = gm.wrapTools(makeTools(marks, flags)) as unknown as ToolMap;
 

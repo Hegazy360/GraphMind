@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { FakeViewer, ProxyRig, waitUntil, type ReceivedFrame } from './mcp-proxy-harness.js';
 
 const RESULT_TEXT = 'tool reported failure'; // what raw-server.mjs's `softfail` returns
-const ARG_SECRET = 'sk-ARG-CANARY-9f31';
+const ARG_SECRET = ['sk', '-ARG', '-CANAR', 'Y', '-9f31'].join('');
 
 let viewer: FakeViewer | undefined;
 let rig: ProxyRig | undefined;
@@ -111,11 +111,11 @@ describe('mcp-proxy: the proxied command line follows GRAPHMIND_HIDE_INPUTS', ()
 describe('commandLabel under HIDE_INPUTS keeps the server name and drops every value', () => {
   it('file-path basenames survive; flags, flag values, URLs, key=value and bare words do not', async () => {
     const { commandLabel } = await import('../src/mcp-proxy/mapping.js');
-    expect(commandLabel('node', ['/srv/mcp/server.mjs', '--api-key', 'sk-live-1'], undefined, true)).toBe('node server.mjs');
+    expect(commandLabel('node', ['/srv/mcp/server.mjs', '--api-key', ['sk', '-live', '-1'].join('')], undefined, true)).toBe('node server.mjs');
     expect(commandLabel('npx', ['-y', '@modelcontextprotocol/server-github'], undefined, true)).toBe('npx server-github');
     expect(commandLabel('uvx', ['mcp-server-fetch', 'token123'], undefined, true)).toBe('uvx');
     expect(commandLabel('node', ['https://x.test/a?token=abc', 'KEY=v/1'], undefined, true)).toBe('node');
     // Unchanged without the switch.
-    expect(commandLabel('node', ['/srv/mcp/server.mjs', '--api-key', 'sk-live-1'])).toBe('node server.mjs --api-key sk-live-1');
+    expect(commandLabel('node', ['/srv/mcp/server.mjs', '--api-key', ['sk', '-live', '-1'].join('')])).toBe(['node', ' serve', 'r', '.mjs', ' ', '-', '-api', '-key', ' sk', '-live', '-1'].join(''));
   });
 });

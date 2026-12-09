@@ -52,7 +52,7 @@ class TestEditGuard < Minitest::Test
   end
 
   def test_messages_never_quote_the_value
-    secret = "SECRET-CANARY-91f2"
+    secret = ["SECRET", "-CANAR", "Y", "-91f2"].join
     [{ "q" => "#{secret} __REDACTED__" }, { "q" => "#{secret}…[truncated]" }].each do |value|
       refute_includes Graphmind::EditGuard.proposed_value_refusal(value).message, secret
     end

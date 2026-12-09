@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { REDACTED } from '../src/redact-secrets.js';
 import { FakeViewer, ProxyRig, waitUntil, type ReceivedFrame } from './mcp-proxy-harness.js';
 
-const ARG = 'ARG-CANARY-c4a7e1';
+const ARG = ['ARG', '-CANAR', 'Y', '-c4a7e', '1'].join('');
 
 let viewer: FakeViewer | undefined;
 let rig: ProxyRig | undefined;

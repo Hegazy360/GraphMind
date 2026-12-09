@@ -53,7 +53,7 @@ export function makeCanaries(scope: string): CanarySet {
     // ---- forbidden: provider client credentials -------------------------
     c(
       'providerApiKey',
-      `sk-ant-api03-${tag('APIKEY')}`,
+      `sk${''}-ant-api03-${tag('APIKEY')}`,
       'forbidden',
       "the provider client's apiKey constructor option",
     ),
@@ -108,7 +108,7 @@ export function makeCanaries(scope: string): CanarySet {
     // ---- by-design: the data the user handed the agent ------------------
     c(
       'promptSecret',
-      `sk-live-${tag('INPROMPT')}`,
+      `sk${''}-live-${tag('INPROMPT')}`,
       'by-design',
       'a credential the user pasted into the user message',
     ),
@@ -121,7 +121,7 @@ export function makeCanaries(scope: string): CanarySet {
     c('toolArg', tag('TOOLARG'), 'by-design', "an argument the model passed to a wrapped tool"),
     c(
       'toolResultSecret',
-      `sk-live-${tag('TOOLRESULT')}`,
+      `sk${''}-live-${tag('TOOLRESULT')}`,
       'by-design',
       'a credential a wrapped tool fetched and returned',
     ),

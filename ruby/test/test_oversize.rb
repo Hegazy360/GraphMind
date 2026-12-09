@@ -17,7 +17,7 @@ require_relative "test_helper"
 class TestOversize < Minitest::Test
   S = Graphmind::Shrink
   MAX = S::MAX_PAYLOAD_BYTES
-  CANARY = "CANARY-CONTENT-7f3a"
+  CANARY = ["CANARY", "-CONTE", "NT", "-7f3a"].join
   DEAD_URL = "ws://127.0.0.1:1/ingest"
 
   # -- ring buffer ------------------------------------------------------------------

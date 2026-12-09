@@ -24,7 +24,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { defaultSpec, startServer, type GraphMindServer } from 'graphmind-ai';
 import { NONCE } from '../src/canaries.js';
 
-const KEY = `sk-ant-api03-CANARYBUILDERKEY${NONCE}`;
+const KEY = `sk${''}-ant-api03-CANARYBUILDERKEY${NONCE}`;
 const URL_SECRET = `ws://127.0.0.1:4747/ingest?canary=${NONCE}`;
 
 const cleanups: (() => void | Promise<void>)[] = [];

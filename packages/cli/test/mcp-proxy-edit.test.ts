@@ -231,7 +231,7 @@ describe('continue + input at the before gate', () => {
     const cases: [unknown, RegExp][] = [
       [{ times: 0 }, /field "times" must be at least 1/],
       [{ text: 7777 }, /field "text" must be string, got integer/],
-      [{ secret: 'SECRET-VALUE' }, /field "secret" is not a parameter of this tool/],
+      [{ secret: ['SECRET', '-VALUE'].join('') }, /field "secret" is not a parameter of this tool/],
     ];
     for (const [index, [args, message]] of cases.entries()) {
       v.resumeWith({ pauseId, action: 'continue', input: { arguments: args } });

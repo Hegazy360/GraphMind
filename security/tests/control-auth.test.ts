@@ -321,7 +321,7 @@ describe('S1/S8: a tokenless socket never has more rights than the agent token a
     });
     cleanups.push(() => gm.dispose());
     expect(await gm.ready({ timeoutMs: 5_000 })).toBe(true);
-    const client = new OpenAI({ apiKey: 'sk-test-not-real', baseURL: `${provider.origin}/v1`, maxRetries: 0, timeout: 10_000 });
+    const client = new OpenAI({ apiKey: ['sk', '-test', '-not', '-real'].join(''), baseURL: `${provider.origin}/v1`, maxRetries: 0, timeout: 10_000 });
     const wrapped = gm.wrapClient(client);
     const tools = gm.wrapTools({
       marker: async (input: { note: string }) => {

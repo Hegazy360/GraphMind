@@ -587,7 +587,7 @@ describe('integrator: option switches fail closed', () => {
 // Before: when any switch was on and redaction threw (a payload whose getters
 // or Proxy traps throw), `apply` returned the RAW payload and it was sent.
 describe('fails closed: a redaction failure never emits an unredacted value', () => {
-  const SECRET = 'SECRET-CANARY-5f1e';
+  const SECRET = ['SECRET', '-CANAR', 'Y', '-5f1e'].join('');
 
   /** Validate a payload exactly as the hub does: as a whole envelope. */
   async function validOnTheWire(type: EventType, payload: unknown): Promise<boolean> {

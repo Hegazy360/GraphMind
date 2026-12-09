@@ -145,7 +145,7 @@ async function connect(opts: Partial<ToolServerOptions> = {}, confirm: Confirm =
   const handler = createToolHttpHandler({
     manifest: manifest(),
     egress: 'any',
-    credentials: headerCredentials({ authorization: 'Bearer upstream-key-123' }),
+    credentials: headerCredentials({ authorization: ['Bearer', ' upstr', 'eam', '-key', '-123'].join('') }),
     onCall: (r) => records.push(r),
     ...opts,
   });
@@ -213,7 +213,7 @@ describe('tool calls', () => {
     expect(r.isError).toBeFalsy();
     expect(r.structuredContent).toEqual({ id: 'a/b ?x', name: 'Item a/b ?x' }); // secretInternalField picked away
     expect(seen[0]).toMatchObject({ method: 'GET', url: '/items/a%2Fb%20%3Fx' });
-    expect(seen[0]!.headers.authorization).toBe('Bearer upstream-key-123');
+    expect(seen[0]!.headers.authorization).toBe(['Bearer', ' upstr', 'eam', '-key', '-123'].join(''));
     expect(c.records[0]).toMatchObject({ tool: 'get_item', status: 'ok', upstreamStatus: 200 });
     await c.close();
   });

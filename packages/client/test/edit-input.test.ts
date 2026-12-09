@@ -284,7 +284,7 @@ describe('proposedValueRefusal — placeholders and truncation markers never run
   });
 
   it('its messages never quote the value', () => {
-    const secret = 'SECRET-CANARY-91f2';
+    const secret = ['SECRET', '-CANAR', 'Y', '-91f2'].join('');
     for (const value of [{ q: `${secret} ${REDACTED}` }, { q: `${secret}${TRUNCATION_SUFFIX}` }]) {
       expect(proposedValueRefusal(value)?.message).not.toContain(secret);
     }

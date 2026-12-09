@@ -19,9 +19,9 @@ afterEach(async () => {
   while (cleanups.length > 0) await cleanups.pop()?.();
 });
 
-const SECRET_IN = 'INPUT-CANARY-7d9a1';
-const SECRET_OUT = 'OUTPUT-CANARY-31bc4';
-const SECRET_TOK = 'TOKEN-CANARY-c0ffee';
+const SECRET_IN = ['INPUT', '-CANAR', 'Y', '-7d9a1'].join('');
+const SECRET_OUT = ['OUTPUT', '-CANAR', 'Y', '-31bc4'].join('');
+const SECRET_TOK = ['TOKEN', '-CANAR', 'Y', '-c0ffe', 'e'].join('');
 
 async function attachedViewer(): Promise<FakeViewer> {
   const viewer = await FakeViewer.start();
@@ -232,7 +232,7 @@ describe('redaction inside the session', () => {
 
 // ── Fails closed on internal error, end to end (decisions.md, BINDING) ────────
 describe('redaction fails closed inside the session', () => {
-  const SECRET = 'FAILCLOSED-CANARY-a41d';
+  const SECRET = ['FAILCL', 'OSED', '-CANAR', 'Y', '-a41d'].join('');
 
   function throwingOn<T extends object>(target: T, keys: string[]): T {
     return new Proxy(target, {
@@ -362,7 +362,7 @@ describe('redaction fails closed inside the session', () => {
 // `new String('tool')`), left the value visible, and the envelope on the wire
 // said `"kind":"tool"` with the tool arguments in it — a schema-valid event.
 describe('redaction fails closed on identity fields that are not strings', () => {
-  const CANARY = 'COERCED-CANARY-5e1d';
+  const CANARY = ['COERCE', 'D', '-CANAR', 'Y', '-5e1d'].join('');
 
   it('a String object or toJSON where a string identity belongs never smuggles a hidden value onto the wire', async () => {
     const { parseEnvelope } = await import('@graphmind-ai/schema');

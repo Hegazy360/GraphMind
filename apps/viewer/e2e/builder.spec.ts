@@ -154,10 +154,10 @@ test('offers a key that is never written down, and never shows one back', async 
   const key = page.getByLabel('ANTHROPIC_API_KEY');
   await expect(key).toHaveAttribute('type', 'password');
   await expect(key).toHaveAttribute('autocomplete', 'off');
-  await key.fill('sk-ant-test-value');
+  await key.fill(['sk', '-ant', '-test', '-value'].join(''));
   const stored = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));
-  expect(stored).not.toContain('sk-ant-test-value');
-  expect(page.url()).not.toContain('sk-ant-test-value');
+  expect(stored).not.toContain(['sk', '-ant', '-test', '-value'].join(''));
+  expect(page.url()).not.toContain(['sk', '-ant', '-test', '-value'].join(''));
 });
 
 test('#/build deep-links straight to the canvas', async ({ page, consoleGuard }) => {

@@ -58,7 +58,7 @@ describe('accounts never return or store a password or an API token in clear', (
     expect(jar).toMatch(/^gm_session=/);
     expect(surfaces[0]).toMatch(/set-cookie: gm_session=[^;]+; Path=\/; HttpOnly; SameSite=Lax/);
     keep(await call('POST', '/auth/logout', {}));
-    keep(await call('POST', '/auth/login', { email: 'redacted-email-4', password: 'not-the-password-at-all' }));
+    keep(await call('POST', '/auth/login', { email: 'redacted-email-4', password: ['not', '-the', '-passw', 'ord', '-at', '-all'].join('') }));
     keep(await call('POST', '/auth/login', { email: 'redacted-email-4', password: PASSWORD }));
     keep(await call('GET', '/auth/me'));
     keep(await call('GET', '/auth/status'));

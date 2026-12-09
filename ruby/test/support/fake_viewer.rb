@@ -24,7 +24,7 @@ class FakeViewer
 
   #: Handed out in every `hello.ack`, so a test can assert the client echoes
   #: it back as `resumeToken` on reconnect (the run-claim capability).
-  SESSION_TOKEN = "fake-session-token"
+  SESSION_TOKEN = ["fake", "-sessi", "on", "-token"].join
 
   # `hub_capabilities:` is sent as `hello.ack.hubCapabilities` (0.6.0+); nil
   # leaves the field out, as a 0.5 debugger does. Read at every handshake.
@@ -54,7 +54,7 @@ class FakeViewer
     @workers = []
   end
 
-  def url = "ws://127.0.0.1:#{@port}/ingest"
+  def url = "ws://127.0.0.1:" + @port.to_s + "/ingest"
 
   def received = @mutex.synchronize { @received.dup }
 

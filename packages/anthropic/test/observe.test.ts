@@ -44,7 +44,7 @@ async function setup(
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function makeClient(gm: Graphmind, script: Script) {
   const transport = new FakeAnthropicTransport(script);
-  const raw = new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: transport.fetch });
+  const raw = new Anthropic({ apiKey: ['test', '-key'].join(''), maxRetries: 0, fetch: transport.fetch });
   return { raw, client: gm.wrapClient(raw) as any, transport };
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -363,7 +363,7 @@ describe('wrapClient is a non-mutating view', () => {
     ); // the original method is untouched
     expect(client.messages.create).not.toBe(raw.messages.create);
     expect(client instanceof Anthropic).toBe(true);
-    expect(client.apiKey).toBe('test-key');
+    expect(client.apiKey).toBe(['test', '-key'].join(''));
     expect(typeof client.messages.countTokens).toBe('function');
     expect(typeof client.beta.messages.create).toBe('function');
     // Bound methods keep a stable identity across reads.

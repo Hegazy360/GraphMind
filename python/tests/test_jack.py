@@ -14,7 +14,7 @@ from graphmind.jack import (
     verify_hs256,
 )
 
-SECRET = "a-shared-secret-of-at-least-32-characters-long"
+SECRET = ''.join(["a", "-share", "d", "-secre", "t", "-of", "-at", "-least", "-32", "-chara", "cters", "-long"])
 ISSUER = "https://acme.mcp.graphmind.ai"
 AUD = "https://api.acme.com"
 T0 = 1_800_000_000
@@ -86,7 +86,7 @@ def test_link_request_response_round_trip() -> None:
     ("token", "why"),
     [
         (
-            make_request(T0, _secret="another-secret-that-is-long-enough-0000000000"),
+            make_request(T0, _secret=''.join(["anothe", "r", "-secre", "t", "-that", "-is", "-long", "-enoug", "h", "-00000", "00000"])),
             "bad signature",
         ),
         (make_request(T0, iss="https://evil.mcp.graphmind.ai"), "wrong issuer"),

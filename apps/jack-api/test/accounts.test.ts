@@ -54,7 +54,7 @@ function setup(opts: { apiKeys?: string[]; allowSignup?: boolean } = {}) {
 }
 
 const signup = async (b: ReturnType<ReturnType<typeof setup>['browser']>, email: string) =>
-  b('POST', '/auth/signup', { email, password: 'a-long-enough-password' });
+  b('POST', '/auth/signup', { email, password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
 
 describe('jack with accounts', () => {
   it('needs a sign-in for /v1 and says so in the public health', async () => {

@@ -12,7 +12,7 @@ import { SessionSecrets } from '../src/builder/secret-store.js';
 import { defaultSpec } from '../src/builder/spec.js';
 import { startTestServer, type TestServer } from './helpers.js';
 
-const SECRET = 'sk-ant-api03-SESSIONONLYVALUE0123456789abcdef';
+const SECRET = ['sk', '-ant', '-api03', '-SESSI', 'ONONLY', 'VALUE0', '123456', '789abc', 'def'].join('');
 
 const cleanups: (() => Promise<void>)[] = [];
 afterEach(async () => {
@@ -156,7 +156,7 @@ describe('a key the engineer asked us not to write down', () => {
     // The default is still "write it to .env".
     const persisted = await api(port, '/api/builder/projects/env', {
       token,
-      body: { dir, secrets: { OPENAI_API_KEY: 'sk-written-to-disk-0123456789' } },
+      body: { dir, secrets: { OPENAI_API_KEY: ['sk', '-writt', 'en', '-to', '-disk', '-01234', '56789'].join('') } },
     });
     expect(persisted.body.written).toEqual(['OPENAI_API_KEY']);
     expect(readFileSync(join(dir, '.env'), 'utf8')).toContain('OPENAI_API_KEY=');

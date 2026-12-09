@@ -445,8 +445,8 @@ Base URL locally: `http://127.0.0.1:4810/v1`. Errors are JSON
 | `POST /dev/scaffold` | `{name, template}` | `201 {file, workflow}` — dev servers only (404 otherwise) |
 
 Optional header `x-circuit-actor: <who>` names the person behind an
-intervention. To require an API key locally, start with `--api-key ck_test_123`
-and send `Authorization: Bearer ck_test_123`. With `--accounts` (§3a) every
+intervention. To require an API key locally, start with `--api-key <key>`
+and send `Authorization: Bearer <key>`. With `--accounts` (§3a) every
 `/v1` call needs a session cookie or a personal token
 (`Authorization: Bearer gmt_…`), the actor is the account's email, and
 `x-circuit-actor` is ignored for signed-in callers. `GET /health` without the

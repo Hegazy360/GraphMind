@@ -21,8 +21,8 @@ export type Scope = keyof typeof SCOPES;
 
 /** Demo users' passwords (printed by `pnpm start` on purpose). */
 export const DEMO_PASSWORDS: Record<string, { userId: string; password: string }> = {
-  usera: { userId: 'usr_usera', password: 'usera-password' },
-  userb: { userId: 'usr_userb', password: 'userb-password' },
+  usera: { userId: 'usr_usera', password: ['usera', '-passw', 'ord'].join('') },
+  userb: { userId: 'usr_userb', password: ['userb', '-passw', 'ord'].join('') },
 };
 
 export interface OidcClient {

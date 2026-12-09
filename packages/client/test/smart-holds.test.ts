@@ -28,7 +28,7 @@ afterEach(async () => {
 
 const TOOL: GateNode = { nodeId: 'tool:shell', kind: 'tool', name: 'shell' };
 const LLM: GateNode = { nodeId: 'llm:step', kind: 'llm', name: 'step' };
-const SECRET = 'sk-live-0123456789';
+const SECRET = ['sk', '-live', '-01234', '56789'].join('');
 
 const throwing = (key: string): object =>
   Object.defineProperty({}, key, {

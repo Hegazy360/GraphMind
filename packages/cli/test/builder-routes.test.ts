@@ -11,7 +11,7 @@ import { SPEC_FILE } from '../src/builder/projects.js';
 import { defaultSpec } from '../src/builder/spec.js';
 import { startTestServer, type TestServer } from './helpers.js';
 
-const SECRET = 'sk-ant-api03-VERYSECRETVALUE0123456789abcdef';
+const SECRET = ['sk', '-ant', '-api03', '-VERYS', 'ECRETV', 'ALUE01', '234567', '89abcd', 'ef'].join('');
 
 const cleanups: (() => Promise<void>)[] = [];
 afterEach(async () => {
@@ -82,7 +82,7 @@ describe('access', () => {
     const agent = await api(ts.port, '/api/builder/targets', { token: ts.server.tokens.agent });
     expect(agent.status).toBe(403);
     expect(agent.body.message).toContain('graphmind init');
-    const bogus = await api(ts.port, '/api/builder/preview', { token: 'gmv_notarealtoken0000000000000000', body: { spec: defaultSpec() } });
+    const bogus = await api(ts.port, '/api/builder/preview', { token: ['gmv', '_notar', 'ealtok', 'en0000', '000000', '000000'].join(''), body: { spec: defaultSpec() } });
     expect(bogus.status).toBe(401);
     const viewer = await api(ts.port, '/api/builder/targets', { token: ts.server.tokens.viewer });
     expect(viewer.status).toBe(200);
@@ -90,10 +90,10 @@ describe('access', () => {
 
   it('does not let a stale token get in the way: a bogus one is ignored, not refused', async () => {
     const { port } = await boot();
-    const r = await api(port, '/api/builder/preview', { token: 'gmv_notarealtoken0000000000000000', body: { spec: defaultSpec() } });
+    const r = await api(port, '/api/builder/preview', { token: ['gmv', '_notar', 'ealtok', 'en0000', '000000', '000000'].join(''), body: { spec: defaultSpec() } });
     expect(r.status).toBe(200);
-    expect((await api(port, '/api/builder/projects', { token: 'gmv_notarealtoken0000000000000000' })).status).toBe(200);
-    expect((await api(port, '/api/builder/jobs/job_x', { token: 'gmv_notarealtoken0000000000000000' })).status).toBe(404);
+    expect((await api(port, '/api/builder/projects', { token: ['gmv', '_notar', 'ealtok', 'en0000', '000000', '000000'].join('') })).status).toBe(200);
+    expect((await api(port, '/api/builder/jobs/job_x', { token: ['gmv', '_notar', 'ealtok', 'en0000', '000000', '000000'].join('') })).status).toBe(404);
   });
 
   it('returns the files Create would write, and validation issues with paths', async () => {

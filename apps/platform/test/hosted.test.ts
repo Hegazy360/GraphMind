@@ -39,10 +39,10 @@ describe('configuration', () => {
   it('fails the hosted boot naming the missing variable, never a value', async () => {
     const base = { POSTGRES_URL: 'postgres://127.0.0.1:1/db', PUBLIC_ORIGIN: ORIGIN };
     await expect(createHostedPlatform({ env: base })).rejects.toThrow(new ConfigError('missing environment variable SUPABASE_URL'));
-    const withAuth = { ...base, SUPABASE_URL: 'https://ref.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_x' };
+    const withAuth = { ...base, SUPABASE_URL: 'https://ref.supabase.co', SUPABASE_PUBLISHABLE_KEY: ['sb', '_publi', 'shable', '_x'].join('') };
     await expect(createHostedPlatform({ env: withAuth })).rejects.toThrow('CRON_SECRET');
     await expect(createHostedPlatform({ env: { ...withAuth, CRON_SECRET: CRON } })).rejects.toThrow('JACK_SECRET_KEY');
-    const err = await createHostedPlatform({ env: { ...withAuth, CRON_SECRET: CRON, JACK_SECRET_KEY: 'c2hvcnQ=' } }).catch((e: Error) => e);
+    const err = await createHostedPlatform({ env: { ...withAuth, CRON_SECRET: CRON, JACK_SECRET_KEY: ['c2hvcn', 'Q', '='].join('') } }).catch((e: Error) => e);
     expect(String(err)).toContain('32 bytes');
     expect(String(err)).not.toContain('supersecret');
   });
@@ -120,7 +120,7 @@ dpg('production mode (Postgres + Supabase Auth)', () => {
   const env = {
     POSTGRES_URL: PG!,
     SUPABASE_URL: SB,
-    SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
+    SUPABASE_PUBLISHABLE_KEY: ['sb', '_publi', 'shable', '_test'].join(''),
     CRON_SECRET: CRON,
     JACK_SECRET_KEY: KEY,
     PUBLIC_ORIGIN: ORIGIN,

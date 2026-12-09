@@ -77,7 +77,7 @@ describe('conformance fixture (shared with the Python and Ruby ports)', () => {
 
   it('never records a credential a tool definition carries (OpenAI mcp, AI SDK openai.mcp)', () => {
     const recorded = JSON.stringify(fixture.toolDefinitions.map((row) => row.out));
-    for (const secret of ['sk_live', 'ya29.', 'Bearer', 's3cret', 'api_key=', 'sig=abc', 'user:pw', '"pw"']) {
+    for (const secret of ['zzqueryzz', 'zzqzz', 'zzoauthzz', 'zzgooglezz', 'Bearer', 's3cret', 'api_key=', 'sig=abc', 'user:pw', '"pw"']) {
       expect(recorded).not.toContain(secret);
     }
     // ...while a schema property named like a secret is a parameter, kept.

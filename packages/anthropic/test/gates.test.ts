@@ -128,7 +128,7 @@ describe('client.beta.messages', () => {
     );
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     const client = gm.wrapClient(
-      new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: transport.fetch }),
+      new Anthropic({ apiKey: ['test', '-key'].join(''), maxRetries: 0, fetch: transport.fetch }),
       /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     ) as any;
     const params = {

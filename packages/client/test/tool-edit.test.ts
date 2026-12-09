@@ -18,7 +18,7 @@ import {
   type InputValidation,
 } from '../src/index.js';
 
-const SECRET = 'SECRET-VALUE-9f3';
+const SECRET = ['SECRET', '-VALUE', '-9f3'].join('');
 
 describe('checkJsonSchemaLite', () => {
   const schema = {

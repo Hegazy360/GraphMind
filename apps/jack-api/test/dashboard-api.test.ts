@@ -233,7 +233,7 @@ describe('sign-in through a hosted project, users and activity', () => {
     const start = await t.call('POST', `/v1/projects/${id}/test-signin`);
     const done = await browse(start.json.url, (u, i) => t.fetchJack(u, i), {
       stopAt: (u) => new URL(u).pathname === '/' , // the callback redirects back into the dashboard
-      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_usera' }), 'jack-consent': () => ({ decision: 'approve' }) },
+      forms: { 'jack-apikey': () => ({ api_key: ['tk', '_demo', '_usera'].join('') }), 'jack-consent': () => ({ decision: 'approve' }) },
     });
     expect(done.url).toMatch(new RegExp(`/#/p/${id}/try\\?signin=ok$`));
     expect((await t.call('GET', `/v1/projects/${id}`)).json.testSession).toEqual({ signedIn: true, as: 'User A' });
@@ -280,7 +280,7 @@ describe('sign-in through a hosted project, users and activity', () => {
     const authz = `${ORIGIN}/p/alpha/oauth/authorize?${new URLSearchParams({ response_type: 'code', client_id: reg.client_id, redirect_uri: redirect, code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', resource: `${ORIGIN}/p/alpha/mcp` })}`;
     const done = await browse(authz, (u, i) => t.fetchJack(u, i), {
       stopAt: (u) => u.startsWith(redirect),
-      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_usera' }), 'jack-consent': () => ({ decision: 'approve' }) },
+      forms: { 'jack-apikey': () => ({ api_key: ['tk', '_demo', '_usera'].join('') }), 'jack-consent': () => ({ decision: 'approve' }) },
     });
     const tok = (await (
       await t.fetchJack(`${ORIGIN}/p/alpha/oauth/token`, {

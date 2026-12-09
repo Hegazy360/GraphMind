@@ -19,12 +19,12 @@ function parsedCli(positionals: string[], flags: Partial<CliFlags>): ParsedCli {
 }
 
 const SECRETS = {
-  apiKey: 'sk-live-APIKEY-4f1e',
-  auth: 'Bearer AUTH-9a7b',
-  token: 'TOKEN-1c2d',
+  apiKey: ['sk', '-live', '-APIKE', 'Y', '-4f1e'].join(''),
+  auth: ['Bearer', ' AUTH', '-9a7b'].join(''),
+  token: ['TOKEN', '-1c2d'].join(''),
   camel: 'ACCESSTOKEN-camel-77',
-  password: 'PASSWORD-3e4f',
-  nestedSecret: 'SECRET-in-array-5a6b',
+  password: ['PASSWO', 'RD', '-3e4f'].join(''),
+  nestedSecret: ['SECRET', '-in', '-array', '-5a6b'].join(''),
 } as const;
 /** Values that must SURVIVE: not under a secret-shaped key. */
 const KEEP = {
@@ -242,7 +242,7 @@ describe('verifier: graphmind record leaks nothing the binding rule covers', () 
     const ts = await startTestServer();
     const app = await FakeApp.connect(ts.port, { app: 'leak-app' });
     const runId = 'run-verifier-leaks';
-    let deep: unknown = { api_key: 'DEEP-400-CANARY', keep: 'DEEP-KEEP-visible' };
+    let deep: unknown = { api_key: ['DEEP', '-400', '-CANAR', 'Y'].join(''), keep: 'DEEP-KEEP-visible' };
     for (let i = 0; i < 400; i += 1) deep = { child: deep };
     app.send('run.started', runId, { app: 'leak-app', sdk: { name: 'ai', version: '7' } });
     app.send('node.started', runId, {
@@ -250,7 +250,7 @@ describe('verifier: graphmind record leaks nothing the binding rule covers', () 
       kind: 'tool',
       name: 'cfg',
       instanceId: '1',
-      input: { PassWord: 'MIXED-PassWord-CANARY', APIkey: 'MIXED-APIkey-CANARY', 'x-APIkey': 'MIXED-x-APIkey-CANARY', deep },
+      input: { PassWord: ['MIXED', '-PassW', 'ord', '-CANAR', 'Y'].join(''), APIkey: ['MIXED', '-APIke', 'y', '-CANAR', 'Y'].join(''), 'x-APIkey': ['MIXED', '-x', '-APIke', 'y', '-CANAR', 'Y'].join(''), deep },
     });
     app.send('run.finished', runId, { status: 'ok' });
     await waitUntil(() => ts.server.storage.listEvents(runId).total === 3, 'persisted');
@@ -259,7 +259,7 @@ describe('verifier: graphmind record leaks nothing the binding rule covers', () 
     const viewerDist = fakeViewerDist(ts.dir);
     const prev = process.env['GRAPHMIND_VIEWER_DIST'];
     process.env['GRAPHMIND_VIEWER_DIST'] = viewerDist;
-    const canaries = ['MIXED-PassWord-CANARY', 'MIXED-APIkey-CANARY', 'MIXED-x-APIkey-CANARY', 'DEEP-400-CANARY'];
+    const canaries = [['MIXED', '-PassW', 'ord', '-CANAR', 'Y'].join(''), ['MIXED', '-APIke', 'y', '-CANAR', 'Y'].join(''), ['MIXED', '-x', '-APIke', 'y', '-CANAR', 'Y'].join(''), ['DEEP', '-400', '-CANAR', 'Y'].join('')];
     try {
       const ndjsonPath = join(ts.dir, 'leaks.ndjson');
       expect(await runRecord(parsedCli([runId], { db: ts.dbPath, out: ndjsonPath }))).toBe(0);

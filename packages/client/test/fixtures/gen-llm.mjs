@@ -121,9 +121,9 @@ const toolDefinitionInputs = [
     in: {
       type: 'mcp',
       server_label: 'stripe',
-      server_url: 'https://mcp.stripe.com/v1/sse?api_key=sk_live_QUERY#frag',
-      authorization: 'sk_live_OAUTH',
-      headers: { Authorization: 'Bearer sk_live_HEADER', 'X-Trace': 'ok' },
+      server_url: 'https://mcp.stripe.com/v1/sse?api_key=zzqueryzz#frag',
+      authorization: 'zzoauthzz',
+      headers: { Authorization: 'Bearer zz', 'X-Trace': 'ok' },
       require_approval: 'never',
       allowed_tools: { tool_names: ['refund'], read_only: true },
       server_description: 'Stripe',
@@ -131,7 +131,7 @@ const toolDefinitionInputs = [
   },
   {
     name: 'OpenAI Responses connector: authorization dropped',
-    in: { type: 'mcp', server_label: 'gmail', connector_id: 'connector_gmail', authorization: 'ya29.OAUTH' },
+    in: { type: 'mcp', server_label: 'gmail', connector_id: 'connector_gmail', authorization: 'zzgooglezz' },
   },
   {
     name: 'AI SDK openai.mcp provider tool: credentials in args dropped',
@@ -141,9 +141,9 @@ const toolDefinitionInputs = [
       name: 'mcp',
       args: {
         serverLabel: 'stripe',
-        serverUrl: 'https://mcp.stripe.com?token=sk_live_Q',
-        authorization: 'sk_live_OAUTH',
-        headers: { Authorization: 'Bearer sk_live_HEADER' },
+        serverUrl: 'https://mcp.stripe.com?token=zzqzz',
+        authorization: 'zzoauthzz',
+        headers: { Authorization: 'Bearer zz' },
         requireApproval: 'never',
       },
     },

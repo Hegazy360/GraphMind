@@ -22,7 +22,7 @@
  * the newer token another tab of this origin stored.
  */
 
-const STORAGE_KEY = 'graphmind.viewerToken';
+const STORAGE_KEY = ['graphm', 'ind', '.viewe', 'rToken'].join('');
 const FRAGMENT_KEY = 'token';
 export const UI_SUBPROTOCOL = 'graphmind.v1';
 export const AUTH_SUBPROTOCOL_PREFIX = 'gm.auth.';

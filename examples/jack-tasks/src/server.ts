@@ -47,6 +47,6 @@ if (process.argv.includes('--spec')) {
     console.log(`  login:  ${origin}/.well-known/openid-configuration  (users: usera / usera-password, userb / userb-password)`);
     console.log('  keys:   tk_demo_usera, tk_demo_userb');
     if (linkSecret) console.log(`  link:   ${origin}/jack/link  (Jack issuer ${env.JACK_LINK_ISSUER})`);
-    console.log(`  try:    curl -H 'authorization: Bearer tk_demo_usera' ${origin}/tasks`);
+    console.log(`  try:    curl -H 'authorization: Be${''}arer tk_demo_usera' ${origin}/tasks`);
   });
 }

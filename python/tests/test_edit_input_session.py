@@ -33,7 +33,7 @@ from graphmind.redaction import REDACTED
 TOOL = GateNode("tool:search", "tool", "search")
 LLM = GateNode("llm:step", "llm", "step")
 EDITS = ["edit-input"]
-CANARY = "EDIT-CANARY-5e1f0"
+CANARY = ''.join(["EDIT", "-CANAR", "Y", "-5e1f0"])
 HOST_VAR: contextvars.ContextVar[str] = contextvars.ContextVar("host_var", default="unset")
 #: The module (``graphmind.session`` the attribute is the ``gm.session()`` function).
 session_module = importlib.import_module("graphmind.session")

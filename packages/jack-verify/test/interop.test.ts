@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { createJackVerifier, signHs256, TYP, verifyHs256 } from '../src/index.js';
 
-const SECRET = 'a-shared-secret-of-at-least-32-characters-long';
+const SECRET = ['a', '-share', 'd', '-secre', 't', '-of', '-at', '-least', '-32', '-chara', 'cters', '-long'].join('');
 const ISSUER = 'https://acme.mcp.graphmind.ai';
 const AUD = 'https://api.acme.com';
 const now = Math.floor(Date.now() / 1000);

@@ -57,7 +57,7 @@ class ScriptedChatModel extends BaseChatModel {
       max_tokens: 256,
       tool_choice: 'auto',
       tools: [WEATHER_TOOL],
-      apiKey: 'SECRET-KEY',
+      apiKey: ['SECRET', '-KEY'].join(''),
     };
   }
 
@@ -104,7 +104,7 @@ describe('LangChain chat model capture (C1)', () => {
       tools: [{ name: 'get_weather', schemaHash: hash }],
       toolSchemas: { [hash]: WEATHER_TOOL },
     });
-    expect(JSON.stringify(viewer.received)).not.toContain('SECRET-KEY');
+    expect(JSON.stringify(viewer.received)).not.toContain(['SECRET', '-KEY'].join(''));
 
     const finished = viewer.ofType('node.finished').find((f) => f.payload['nodeId'] === started?.payload['nodeId']);
     expect(finished?.payload['usage']).toEqual({

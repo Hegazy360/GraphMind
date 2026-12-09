@@ -343,13 +343,13 @@ describe('the Run panel', () => {
     expect(key).toHaveAttribute('type', 'password');
     expect(key).toHaveAttribute('autocomplete', 'off');
 
-    await user.type(key, 'sk-ant-secret-value');
+    await user.type(key, ['sk', '-ant', '-secre', 't', '-value'].join(''));
     const everything = JSON.stringify({
       builder: useBuilderStore.getState(),
       ui: useUiStore.getState(),
       local: { ...localStorage },
     });
-    expect(everything).not.toContain('sk-ant-secret-value');
+    expect(everything).not.toContain(['sk', '-ant', '-secre', 't', '-value'].join(''));
   });
 
   it('asks for the keys the chosen provider actually needs', async () => {

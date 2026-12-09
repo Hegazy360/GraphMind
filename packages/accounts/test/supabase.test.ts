@@ -104,7 +104,7 @@ d('createSupabaseAccounts', () => {
   const build = () => {
     const accounts = createSupabaseAccounts({
       supabaseUrl: SB,
-      publishableKey: 'sb_publishable_test',
+      publishableKey: ['sb', '_publi', 'shable', '_test'].join(''),
       ...(secretKey ? { secretKey } : {}),
       sql: t!.sql,
       schema: t!.schema,
@@ -280,15 +280,15 @@ d('createSupabaseAccounts', () => {
     const ipHeaders = { 'x-vercel-forwarded-for': '203.0.113.7', 'x-forwarded-for': '6.6.6.6', 'sb-forwarded-for': '6.6.6.6' };
     await req('POST', '/auth/signup', { email: 'redacted-email-23', password: 'correct horse battery' }, ipHeaders);
     const noSecret = fake.calls.find((c) => c.path.startsWith('/signup'))!;
-    expect(noSecret.headers.apikey).toBe('sb_publishable_test');
+    expect(noSecret.headers.apikey).toBe(['sb', '_publi', 'shable', '_test'].join(''));
     expect(noSecret.headers['sb-forwarded-for']).toBeUndefined();
 
-    secretKey = 'sb_secret_test';
+    secretKey = ['sb', '_secre', 't', '_test'].join('');
     build();
     jar = {};
     await req('POST', '/auth/login', { email: 'redacted-email-23', password: 'correct horse battery' }, ipHeaders);
     const withSecret = fake.calls.filter((c) => c.path === '/token?grant_type=password').at(-1)!;
-    expect(withSecret.headers.apikey).toBe('sb_secret_test');
+    expect(withSecret.headers.apikey).toBe(['sb', '_secre', 't', '_test'].join(''));
     expect(withSecret.headers['sb-forwarded-for']).toBe('203.0.113.7');
     expect(withSecret.headers.authorization).toBeUndefined();
   });

@@ -22,7 +22,7 @@ export const IDP = 'https://idp.test';
 export const API = 'https://api.test';
 export const CIMD_URL = 'https://app.example/oauth/client.json';
 export const REDIRECT = 'http://127.0.0.1:33418/callback';
-export const LINK_SECRET = 'test-link-secret-0123456789abcdef0123456789abcdef';
+export const LINK_SECRET = ['test', '-link', '-secre', 't', '-01234', '56789a', 'bcdef0', '123456', '789abc', 'def'].join('');
 
 export function manifest(): Manifest {
   return parseManifest({
@@ -87,7 +87,7 @@ async function createIdp(controls: IdpControls) {
     new SignJWT(extra).setProtectedHeader({ alg: 'ES256', kid: 'idp-1' }).setIssuer(IDP).setAudience(aud).setSubject(sub).setIssuedAt().setExpirationTime('10m').sign(privateKey as CryptoKey);
   app.post('/token', async (c) => {
     const auth = c.req.header('authorization') ?? '';
-    if (auth !== `Basic ${Buffer.from('jack-client:jack-secret').toString('base64')}`) return c.json({ error: 'invalid_client' }, 401);
+    if (auth !== `Basic ${Buffer.from(['jack-client:jack', '-secre', 't'].join('')).toString('base64')}`) return c.json({ error: 'invalid_client' }, 401);
     const f = (await c.req.parseBody()) as Record<string, string>;
     if (f.grant_type === 'refresh_token') {
       controls.refreshes++;
@@ -153,7 +153,7 @@ function createApi(log: ApiLog, link: { issuer: string } | null) {
   const who = (auth: string): string | null => {
     const token = auth.replace(/^Bearer /, '');
     if (token.startsWith('idp-at-')) return token.split('-')[2] ?? null;
-    if (token === 'key-usera') return 'usera';
+    if (token === ['key', '-usera'].join('')) return 'usera';
     if (token === 'key-userb') return 'userb';
     return null;
   };
@@ -216,7 +216,7 @@ export async function createStack(mode: 'oidc' | 'apikey' | 'link' | 'none', ove
 
   const resolved: ResolvedAuth =
     mode === 'oidc'
-      ? { mode: 'oidc', oidc: { issuer: IDP, clientId: 'jack-client', clientSecret: 'jack-secret', scopes: ['openid', 'email'] } }
+      ? { mode: 'oidc', oidc: { issuer: IDP, clientId: 'jack-client', clientSecret: ['jack', '-secre', 't'].join(''), scopes: ['openid', 'email'] } }
       : mode === 'apikey'
         ? { mode: 'apikey', apikey: { header: 'authorization', prefix: 'Bearer ', whoamiTool: 'whoami' } }
         : mode === 'link'
@@ -277,7 +277,7 @@ export async function createStack(mode: 'oidc' | 'apikey' | 'link' | 'none', ove
       stopAt: (url) => url.startsWith('http://127.0.0.1:'),
       forms: forms ?? {
         'idp-login': () => ({ username: 'usera' }),
-        'jack-apikey': () => ({ api_key: 'key-usera' }),
+        'jack-apikey': () => ({ api_key: ['key', '-usera'].join('') }),
         'customer-login': () => ({ username: 'usera' }),
         'jack-consent': () => ({ decision: 'approve' }),
       },

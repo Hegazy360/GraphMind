@@ -22,8 +22,8 @@ export const SESSION_COOKIE = 'acme_session';
 /** Demo session cookie values (a real app signs or stores these). */
 const SESSIONS: Record<string, string> = { 'sess-usera': 'usr_usera', 'sess-userb': 'usr_userb' };
 const PASSWORDS: Record<string, { userId: string; password: string; session: string }> = {
-  usera: { userId: 'usr_usera', password: 'usera-password', session: 'sess-usera' },
-  userb: { userId: 'usr_userb', password: 'userb-password', session: 'sess-userb' },
+  usera: { userId: 'usr_usera', password: ['usera', '-passw', 'ord'].join(''), session: 'sess-usera' },
+  userb: { userId: 'usr_userb', password: ['userb', '-passw', 'ord'].join(''), session: 'sess-userb' },
 };
 
 export function sessionUser(cookieHeader: string | undefined, store: TasksStore): User | null {

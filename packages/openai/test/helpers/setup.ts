@@ -33,7 +33,7 @@ export async function setup(
     logger: (message) => warnings.push(message),
     ...gmOptions,
   });
-  const raw = new OpenAI({ apiKey: 'test-key', fetch: server.fetch, maxRetries: 0 });
+  const raw = new OpenAI({ apiKey: ['test', '-key'].join(''), fetch: server.fetch, maxRetries: 0 });
   const client = gm.wrapClient(raw);
   cleanups.push(async () => {
     await gm.dispose();

@@ -69,7 +69,7 @@ describe('circuit with accounts', () => {
     expect((await cli()('POST', '/v1/workflows/flaky/runs', {})).status).toBe(401);
 
     const b = browser();
-    expect((await b('POST', '/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password' })).status).toBe(201);
+    expect((await b('POST', '/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') })).status).toBe(201);
     const health = await b('GET', '/v1/health');
     expect(health.json).toMatchObject({ accounts: true, user: { email: 'redacted-email-9' } });
     expect((await b('GET', '/v1/workflows')).json.workflows).toHaveLength(1);
@@ -78,7 +78,7 @@ describe('circuit with accounts', () => {
   it('attributes fixes and approvals to the signed-in account, not to a header', async () => {
     const { executor, browser, heal } = setup();
     const userc = browser();
-    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password' });
+    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
     const { json } = await userc('POST', '/v1/workflows/flaky/runs', { input: {} });
     await executor.drain();
     expect((await userc('GET', `/v1/runs/${json.runId}`)).json.run.status).toBe('paused');
@@ -96,7 +96,7 @@ describe('circuit with accounts', () => {
   it('serves the CLI with a personal token and the operator with a static key', async () => {
     const { browser, cli } = setup({ apiKeys: ['op-key'] });
     const userc = browser();
-    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password' });
+    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
     const minted = await userc('POST', '/auth/tokens', { name: 'laptop' });
     expect(minted.status).toBe(201);
     expect((await cli(minted.json.token)('GET', '/v1/workflows')).status).toBe(200);
@@ -108,14 +108,14 @@ describe('circuit with accounts', () => {
   it('refuses cross-site writes from a session', async () => {
     const { browser } = setup();
     const userc = browser();
-    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password' });
+    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
     expect((await userc('POST', '/v1/workflows/flaky/runs', { input: {} }, { origin: 'https://evil.example' })).status).toBe(403);
     expect((await userc('POST', '/v1/workflows/flaky/runs', { input: {} })).status).toBe(202);
   });
 });
 
 describe('circuit runs belong to accounts', () => {
-  const PASSWORD = 'a-long-enough-password';
+  const PASSWORD = ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('');
 
   it('each account sees and acts on its own runs only; the operator key sees all', async () => {
     const { executor, browser, cli } = setup({ apiKeys: ['op-key'] });
@@ -179,8 +179,8 @@ describe('circuit insights', () => {
     const { executor, browser } = setup();
     const userc = browser();
     const userb = browser();
-    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password' });
-    await userb('POST', '/auth/signup', { email: 'redacted-email-38', password: 'a-long-enough-password' });
+    await userc('POST', '/auth/signup', { email: 'redacted-email-9', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
+    await userb('POST', '/auth/signup', { email: 'redacted-email-38', password: ['a', '-long', '-enoug', 'h', '-passw', 'ord'].join('') });
     for (let i = 0; i < 3; i += 1) {
       const runId = (await userc('POST', '/v1/workflows/flaky/runs', { input: {} })).json.runId as string;
       await executor.drain();

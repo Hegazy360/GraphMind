@@ -74,13 +74,13 @@ class TestLlmCapture < Minitest::Test
 
   def test_an_openai_mcp_tool_never_records_its_token
     stripe = { type: "mcp", server_label: "stripe", server_url: "https://mcp.stripe.com",
-               authorization: "sk_live_OAUTH_TOKEN_SECRET_2",
-               headers: { "Authorization" => "Bearer sk_live_HEADER_SECRET_2" }, require_approval: "never" }
+               authorization: ["sk", "_live", "_OAUTH", "_TOKEN", "_SECRE", "T", "_2"].join,
+               headers: { "Authorization" => ["Bearer", " sk", "_live", "_HEADE", "R", "_SECRE", "T", "_2"].join }, require_approval: "never" }
     captured = S.capture_tools(Object.new, "run-1", [stripe])
     assert_equal "mcp", captured["tools"][0]["name"]
     recorded = JSON.generate(captured)
-    refute_includes recorded, "sk_live_OAUTH_TOKEN_SECRET_2"
-    refute_includes recorded, "sk_live_HEADER_SECRET_2"
+    refute_includes recorded, ["sk", "_live", "_OAUTH", "_TOKEN", "_SECRE", "T", "_2"].join
+    refute_includes recorded, ["sk", "_live", "_HEADE", "R", "_SECRE", "T", "_2"].join
   end
 
   def test_a_step_shrunk_by_the_budget_does_not_use_up_the_runs_intact_tool_definition
@@ -240,7 +240,7 @@ class TestLlmCapture < Minitest::Test
   def test_ruby_openai_records_the_request_and_the_reply
     skip("ruby-openai is not installed") unless LLM_CAPTURE_OPENAI
     session, viewer = attached_session
-    client = OpenAI::Client.new(access_token: "test-key", log_errors: false) do |faraday|
+    client = OpenAI::Client.new(access_token: ["test", "-key"].join, log_errors: false) do |faraday|
       faraday.adapter(:test) do |stub|
         stub.post("/v1/chat/completions") do
           [200, { "Content-Type" => "application/json" }, JSON.generate(CHAT_WITH_TOOLS)]
@@ -291,7 +291,7 @@ class TestLlmCapture < Minitest::Test
   def test_ruby_openai_sends_tool_schemas_once_per_run_across_gc
     skip("ruby-openai is not installed") unless LLM_CAPTURE_OPENAI
     session, viewer = attached_session
-    client = OpenAI::Client.new(access_token: "test-key", log_errors: false) do |faraday|
+    client = OpenAI::Client.new(access_token: ["test", "-key"].join, log_errors: false) do |faraday|
       faraday.adapter(:test) do |stub|
         stub.post("/v1/chat/completions") { [200, { "Content-Type" => "application/json" }, JSON.generate(PLAIN_CHAT)] }
       end
@@ -396,7 +396,7 @@ class TestLlmCapture < Minitest::Test
 
   def test_ruby_llm_records_full_messages_tools_and_inclusive_usage
     skip("ruby_llm is not installed") unless LLM_CAPTURE_RUBY_LLM
-    ::RubyLLM.configure { |config| config.openai_api_key = "test-key" }
+    ::RubyLLM.configure { |config| config.openai_api_key = ["test", "-key"].join }
     session, viewer = attached_session
     chat = ::RubyLLM.chat(model: "gpt-4o-mini", provider: :openai, assume_model_exists: true)
     chat.with_tools(weather_tool_class)

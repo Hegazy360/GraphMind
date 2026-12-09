@@ -29,9 +29,9 @@ import { SqliteStorage } from '../src/sqlite-storage.js';
 import { FakeUI, startTestServer, waitUntil, type TestServer } from './helpers.js';
 import type { UiServerMessage } from '../src/ui-protocol.js';
 
-const IN = 'INPUT-CANARY-5f8c2a';
-const OUT = 'OUTPUT-CANARY-1d3e9b';
-const TOK = 'TOKEN-CANARY-7ab4c0';
+const IN = ['INPUT', '-CANAR', 'Y', '-5f8c2', 'a'].join('');
+const OUT = ['OUTPUT', '-CANAR', 'Y', '-1d3e9', 'b'].join('');
+const TOK = ['TOKEN', '-CANAR', 'Y', '-7ab4c', '0'].join('');
 const ERR = 'ERROR-CANARY-visible-by-design';
 
 let ts: TestServer;

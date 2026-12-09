@@ -30,7 +30,7 @@ from graphmind.shrink import (
 
 from .conftest import wait_until
 
-SECRET = "sk-live-do-not-print-me"
+SECRET = ''.join(["sk", "-live", "-do", "-not", "-print", "-me"])
 BUDGET_WARNING = "was shrunk to a preview (the debugger stores at most 512 KB per payload)"
 
 

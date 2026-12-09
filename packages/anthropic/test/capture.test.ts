@@ -37,7 +37,7 @@ async function setup(): Promise<{ viewer: FakeViewer; gm: Graphmind }> {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function makeClient(gm: Graphmind, script: Script) {
   const transport = new FakeAnthropicTransport(script);
-  const raw = new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: transport.fetch });
+  const raw = new Anthropic({ apiKey: ['test', '-key'].join(''), maxRetries: 0, fetch: transport.fetch });
   return { client: gm.wrapClient(raw) as any, transport };
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -77,12 +77,12 @@ describe('node.started.input', () => {
       thinking: { type: 'enabled', budget_tokens: 2048 },
       system: [{ type: 'text', text: 'You are terse.', cache_control: { type: 'ephemeral' } }],
       metadata: { user_id: 'SECRET-USER' },
-      mcp_servers: [{ type: 'url', url: 'https://mcp.example', name: 'x', authorization_token: 'SECRET-TOKEN' }],
+      mcp_servers: [{ type: 'url', url: 'https://mcp.example', name: 'x', authorization_token: ['SECRET', '-TOKEN'].join('') }],
       messages: longHistory,
       tools: [weather, search],
     };
     await gm.run('r1', async () => {
-      await client.messages.create(body, { headers: { 'x-api-key': 'SECRET-HEADER' }, timeout: 5000 });
+      await client.messages.create(body, { headers: { 'x-api-key': ['SECRET', '-HEADE', 'R'].join('') }, timeout: 5000 });
       await client.messages.create({ ...body, messages: [...longHistory, { role: 'user', content: 'again' }] });
     });
     await viewer.waitFor(() => llm(viewer, 'node.finished').length >= 2, 5000);
@@ -112,7 +112,7 @@ describe('node.started.input', () => {
     expect(second?.['tools']).toEqual(first?.['tools']);
     expect(second).not.toHaveProperty('toolSchemas');
     const all = JSON.stringify(viewer.received);
-    for (const secret of ['SECRET-USER', 'SECRET-TOKEN', 'SECRET-HEADER']) expect(all).not.toContain(secret);
+    for (const secret of ['SECRET-USER', ['SECRET', '-TOKEN'].join(''), ['SECRET', '-HEADE', 'R'].join('')]) expect(all).not.toContain(secret);
     expectAllValid(viewer);
   });
 

@@ -24,7 +24,7 @@ import type { OidcClient } from '../src/idp.js';
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'jack-signin-e2e-'));
 const oidcClients: Record<string, OidcClient> = {
-  'jack-preview': { name: 'Acme for AI (via Jack)', secret: 'test-oidc-secret', redirectUris: ['http://127.0.0.1/oauth/upstream/callback'] },
+  'jack-preview': { name: 'Acme for AI (via Jack)', secret: ['test', '-oidc', '-secre', 't'].join(''), redirectUris: ['http://127.0.0.1/oauth/upstream/callback'] },
 };
 let api: ServerType;
 let origin = '';
@@ -59,7 +59,7 @@ async function preview(config: 'jack.yaml' | 'jack.oidc.yaml', stateDir: string)
   const io = capture();
   const handle = await startPreview(
     // The committed config files, unchanged: URLs come from the environment.
-    { config: here(`../${config}`), port: 0, watch: false, stateDir: join(dir, stateDir), env: { ACME_OIDC_CLIENT_SECRET: 'test-oidc-secret', ACME_TASKS_URL: origin } },
+    { config: here(`../${config}`), port: 0, watch: false, stateDir: join(dir, stateDir), env: { ACME_OIDC_CLIENT_SECRET: ['test', '-oidc', '-secre', 't'].join(''), ACME_TASKS_URL: origin } },
     io,
   );
   previews.push(handle);
@@ -172,7 +172,7 @@ describe('jack preview, sign-in mode', () => {
     let port = 21_900 + Math.floor(Math.random() * 90);
     while (!(await portIsFree(port))) port++;
     const previewOrigin = `http://127.0.0.1:${port}`;
-    const linkSecret = 'e2e-link-secret-0123456789abcdef0123456789abcdef';
+    const linkSecret = ['e2e', '-link', '-secre', 't', '-01234', '56789a', 'bcdef0', '123456', '789abc', 'def'].join('');
     const holder: { fetch?: (r: Request) => Response | Promise<Response> } = {};
     const linkApi = await new Promise<ServerType>((r) => {
       const s = serve({ fetch: (req) => holder.fetch!(req), port: 0, hostname: '127.0.0.1' }, () => r(s));

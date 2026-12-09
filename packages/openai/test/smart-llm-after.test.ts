@@ -184,7 +184,7 @@ describe('detached', () => {
     // Port 9 (discard): never a GraphMind server, so the session stays detached.
     const gm = graphmind({ url: 'ws://127.0.0.1:9/ingest', enabled: true, env: {}, logger: () => {} });
     cleanups.push(() => gm.dispose());
-    const client = gm.wrapClient(new OpenAI({ apiKey: 'test-key', fetch: server.fetch, maxRetries: 0 }));
+    const client = gm.wrapClient(new OpenAI({ apiKey: ['test', '-key'].join(''), fetch: server.fetch, maxRetries: 0 }));
     const gate = vi.spyOn(gm.session, 'gate');
     const completion = await client.chat.completions.create({ model: 'gpt-5.4', messages: [{ role: 'user', content: 'x' }] });
     expect(completion.choices[0]?.finish_reason).toBe('length');

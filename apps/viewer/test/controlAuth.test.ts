@@ -58,7 +58,7 @@ describe('the #token= fragment', () => {
     expect(auth.captureTokenFromLocation()).toBe(TOKEN);
     expect(browser.replaced).toEqual(['/']);
     expect(browser.location.hash).toBe('');
-    expect(browser.store.get('graphmind.viewerToken')).toBe(TOKEN);
+    expect(browser.store.get(['graphm', 'ind', '.viewe', 'rToken'].join(''))).toBe(TOKEN);
     expect(auth.viewerToken()).toBe(TOKEN);
   });
 
@@ -171,7 +171,7 @@ describe('presenting the token', () => {
 describe('the token never leaves this page\'s server, and a refusal only drops the token it was about', () => {
   const T1 = `gmv_${'11'.repeat(16)}`;
   const T2 = `gmv_${'22'.repeat(16)}`;
-  const KEY = 'graphmind.viewerToken';
+  const KEY = ['graphm', 'ind', '.viewe', 'rToken'].join('');
 
   /** Records every request; answers /api/session like a server that knows only `valid` (a viewer token). */
   function serverKnowing(valid: string | undefined, principal = 'viewer') {

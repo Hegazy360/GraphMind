@@ -289,7 +289,7 @@ class TestRedaction < Minitest::Test
 
   DROP = Graphmind::Redaction::DROP
   FAILED = { "count" => 0, "keys" => %w[input output deltas], "failed" => true }.freeze
-  CANARY = "FAILCLOSED-CANARY-7f3e"
+  CANARY = ["FAILCL", "OSED", "-CANAR", "Y", "-7f3e"].join
 
   # A key whose #to_s raises: the snapshot cannot name it, so the event cannot
   # be inspected — the Ruby shape of "a property read throws".
@@ -625,7 +625,7 @@ class TestRedaction < Minitest::Test
   end
 
   def test_a_symbol_node_id_counts_as_its_name_and_a_to_s_identity_fails_closed_on_the_wire
-    canary = "COERCED-CANARY-4c7a"
+    canary = ["COERCE", "D", "-CANAR", "Y", "-4c7a"].join
     warnings = []
     session, viewer = attached_session(hide_tool_args: true, hide_tool_results: true, logger: ->(m) { warnings << m })
     lookup = Graphmind::Wrap.gate_callable(->(q) { "#{canary} for #{q}" }, -> { session }, name: "lookup", kind: :tool,

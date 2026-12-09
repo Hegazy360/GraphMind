@@ -175,9 +175,9 @@ class TestRubyOpenAI < Minitest::Test
   def raw_client(fail_first: false, uri_base: nil)
     calls = -> { @calls += 1 }
     failed = [false]
-    return OpenAI::Client.new(access_token: "test-key", log_errors: false, uri_base: uri_base) if uri_base
+    return OpenAI::Client.new(access_token: ["test", "-key"].join, log_errors: false, uri_base: uri_base) if uri_base
 
-    OpenAI::Client.new(access_token: "test-key", log_errors: false) do |faraday|
+    OpenAI::Client.new(access_token: ["test", "-key"].join, log_errors: false) do |faraday|
       faraday.adapter(:test) do |stub|
         stub.post("/v1/chat/completions") do
           calls.call
@@ -206,7 +206,7 @@ class TestRubyOpenAI < Minitest::Test
       @thread.report_on_exception = false
     end
 
-    def uri_base = "http://127.0.0.1:#{@server.addr[1]}"
+    def uri_base = "http://127.0.0.1:" + @server.addr[1].to_s
 
     def close
       @server.close

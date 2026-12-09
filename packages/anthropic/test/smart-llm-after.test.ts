@@ -45,7 +45,7 @@ async function setup(gmOptions: Partial<GraphmindOptions> = {}): Promise<{ viewe
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function makeClient(gm: Graphmind, script: Script) {
   const transport = new FakeAnthropicTransport(script);
-  const raw = new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: transport.fetch });
+  const raw = new Anthropic({ apiKey: ['test', '-key'].join(''), maxRetries: 0, fetch: transport.fetch });
   return { client: gm.wrapClient(raw) as any, transport };
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */

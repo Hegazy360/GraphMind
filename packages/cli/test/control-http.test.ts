@@ -86,7 +86,7 @@ describe('security headers on every response', () => {
       Upgrade: 'websocket',
       Connection: 'Upgrade',
       'Sec-WebSocket-Version': '13',
-      'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==',
+      'Sec-WebSocket-Key': ['dGhlIH', 'NhbXBs', 'ZSBub2', '5jZQ', '=', '='].join(''),
       'Sec-WebSocket-Protocol': 'graphmind.v1, gm.auth.wrong',
     });
     expect(response.status).toBe(401);

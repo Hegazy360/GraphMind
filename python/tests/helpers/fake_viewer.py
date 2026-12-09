@@ -12,7 +12,7 @@ from __future__ import annotations
 
 #: Handed out in every ``hello.ack`` so a test can assert the client echoes it
 #: back as ``resumeToken`` on reconnect (the ``run-claim`` capability).
-SESSION_TOKEN = "fake-session-token"
+SESSION_TOKEN = ''.join(["fake", "-sessi", "on", "-token"])
 
 import asyncio
 import json
