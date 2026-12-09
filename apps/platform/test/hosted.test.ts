@@ -109,7 +109,7 @@ dpg('production mode (Postgres + Supabase Auth)', () => {
     const url = String(input);
     if (url.endsWith('/auth/v1/.well-known/jwks.json')) return Response.json({ keys: [jwk] });
     if (url.endsWith('/auth/v1/token?grant_type=password')) {
-      return Response.json({ access_token: access('11111111-1111-4111-8111-111111111111', 'redacted-email-34'), refresh_token: 'rt1' });
+      return Response.json({ access_token: access('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'redacted-email-34'), refresh_token: 'rt1' });
     }
     if (url.endsWith('/api/internal/tick')) {
       kicks.push(String((init?.headers as Record<string, string>)?.authorization));

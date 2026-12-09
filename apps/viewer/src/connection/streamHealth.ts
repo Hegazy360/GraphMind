@@ -85,7 +85,7 @@ export function noteEventAge(ts: number, now: number = Date.now()): void {
   publish();
 }
 
-/** Forget everything — a new socket, or a test starting clean. */
+/** Reset all state — a new socket, or a test starting clean. */
 export function resetStreamHealth(): void {
   pending = { catchUp: {}, lagMs: 0, lagAt: 0 };
   lastFlushAt = 0;

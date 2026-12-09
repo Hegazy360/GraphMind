@@ -325,7 +325,7 @@ describe('first writer wins', () => {
     // ITS request; a malformed one is never echoed.
     two.control('exec.resume', held.runId, { pauseId: 'p1', action: 'abort', requestId: 'edit-abc.123' });
     expect(await errorFrame(two)).toMatchObject({ code: 'pause-taken', requestId: 'edit-abc.123', pauseId: 'p1' });
-    two.control('exec.resume', held.runId, { pauseId: 'p1', action: 'abort', requestId: 'bad id‮' });
+    two.control('exec.resume', held.runId, { pauseId: 'p1', action: 'abort', requestId: ('bad id' + String.fromCodePoint(0x202e)) });
     expect(await errorFrame(two)).not.toHaveProperty('requestId');
     expect(held.resumes.map((r) => r.action)).toEqual(['continue']);
     // The app answers the winner (a legacy client, no requestId echo).
@@ -429,7 +429,7 @@ describe('first writer wins', () => {
     held.app.send('exec.refused', held.runId, {
       pauseId: 'p1',
       code: 'schema',
-      message: '\u001b[2Jbad\u202E arg\u0007',
+      message: ('\u001b[2Jbad' + String.fromCodePoint(0x202e) + ' arg\u0007'),
       requestId: held.resumes[0]?.requestId as string,
     });
     const answer = await pending;
@@ -441,7 +441,7 @@ describe('first writer wins', () => {
     const ts = await boot({ allowControl: 'resume' });
     const held = await heldApp(ts.port, { answer: 'echo' });
     await waitForPause(ts, 'p1');
-    const answer = await postResume(ts.port, held.runId, 'p1', { action: 'continue', requestId: 'id\u202E\u0007<b>' }, ts.server.tokens.agent);
+    const answer = await postResume(ts.port, held.runId, 'p1', { action: 'continue', requestId: ('id' + String.fromCodePoint(0x202e) + '\u0007<b>') }, ts.server.tokens.agent);
     expect(answer.body.outcome).toBe('resumed');
     expect(held.resumes[0]?.requestId).toMatch(/^[0-9a-f-]{36}$/);
     expect(answer.body.requestId).toBe(held.resumes[0]?.requestId);
@@ -689,13 +689,14 @@ describe('principal and operator', () => {
     const ts = await boot({ allowControl: 'resume' });
     const held = await heldApp(ts.port, { answer: 'echo' });
     await waitForPause(ts, 'p1');
-    const hostile = `\u202Eevil\u2066 bot\u0007\n${'x'.repeat(200)}`;
+    const hostile = `${String.fromCodePoint(0x202e)}evil${String.fromCodePoint(0x2066)} bot\u0007\n${'x'.repeat(200)}`;
     await postResume(ts.port, held.runId, 'p1', { action: 'continue', operator: hostile }, ts.server.tokens.agent);
     const [stored] = await storedResumed(ts, held.runId);
     const operator = stored?.['operator'] as string;
     expect(operator.startsWith('evil botx')).toBe(true);
     expect([...operator]).toHaveLength(64);
-    expect(operator).not.toMatch(/[\u0000-\u001F\u202A-\u202E\u2066-\u2069]/u);
+    const u = (cp: number): string => `\\u${cp.toString(16).padStart(4, '0')}`;
+    expect(operator).not.toMatch(new RegExp(`[${u(0x0)}-${u(0x1f)}${u(0x202a)}-${u(0x202e)}${u(0x2066)}-${u(0x2069)}]`, 'u'));
     await held.app.close();
   });
 });

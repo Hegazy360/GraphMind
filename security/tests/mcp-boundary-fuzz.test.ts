@@ -162,7 +162,7 @@ describe('hostile arguments from an untrusted MCP client', () => {
 
 describe('a hostile host result', () => {
   it('reaches the client unchanged and is recorded without incident', async () => {
-    peer.behaviour = { result: { text: '\ud800 ‮', big: 'B'.repeat(700 * 1024) } };
+    peer.behaviour = { result: { text: ('\ud800' + String.fromCodePoint(0x2028) + String.fromCodePoint(0x202e)), big: 'B'.repeat(700 * 1024) } };
     const result = await callEcho({ ask: 'big' });
     peer.behaviour = {};
     expect(result.ok).toBe(true);
@@ -210,7 +210,7 @@ describe('inject: whatever the operator types must become a valid MCP result', (
     ['an array', [1, 2, 3]],
     ['a real CallToolResult', { content: [{ type: 'text', text: 'hand-built' }] }],
     ['a lone surrogate', '\ud800'],
-    ['U+2028 and an RTL override', ' ‮gnp.exe'],
+    ['a line separator and an RTL override', (String.fromCodePoint(0x2028) + String.fromCodePoint(0x202e) + 'gnp.exe')],
     ['a NUL byte', `a${String.fromCharCode(0)}b`],
     ['a deeply nested object', { a: { b: { c: { d: { e: 'deep' } } } } }],
     ['a 1 MB string', 'C'.repeat(1024 * 1024)],

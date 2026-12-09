@@ -3,7 +3,7 @@
  *
  * Every string here is a unique, high-entropy token that cannot occur
  * naturally in a GraphMind artifact. Each one is planted in exactly one place
- * a secret realistically lives, and each one is classified:
+ * a secret realistically lives, and each one is labelled:
  *
  *   'forbidden'  — a credential the user NEVER put in the data path (an API
  *                  key, an auth header, a client-config secret, a process

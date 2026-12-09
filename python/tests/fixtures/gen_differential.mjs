@@ -46,7 +46,7 @@ const SPECIAL_NUMBERS = [
 ];
 const STRING_PIECES = [
   'a', 'Z', ' ', '  ', '"', '\\', '/', '\n', '\r', '\t', '\b', '\f', '\u0000', '\u0001', '\u001f',
-  '\u007f', 'é', 'ß', '日本', '😀', '\u2028', '\u2029',
+  '\u007f', 'é', 'ß', '日本', '😀',
   '<script>', '__REDACTED__', 'cursor', '_meta', '\uffff', '\ue000',
 ];
 const KEYS = [

@@ -540,7 +540,7 @@ function viewSignin(el) {
       );
     } else if (mode === 'oidc') {
       fields.replaceChildren(
-        h('p', { class: 'muted' }, 'Users log in with your existing login (Auth0, Okta, Cognito, Keycloak, Entra, your own). Register Jack there as a confidential client:'),
+        h('p', { class: 'muted' }, 'Users log in with your existing login (Auth0, Okta, Cognito, Keycloak, Entra, your own). Register Jack there as a client with a client secret:'),
         h('label', { class: 'field' }, 'Redirect URI to register'),
         copyBox(oidcRedirectUri, 'oidc-redirect'),
         h('label', { class: 'field' }, 'Issuer URL ', h('span', { class: 'hint' }, '/.well-known/openid-configuration must work there')),

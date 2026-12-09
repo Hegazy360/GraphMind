@@ -7,7 +7,7 @@
  * `refundPayment` with different amounts are not, however similar the
  * replies read.
  *
- * Divergences are CLASSIFIED rather than collapsed into pass/fail, because
+ * Divergences are SORTED BY KIND rather than collapsed into pass/fail, because
  * the four kinds mean different things to whoever is reading:
  *
  *   regression          a call the recording made is gone, or failed where

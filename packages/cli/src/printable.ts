@@ -12,9 +12,15 @@
 /**
  * C0/C1 controls (line feeds included — a value never spans lines), the bidi
  * marks, embeddings, overrides and isolates, and the line/paragraph
- * separators. Same set as the client's `sanitizeShortText`, plus U+2028/9.
+ * separators. Same set as the client's `sanitizeShortText`, plus the line and
+ * paragraph separators.
  */
-const UNPRINTABLE = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/;
+/** `\uXXXX` for a code point, so the character class below names its members by number. */
+const uEscape = (cp: number): string => `\\u${cp.toString(16).padStart(4, '0')}`;
+const UNPRINTABLE = new RegExp(
+  `[${uEscape(0x0)}-${uEscape(0x1f)}${uEscape(0x7f)}-${uEscape(0x9f)}${uEscape(0x200e)}${uEscape(0x200f)}` +
+    `${uEscape(0x2028)}${uEscape(0x2029)}${uEscape(0x202a)}-${uEscape(0x202e)}${uEscape(0x2066)}-${uEscape(0x2069)}]`,
+);
 const UNPRINTABLE_ALL = new RegExp(UNPRINTABLE.source, 'g');
 
 /** Does `text` carry anything `printable` would rewrite? */

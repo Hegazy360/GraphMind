@@ -12,8 +12,8 @@ import type { ParamType, ToolParam, ToolSpec, WorkflowSpec } from '../spec.js';
 
 /**
  * A JavaScript / TypeScript string literal. JSON.stringify's escapes are a
- * subset of JS's, and the two line terminators JSON leaves raw (U+2028 and
- * U+2029) are legal inside a JS string since ES2019, so the output is always
+ * subset of JS's, and the two line terminators JSON leaves raw (the line and
+ * paragraph separators) are legal inside a JS string since ES2019, so the output is always
  * a valid literal.
  */
 export function tsString(value: string): string {

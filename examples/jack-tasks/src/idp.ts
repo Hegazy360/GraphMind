@@ -7,7 +7,7 @@
  * Deliberately minimal and NOT for production use: in-memory state,
  * demo passwords, one signing key per process. What it does implement
  * correctly is what Jack relies on: authorization code + PKCE, exact
- * redirect URI matching, confidential client auth, nonce in the id_token,
+ * redirect URI matching, client-secret authentication, nonce in the id_token,
  * scoped access tokens, rotating refresh tokens.
  */
 import { createHash, randomBytes } from 'node:crypto';
@@ -173,7 +173,7 @@ export async function createIdp(opts: IdpOptions) {
 
   app.post('/oauth/token', async (c) => {
     const f = Object.fromEntries(Object.entries(await c.req.parseBody()).map(([k, v]) => [k, String(v)]));
-    // Confidential clients: HTTP Basic (preferred) or client_secret_post.
+    // Clients with a secret: HTTP Basic (preferred) or client_secret_post.
     let clientId = f.client_id;
     let secret = f.client_secret;
     const basic = c.req.header('authorization');

@@ -233,7 +233,7 @@ export function generateStressRun(options: StressOptions = {}): StressRun {
     emit('node.finished', {
       nodeId: workerId,
       instanceId: `${workerId}#1`,
-      output: { classified: 12, flagged: Math.floor(random() * 3) },
+      output: { sorted: 12, flagged: Math.floor(random() * 3) },
       durationMs: 2000 + Math.floor(random() * 6000),
       status: 'ok',
     }, 15);

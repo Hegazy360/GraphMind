@@ -169,7 +169,7 @@ Two layers of generation, because the parser has two doors (`src/fuzz.ts`):
 
 Both are a mix: `fast-check` picks from a hand-written corpus as often as it
 generates. Property-based generation is good at breadth and bad at the specific
-pathological literal, and it is the literals (`"__proto__"`, `U+2028`, `1e999`)
+pathological literal, and it is the literals (`"__proto__"`, the line separator, `1e999`)
 that break things.
 
 Those frames are then driven at the real thing. `src/wire.ts` boots a real
@@ -367,7 +367,7 @@ Attacked and held. These are results, not assumptions.
   the whole hostile corpus and 400 generated frames.
 - **Everything stored is still a valid envelope**, apart from finding 3 —
   including unknown types (tolerated by contract), 250 generated JSON payloads,
-  and every unicode class: NUL, lone surrogates, U+2028/9, RTL overrides,
+  and every unicode class: NUL, lone surrogates, line/paragraph separators, RTL overrides,
   noncharacters, zero-width joiners, combining-mark explosions.
 - **Ingest sockets are write-only for run data.** An attacker who claims a run
   reads its control traffic (finding 1), never its events.
@@ -408,7 +408,7 @@ by a real `Client` over the SDK's in-memory transport:
   on the way out — so a bad coercion would fail a request the host never even
   ran. Twelve shapes were injected through a real gate (bare string, number,
   `null`, object, array, a hand-built `CallToolResult`, a lone surrogate,
-  U+2028 + an RTL override, a NUL byte, a nested object, a 1 MB string, a
+  a line separator + an RTL override, a NUL byte, a nested object, a 1 MB string, a
   `__proto__` key). All twelve produced a result the client accepted, the host
   handler never ran, and nothing was polluted.
 

@@ -132,7 +132,7 @@ class TestOversize < Minitest::Test
     session = new_session(url: DEAD_URL)
     payloads = [
       ["node.started", { "nodeId" => "tool:a", "kind" => "tool", "name" => "a", "instanceId" => "u1",
-                         "input" => { "q" => "café 中 \u{1F600} \"quoted\" \\ \n   /", "n" => [1, 2.5, 1e20, -0.0, 2**64] } }],
+                         "input" => { "q" => ("café 中 \u{1F600} \"quoted\" \\ \n " + [0x2028].pack("U") + " /"), "n" => [1, 2.5, 1e20, -0.0, 2**64] } }],
       ["graph.hint", { "nodes" => [{ "nodeId" => "tool:a", "kind" => "tool", "name" => "a" }] }],
       ["custom.type", { sym: :val, "nested" => { "deep" => [nil, true, false] } }],
       ["node.started", { "nodeId" => "tool:b", "kind" => "tool", "name" => "b", "instanceId" => "u2",

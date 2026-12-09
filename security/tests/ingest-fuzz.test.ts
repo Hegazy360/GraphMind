@@ -372,8 +372,8 @@ describe('hostile values in the fields the server itself reads', () => {
     // overrides, line separators, SQL injection, path traversal and prototype
     // keys are all just text, and must be stored and served back verbatim.
     const ids = [
-      'run  ',
-      'run‮gnp.exe',
+      ('run' + String.fromCodePoint(0x2028) + String.fromCodePoint(0x2029)),
+      ('run' + String.fromCodePoint(0x202e) + 'gnp.exe'),
       "run'; DROP TABLE events; --",
       'run../../etc/passwd',
       '__proto__',

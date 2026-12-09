@@ -433,7 +433,7 @@ describe('S9: the audit trail is the hub\'s', () => {
   it('principal comes from the credential; an app cannot forge it; the operator label is sanitized text', async () => {
     const server = await boot({ allowControl: 'resume' });
     const v = await victim(server);
-    const label = '\u202Eroot\u2066 (admin)\u0007';
+    const label = (String.fromCodePoint(0x202e) + 'root' + String.fromCodePoint(0x2066) + ' (admin)\u0007');
     const answer = await post(server, v.runId, v.pauseId, { action: 'continue', operator: label }, server.tokens.agent);
     expect(answer.body).toMatchObject({ outcome: 'resumed', principal: 'agent' });
     await waitUntil(() => server.storage.listEvents(v.runId).events.some((e) => e.type === 'exec.resumed'), 5_000);

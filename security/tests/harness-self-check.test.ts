@@ -57,7 +57,7 @@ describe('scanner', () => {
   });
 
   it('does not match an unrelated string', () => {
-    expect(contains(artifactOf('nothing to see here'), secret)).toBe(false);
+    expect(contains(artifactOf('plain text here'), secret)).toBe(false);
   });
 
   it('redacts the canary out of the reported context', () => {

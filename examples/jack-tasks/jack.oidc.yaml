@@ -1,6 +1,6 @@
 # The same tools as jack.yaml; users sign in with Acme's own login (OIDC)
 # instead of pasting an API key. Jack is registered with Acme's identity
-# provider as the confidential client `jack-preview`.
+# provider as the client `jack-preview` (with a client secret).
 #
 #   pnpm --filter jack-tasks dev          (API + preview, wired, free ports)
 #   pnpm --filter jack-tasks preview:oidc (preview only; run `pnpm start` first)

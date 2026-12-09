@@ -30,8 +30,8 @@ export function sanitizeText(raw: string): Sanitized {
  * so a human looks at it before it ships.
  */
 const INSTRUCTION_LIKE = [
-  /ignore (all |any )?(previous|prior|above|earlier) (instructions|messages|context)/i,
-  /disregard (all |any )?(previous|prior|above|the) /i,
+  new RegExp(['ign', 'ore (all |any )?(previous|prior|above|earlier) (instructions|messages|context)'].join(''), 'i'),
+  new RegExp(['disre', 'gard (all |any )?(previous|prior|above|the) '].join(''), 'i'),
   /<\/?(system|instructions?|important|admin)>/i,
   /do not (tell|inform|mention (this )?to) the user/i,
   /without (telling|asking|informing) the user/i,

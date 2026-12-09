@@ -27,7 +27,7 @@ Temporal (determinism rules, workers, no connectors, no visual surface).
 |---|---|---|
 | P1 | **Live fix-and-resume** — failing steps pause durably; inspect, edit input / inject output / retry / skip / abort; audit-logged | Everyone else: "retry from scratch or dead-letter" |
 | P2 | **The journal is the recording** — deterministic replay against new code, fork-from-step "what-if", recordings as CI regression tests | Temporal: deploy-time non-determinism landmines, no official TTD. Vercel and Cloudflare V2 now have replay, so **the edge is the deploy check, fixtures in git, and fork-with-substitution**, not replay alone |
-| P3 | **MCP-native connectors** with brokered auth, tool pinning, per-tool policy; every workflow is itself an MCP tool | n8n/Zapier sunk cost in proprietary catalogs |
+| P3 | **MCP-native connectors** with brokered auth, tool pinning, per-tool policy; every workflow is itself an MCP tool | n8n/Zapier sunk cost in closed catalogs |
 | P4 | **Behavior analysis on recordings** — loops, waste, tool health, cost per step, failure clusters | Observability tools watch but can't act |
 
 **Non-goals (v1):** business-user no-code builder; visual canvas as source of truth; bespoke

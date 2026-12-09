@@ -240,7 +240,7 @@ export async function adversarialScenario(flags: Flags): Promise<Section> {
         sec,
         `${biggestAccepted.mb} MB x3 more`,
         `RSS ${fmtBytes(repeatRss)}`,
-        repeatRss > biggestAccepted.rss * 1.5 ? 'still climbing' : 'plateau, not a leak',
+        repeatRss > biggestAccepted.rss * 1.5 ? 'still climbing' : 'levels off',
       );
     }
     const afterGc = await server.gc();

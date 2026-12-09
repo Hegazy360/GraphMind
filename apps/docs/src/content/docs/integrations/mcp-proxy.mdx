@@ -139,9 +139,9 @@ The proxy holds *frames*, so the four actions map onto protocol actions:
 | | Held request (`before`) | Held response (`after`, or `error`) |
 | --- | --- | --- |
 | `continue` | Forward unchanged. With [edited arguments](/debugging/edit-arguments/) (a `tools/call`, 0.6): forward the held frame with only its `params.arguments` spliced in — the id, `name`, `_meta` and every other byte stay the client's own | Forward unchanged |
-| `inject` | Do not forward; answer the sender with your value as the JSON-RPC `result` | Forward a rewritten frame carrying your value |
+| `inject` | Hold it back; answer the sender with your value as the JSON-RPC `result` | Forward a rewritten frame carrying your value |
 | `retry` | Same as `continue` — nothing has run yet | Drop it and re-send the request; the node stays open until the new answer. It re-sends the original request bytes — unless you send edited arguments with the retry, or an earlier edit of this call was accepted: then the rewritten request, with the latest accepted arguments |
-| `abort` | Do not forward; answer the sender with a JSON-RPC error (`-32099`) | Drop it and answer the requester with `-32099` |
+| `abort` | Hold it back; answer the sender with a JSON-RPC error (`-32099`) | Drop it and answer the requester with `-32099` |
 
 A **notification** has no id and no answer, so it only has a `before` gate: `continue` forwards,
 `inject` forwards your object in its place, `abort` swallows it.

@@ -123,7 +123,7 @@ queue depth, not the system. Paced below the ceiling, GraphMind is a live view.
 | 32 MB | 4.16 KB | 32 MB in full | **303 MB** |
 
 Repeating an 8 MB frame four times leaves RSS dead flat (173 → 173 → 173 →
-173 MB, +32 KB total): the high-water mark is a **plateau, not a leak** — but it
+173 MB, +32 KB total): the high-water mark **levels off and stays flat** — but it
 never comes back down either, so a server that has once handled a 32 MB frame
 stays a ~300 MB process.
 
@@ -222,7 +222,7 @@ external RSS sampler.
 | 8 MB frame | 157 MB |
 | 32 MB frame | 261 MB |
 | 64 MB frame | 563 MB peak; **486 MB after a forced GC, 390 MB above idle** |
-| 64 MB frame x3 more | flat — a plateau, not a leak |
+| 64 MB frame x3 more | flat — it levels off |
 | 500 simultaneous ingest connections | +1.63 KB each, `/health` in 2.9 ms |
 | 5,000 garbage frames | **exactly 1.00 log lines per frame**, drained in 78 ms, `/health` 30 ms during |
 | 60,000 queued frames at a 200 ms ping | **26,610 lost** — the pinger terminated the peer it was busiest with |

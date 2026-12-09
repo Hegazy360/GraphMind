@@ -20,7 +20,7 @@ import { cleanupAudit, runAudit } from '../src/harness.js';
 
 const BREAKOUT = '</script><img src=x onerror="window.__GRAPHMIND_PWNED=1">';
 const SVG_BREAKOUT = ']]><svg onload="window.__GRAPHMIND_PWNED=2">';
-const SEPARATORS = 'line\u2028sep\u2029end';
+const SEPARATORS = ('line' + String.fromCodePoint(0x2028) + 'sep' + String.fromCodePoint(0x2029) + 'end');
 
 describe('HTML export treats the run as data, not markup', () => {
   it('escapes a script-breakout payload that came out of a tool', async () => {
@@ -66,10 +66,10 @@ describe('HTML export treats the run as data, not markup', () => {
       const literalCloses = html.split('</script>').length - 1;
       expect(literalCloses).toBe(2);
 
-      // U+2028 / U+2029 terminate a JS line even inside a string literal.
-      expect(html).not.toContain('\u2028');
-      expect(html).not.toContain('\u2029');
-      expect(html).toContain('\\u2028');
+      // The line and paragraph separators end a JS line even inside a string literal.
+      expect(html).not.toContain((String.fromCodePoint(0x2028)));
+      expect(html).not.toContain((String.fromCodePoint(0x2029)));
+      expect(html).toContain('\\' + 'u2028');
     } finally {
       cleanupAudit(result);
     }

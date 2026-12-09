@@ -268,9 +268,9 @@ onto protocol actions:
 | | Held request (`before`) | Held response (`after` / `error`) |
 | --- | --- | --- |
 | `continue` | Forward it unchanged | Forward it unchanged |
-| `inject` | Do not forward; answer the sender with your value | Forward a rewritten frame carrying your value |
+| `inject` | Hold it back; answer the sender with your value | Forward a rewritten frame carrying your value |
 | `retry` | Same as continue — nothing has run yet | Drop it and re-send the original request |
-| `abort` | Do not forward; answer the sender with a JSON-RPC error | Drop it and answer the requester with an error |
+| `abort` | Hold it back; answer the sender with a JSON-RPC error | Drop it and answer the requester with an error |
 
 A notification has no id and no answer, so it only has a `before` gate: `continue` forwards,
 `inject` forwards your object in its place, `abort` swallows it.

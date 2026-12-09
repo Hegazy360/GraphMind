@@ -530,7 +530,7 @@ describe('status', () => {
     assert.equal(manual.fix, undefined, 'no notes to promote: a human writes them');
   });
 
-  it('findBlockers: nothing to report for a consistent repo', () => {
+  it('findBlockers: no blockers for a consistent repo', () => {
     const root = fakeRepo({ version: '0.6.0' });
     writeFileSync(join(root, 'CHANGELOG.md'), '## 0.6.0\n\nStuff.\n');
     assert.deepEqual(findBlockers({ root, version: '0.6.0' }), []);

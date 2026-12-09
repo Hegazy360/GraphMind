@@ -1,5 +1,5 @@
 /**
- * Trace-file importer entry point: text -> detected container -> classified
+ * Trace-file importer entry point: text -> detected container -> sorted
  * spans -> synthetic envelope sequence. Pure (no I/O, no clock, no random
  * ids) so tests can golden-match the exact output; the CLI command wraps it
  * with file reading, id generation, and storage insertion.

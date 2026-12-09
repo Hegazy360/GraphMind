@@ -272,7 +272,7 @@ customer picks one *auth mode*.
 
 | Mode | For apps that… | Customer effort | How the upstream call is authenticated |
 |---|---|---|---|
-| **`oidc`** (federation) | already have OAuth/OIDC (Auth0, Okta, Cognito, Clerk, Keycloak, Entra, own) | Register Jack as a confidential client (callback `https://<host>/oauth/upstream/callback`) and paste client id/secret | The user's **own upstream access token**, obtained in the same flow and refreshed by Jack |
+| **`oidc`** (federation) | already have OAuth/OIDC (Auth0, Okta, Cognito, Clerk, Keycloak, Entra, own) | Register Jack as a client with a client secret (callback `https://<host>/oauth/upstream/callback`) and paste client id/secret | The user's **own upstream access token**, obtained in the same flow and refreshed by Jack |
 | **`link`** (account linking) | use their own session login with no OAuth server | **One route plus one middleware** (`jack-verify`) | Project service credential + a short-lived **`Jack-Assertion`** JWT (signed by Jack, `aud` = upstream, `sub` = linked user, `scope`, 60 s) that the middleware verifies against the project's JWKS |
 | **`apikey`** | issue per-user API keys | None | The key the user pasted on our consent page, checked against a configured `whoami` operation before storing |
 | **`none`** | have public APIs | None | Optional fixed project key; the MCP endpoint can still require sign-in for rate limiting |

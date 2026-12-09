@@ -39,9 +39,9 @@
  *
  *   REQUEST, before it reaches the peer            -> gate('before')
  *     continue / retry  forward it unchanged
- *     inject            do NOT forward; answer the sender with the injected
+ *     inject            hold it back; answer the sender with the injected
  *                       value as the JSON-RPC `result`
- *     abort             do NOT forward; answer the sender with a JSON-RPC
+ *     abort             hold it back; answer the sender with a JSON-RPC
  *                       error (-32099)
  *
  *   RESPONSE, before it reaches the requester      -> gate('after')

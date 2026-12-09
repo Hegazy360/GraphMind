@@ -99,7 +99,7 @@ not know. The known set:
 | `exec.resumed` | `{ pauseId, action, edited?, requestId?, principal? }` |
 | `exec.refused` | `{ pauseId, code, message?, requestId? }` — 0.6.0: a proposed edit was refused; the gate is **still held** |
 
-Optional fields added in 0.5.0. Older receivers ignore them under the tolerance rules above:
+Optional fields added in 0.5.0. Older receivers skip them, per the tolerance rules earlier on this page:
 
 | Field | Meaning |
 | --- | --- |

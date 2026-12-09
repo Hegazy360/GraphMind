@@ -101,7 +101,7 @@ That way an operation added to the spec later is never published by accident.
 ## Known limitations (M1)
 
 - **Method-based safety is a heuristic.** A `GET` that changes state (for
-  example Petstore's `GET /user/logout`) is classified as a read and starts
+  example Petstore's `GET /user/logout`) is treated as a read and starts
   enabled. Review the enabled list and set `enabled: false`.
 - External `$ref`s (other files or URLs) are not followed yet.
 - File uploads (multipart, octet-stream) are not supported yet.
@@ -147,7 +147,7 @@ each person signs in as themselves:
      client registers itself. The consent page warns that the app is unverified.
 3. The user signs in:
    - **`oidc`**: Jack sends them to *your* login and gets their token from your
-     identity provider. Jack is a confidential client; register
+     identity provider. Jack authenticates with a client secret; register
      `<jack origin>/oauth/upstream/callback` as its redirect URI.
    - **`apikey`**: they paste their key on Jack's page. With `whoamiTool` set,
      Jack calls it with the key first, to reject wrong keys and learn whose it is.

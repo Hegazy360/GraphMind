@@ -233,7 +233,7 @@ export function redactStoredEvents(events: readonly StoredEvent[]): RedactEvents
  * rest of the export is a dictionary attack away from the secret (the W5
  * verifier recovered a password from five guesses). The viewer never renders
  * the fingerprint — it groups identical calls by `firstSeq`/`lastSeq` — so a
- * sanitised export drops it unconditionally. It is not a secret-keyed value,
+ * sanitised export drops it unconditionally. Its key is not secret-like,
  * so it is not counted in the summary line.
  */
 function withoutLoopFingerprint(event: StoredEvent): StoredEvent {

@@ -148,7 +148,7 @@ Runs from a checkout today (`pnpm jack …`); the hosted service is not live.
   `response.pick` and cut at `response.maxBytes`, egress is `public` or
   `any` and only ever to the `upstream` origin.
 - **Sign-in** (`@graphmind-ai/jack-auth`): `oidc` (your identity provider;
-  Jack is a confidential client), `apikey` (each user pastes their own key,
+  Jack authenticates with a client secret), `apikey` (each user pastes their own key,
   optionally checked with a `whoamiTool`), `link` (your app's session login
   answers a signed link request; every call then carries a 60-second
   single-use `Jack-Assertion` your middleware verifies with
@@ -1616,7 +1616,7 @@ the AI SDK's `stopWhen` and their peers already cap runs) and any unattended
 abort policy — the case those come from is the one a live debugger is absent
 from.
 
-### Added — two answers for the security reviewer: record less, export safely
+### Added — record less, export safely
 
 - **Kill switches.** `GRAPHMIND_HIDE_INPUTS`, `GRAPHMIND_HIDE_OUTPUTS`,
   `GRAPHMIND_HIDE_TOOL_ARGS` and `GRAPHMIND_HIDE_TOOL_RESULTS` (`1`/`true`; also

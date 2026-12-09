@@ -17,7 +17,7 @@ const SAMPLES: unknown[] = [
   NaN,
   Infinity,
   'text',
-  'quotes " and \\ and  ',
+  ('quotes " and \\ and ' + String.fromCodePoint(0x2028)),
   true,
   false,
   [1, 'two', null, [3]],

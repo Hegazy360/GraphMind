@@ -86,7 +86,7 @@ describe('applyEvent: exec.paused 0.6.0 fields', () => {
         pauseId: 'p1',
         nodeId: 'tool:a',
         point: 'after',
-        smart: { rule: 'error-result', detail: `bad\u0007‮ ${'x'.repeat(400)}` },
+        smart: { rule: 'error-result', detail: `bad\u0007${String.fromCodePoint(0x202e)} ${'x'.repeat(400)}` },
       }),
       ev('exec.resumed', { pauseId: 'p1', action: 'continue' }),
     ]);

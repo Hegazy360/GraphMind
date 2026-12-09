@@ -5,7 +5,7 @@
  * is not about cost: it is about *stillness*. Re-laying out the whole graph
  * on every `node.started` re-centres parents over their new children and the
  * canvas slides under you while you are trying to read it. So every
- * structural change is classified first:
+ * structural change is sorted into a kind first:
  *
  *  - `none`   — same ids, same sizes: reuse the previous positions verbatim.
  *  - `resize` — a card grew or shrank in place (a gate opened its action

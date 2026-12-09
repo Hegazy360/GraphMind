@@ -346,7 +346,7 @@ describe('duplicate keys and unicode', () => {
     if (result.kind === 'ok') expect(result.envelope.type).toBe('run.finished');
   });
 
-  it('carries lone surrogates, NUL, U+2028/9 and RTL overrides through unchanged', () => {
+  it('carries lone surrogates, NUL, line/paragraph separators and RTL overrides through unchanged', () => {
     for (const value of NASTY_STRINGS) {
       const result = parseEnvelope({
         gm: PROTOCOL_VERSION,

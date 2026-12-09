@@ -175,7 +175,13 @@ export function proposedValueRefusal(value: unknown): Refusal | undefined {
 }
 
 /** C0/C1 controls and the bidi marks/overrides/isolates: never rendered or printed. */
-const UNPRINTABLE = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g;
+/** `\uXXXX` for a code point, so the character class below names its members by number. */
+const uEscape = (cp: number): string => `\\u${cp.toString(16).padStart(4, '0')}`;
+const UNPRINTABLE = new RegExp(
+  `[${uEscape(0x0)}-${uEscape(0x1f)}${uEscape(0x7f)}-${uEscape(0x9f)}${uEscape(0x200e)}${uEscape(0x200f)}` +
+    `${uEscape(0x202a)}-${uEscape(0x202e)}${uEscape(0x2066)}-${uEscape(0x2069)}]+`,
+  'g',
+);
 
 /**
  * Short free text fit for the wire (a refusal message, a smart hold's

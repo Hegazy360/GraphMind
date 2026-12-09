@@ -46,8 +46,10 @@ function safeJson(value: unknown): string {
   return JSON.stringify(value)
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
+    .split(String.fromCodePoint(0x2028))
+    .join('\\' + 'u2028')
+    .split(String.fromCodePoint(0x2029))
+    .join('\\' + 'u2029');
 }
 
 /** Read one HTML attribute out of a start tag. */

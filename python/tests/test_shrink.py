@@ -156,8 +156,8 @@ def test_reproduces_the_fixture_byte_for_byte(case: dict[str, Any]) -> None:
         (float("inf"), "null"),
         ([float("-inf"), 1.0, 2], "[null,1,2]"),
         ({"a": 1e-7, "b": "1e-07 1.0 NaN"}, '{"a":1e-7,"b":"1e-07 1.0 NaN"}'),
-        # Strings: raw non-ASCII, U+2028 raw, controls lowercase, lone surrogates escaped.
-        ("é中\U0001f600\u2028\u2029", '"é中\U0001f600\u2028\u2029"'),
+        # Strings: raw non-ASCII, raw line separators, controls lowercase, lone surrogates escaped.
+        (("é中\U0001f600" + chr(0x2028) + chr(0x2029)), ('"é中\U0001f600' + chr(0x2028) + chr(0x2029) + '"')),
         ('"\\\n\t\b\f\r\x00\x1f\x7f', '"\\"\\\\\\n\\t\\b\\f\\r\\u0000\\u001f\x7f"'),
         ("\ud800x\udfff", '"\\ud800x\\udfff"'),
         ("\ud83d" + "\ude00", '"\U0001f600"'),  # two code points JS sees as one pair
@@ -369,7 +369,7 @@ def test_zod_number_rules(payload: dict[str, Any], valid: bool) -> None:
 
 def _bulk(rng: random.Random) -> Any:
     unit = rng.choice(
-        ["a", "\u00e9", "\u4e2d", "\U0001f600", "\x01", "\ud800", '"', "\\", "\u2028"]
+        ["a", "\u00e9", "\u4e2d", "\U0001f600", "\x01", "\ud800", '"', "\\", (chr(0x2028))]
     )
     shape = rng.randrange(6)
     if shape == 0:

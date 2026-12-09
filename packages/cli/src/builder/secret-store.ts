@@ -84,7 +84,7 @@ export class SessionSecrets {
     return out;
   }
 
-  /** Forget everything held for `dir` (or just `names`). Returns what went. */
+  /** Drop everything held for `dir` (or just `names`). Returns what went. */
   clear(dir: string, names?: readonly string[]): string[] {
     const entries = this.byDir.get(dir);
     if (entries === undefined) return [];

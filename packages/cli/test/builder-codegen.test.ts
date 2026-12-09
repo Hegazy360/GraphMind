@@ -30,7 +30,7 @@ const COMBOS: { target: TargetId; provider: Provider }[] = TARGET_IDS.flatMap((t
   TARGETS[target].providers.map((provider) => ({ target, provider })),
 );
 
-const HOSTILE_PROMPT = 'Say `hi` ${not code} "quoted" \'single\' back\\slash\nsecond line\ttab   end';
+const HOSTILE_PROMPT = ('Say `hi` ${not code} "quoted" \'single\' back\\slash\nsecond line\ttab ' + String.fromCodePoint(0x2028) + ' end');
 
 function specFor(target: TargetId, provider: Provider, extra: Partial<WorkflowSpecInput> = {}): WorkflowSpec {
   const parsed = parseSpec({ ...defaultSpec(target), provider, model: 'test-model', ...extra });

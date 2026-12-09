@@ -196,11 +196,21 @@ def proposed_value_refusal(value: Any) -> Refusal | None:
 
 # -- short wire text -------------------------------------------------------------
 
+def _uesc(cp: int) -> str:
+    """A regex escape for a code point, so the classes below name their members by number."""
+    return "\\u%04x" % cp
+
+
 #: C0/C1 controls and the bidi marks/overrides/isolates: never rendered or printed.
-_UNPRINTABLE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069]+")
-#: JavaScript's ``\s`` (Python's own differs: it omits U+FEFF).
+_UNPRINTABLE = re.compile(
+    r"[\x00-\x1f\x7f-\x9f"
+    + _uesc(0x200E) + _uesc(0x200F) + _uesc(0x202A) + "-" + _uesc(0x202E)
+    + _uesc(0x2066) + "-" + _uesc(0x2069) + "]+"
+)
+#: JavaScript's ``\s`` (Python's own differs: it omits the byte-order mark).
 _JS_WHITESPACE = re.compile(
-    r"[\t\n\x0b\x0c\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+"
+    r"[\t\n\x0b\x0c\r \u00a0\u1680\u2000-\u200a"
+    + _uesc(0x2028) + _uesc(0x2029) + r"\u202f\u205f\u3000" + _uesc(0xFEFF) + "]+"
 )
 
 

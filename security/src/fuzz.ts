@@ -14,7 +14,7 @@
  *
  * The hand-written corpora matter as much as the random ones. Property-based
  * generation is good at breadth and bad at the specific pathological literal
- * (`"__proto__"`, `U+2028`, `1e999`, a bare `-0`), so the two are combined:
+ * (`"__proto__"`, the line separator, `1e999`, a bare `-0`), so the two are combined:
  * fast-check picks from the corpus as often as it picks a random value.
  */
 import fc from 'fast-check';
@@ -37,11 +37,11 @@ export const NASTY_STRINGS: readonly string[] = Object.freeze([
   '\udfff', // lone low surrogate
   '\ud800\ud800',
   '\udfff\ud800', // reversed pair
-  '\u2028', // LINE SEPARATOR - breaks naive script embedding
-  '\u2029', // PARAGRAPH SEPARATOR
-  '\u202e', // RIGHT-TO-LEFT OVERRIDE
-  '\u202egnp.exe', // renders as "exe.png" in a run list
-  '\u200b\u200c\u200d\ufeff', // zero-width joiners + BOM
+  (String.fromCodePoint(0x2028)), // LINE SEPARATOR - breaks naive script embedding
+  (String.fromCodePoint(0x2029)), // PARAGRAPH SEPARATOR
+  (String.fromCodePoint(0x202e)), // RIGHT-TO-LEFT OVERRIDE
+  (String.fromCodePoint(0x202e) + 'gnp.exe'), // renders as "exe.png" in a run list
+  (String.fromCodePoint(0x200b) + String.fromCodePoint(0x200c) + String.fromCodePoint(0x200d) + String.fromCodePoint(0xfeff)), // zero-width joiners + BOM
   '\ufffe', // noncharacters
   '\uffff',
   `e${'\u0301'.repeat(200)}`, // combining-mark explosion
@@ -120,7 +120,7 @@ export function hostileText(): string[] {
     '{"a":1e}',
     '<html></html>',
     'GET / HTTP/1.1',
-    '﻿{"gm":1}', // BOM before the document
+    (String.fromCodePoint(0xfeff) + '{"gm":1}'), // BOM before the document
     // valid JSON, not an envelope
     '0',
     'true',

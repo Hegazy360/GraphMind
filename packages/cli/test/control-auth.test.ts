@@ -236,14 +236,17 @@ describe('operator label', () => {
 
   it('drops control, bidi, zero-width and line-separator characters', () => {
     const hostile =
-      'ag\u202Eent\u2066x\u2069\u200B\u200D\u2028\u2029\u0000\u0007\u001B[31m\r\nroot\u061C\uFEFF';
+      ('ag' + String.fromCodePoint(0x202e) + 'ent' + String.fromCodePoint(0x2066) + 'x' + String.fromCodePoint(0x2069) + String.fromCodePoint(0x200b) + String.fromCodePoint(0x200d) + String.fromCodePoint(0x2028) + String.fromCodePoint(0x2029) + '\u0000\u0007\u001B[31m\r\nroot' + String.fromCodePoint(0x61c) + String.fromCodePoint(0xfeff));
     const clean = sanitizeOperator(hostile) as string;
     expect(clean).toBe('agentx[31mroot');
-    expect(clean).not.toMatch(/[\u0000-\u001F\u007F-\u009F\u061C\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/u);
+    const u = (cp: number): string => `\\u${cp.toString(16).padStart(4, '0')}`;
+    expect(clean).not.toMatch(
+      new RegExp(`[${u(0x0)}-${u(0x1f)}${u(0x7f)}-${u(0x9f)}${u(0x61c)}${u(0x200b)}-${u(0x200f)}${u(0x2028)}-${u(0x202e)}${u(0x2066)}-${u(0x2069)}${u(0xfeff)}]`, 'u'),
+    );
   });
 
   it('is absent when nothing printable is left, or when it is not a string', () => {
-    for (const value of ['', '   ', '\u202E\u200B', undefined, null, 42, { name: 'x' }, ['a']]) {
+    for (const value of ['', '   ', (String.fromCodePoint(0x202e) + String.fromCodePoint(0x200b)), undefined, null, 42, { name: 'x' }, ['a']]) {
       expect(sanitizeOperator(value)).toBeUndefined();
     }
   });

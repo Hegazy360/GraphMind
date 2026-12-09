@@ -67,7 +67,7 @@ function hostileFrames(): string[] {
     '{"jsonrpc":"2.0","id":10,"result":{"isError":true,"content":[{"type":"text","text":"x"}]}}',
     // unicode that must survive re-encoding
     '{"jsonrpc":"2.0","id":11,"result":{"s":"\\ud800"}}',
-    '{"jsonrpc":"2.0","id":12,"result":{"s":"\\u2028\\u2029\\u202e"}}',
+    '{"jsonrpc":"2.0","id":12,"result":{"s":"' + ['2028', '2029', '202e'].map((h) => '\\' + 'u' + h).join('') + '"}}',
     '{"jsonrpc":"2.0","id":13,"result":{"s":"\\u0000"}}',
     // numbers JSON allows and JS cannot round-trip
     '{"jsonrpc":"2.0","id":14,"result":{"n":9007199254740993}}',

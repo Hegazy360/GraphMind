@@ -64,7 +64,7 @@ graphmind replay last --assert -- node agent.js
 `--assert` exits non-zero when the replay diverged. The comparison is about
 what the agent **did** — which tools, in what order, with what arguments,
 and how many model turns — not the prose it produced. Divergences are
-classified, because they do not all mean the same thing:
+sorted by kind, because they do not all mean the same thing:
 
 | Class | Meaning | `--assert` |
 |---|---|---|

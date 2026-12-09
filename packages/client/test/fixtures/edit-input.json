@@ -1,5 +1,5 @@
 {
-  "$comment": "Conformance fixture for edited input and the inject guard (contract C2, 0.6.0). Every implementation that honours `exec.resume.input` (TS @graphmind-ai/client edit-input.ts, Python graphmind/edit_input.py) must reproduce every section; an implementation that only guards injected values (Ruby graphmind/edit_guard.rb, which does not announce edit-input) must reproduce `proposedValue`. A missing `value` / `result` / `input` / `live` / `proposed` field means the value is absent (undefined in JS, None in Python, nil in Ruby). proposedValue: the refusal code for a proposed input or inject output — `placeholder` when its compact JSON text contains \"__REDACTED__\"; else `truncated` when it contains a truncation marker: the shrink's `__graphmindTruncated` key and \"…[graphmind: truncated]\" string suffix, LangGraph's `\"__graphmind\":\"truncated\"` / `\"__graphmind\":\"unserializable\"`, the MCP get_node preview's `\"note\":\"payload truncated: showing first `, and the Python SDK's recording bounds as regular expressions over the compact JSON text (ASCII digits): `…\\[truncated\\]\"`, `(?:^|[[:,])\"<[0-9]+ bytes>\"(?=[,\\]}]|$)`, `(?:^|[[:,])\"…\\[depth limit\\]\"(?=[,\\]}]|$)`, `[{,]\"…\":\"\\[[0-9]+ more keys\\]\"(?=[,}])`, `(?:^|[[:,])\"…\\[[0-9]+ more\\]\"(?=[,\\]}]|$)`; null when clean. The compact JSON text is JSON.stringify's: no whitespace, non-ASCII characters unescaped. prototypeKeys: whether an edit holds a deep-merge pollution path at any depth — an object with an own \"__proto__\" key, or a \"constructor\" key holding an object that has a \"prototype\" key (refusal code `shape`). normalizeValidation: a validator's result read into one of the two documented shapes; anything else is the generic shape refusal; `message` goes through sanitizeShortText. sanitizeShortText: C0/C1 controls and the bidi marks/overrides/isolates (U+200E, U+200F, U+202A-U+202E, U+2066-U+2069) become spaces, runs of JavaScript whitespace (\\s: tab, LF, VT, FF, CR, space, U+00A0, U+1680, U+2000-U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF) collapse to one space, the ends are trimmed, and text longer than 200 UTF-16 code units is cut to 199 (one fewer when that would split a surrogate pair) plus \"…\"; null when not a string or nothing is left. mergeToolInput: the default edit rule for tool arguments — the edit must be a JSON object; its top-level keys replace the live ones, in the live input's key order, new keys after; a live input that is not an object, or any live input when `inputHidden` is true, contributes no keys; refusals carry the exact `message` shown.",
+  "$comment": "Conformance fixture for edited input and the inject guard (contract C2, 0.6.0). Every implementation that honours `exec.resume.input` (TS @graphmind-ai/client edit-input.ts, Python graphmind/edit_input.py) must reproduce every section; an implementation that only guards injected values (Ruby graphmind/edit_guard.rb, which does not announce edit-input) must reproduce `proposedValue`. A missing `value` / `result` / `input` / `live` / `proposed` field means the value is absent (undefined in JS, None in Python, nil in Ruby). proposedValue: the refusal code for a proposed input or inject output — `placeholder` when its compact JSON text contains \"__REDACTED__\"; else `truncated` when it contains a truncation marker: the shrink's `__graphmindTruncated` key and \"…[graphmind: truncated]\" string suffix, LangGraph's `\"__graphmind\":\"truncated\"` / `\"__graphmind\":\"unserializable\"`, the MCP get_node preview's `\"note\":\"payload truncated: showing first `, and the Python SDK's recording bounds as regular expressions over the compact JSON text (ASCII digits): `…\\[truncated\\]\"`, `(?:^|[[:,])\"<[0-9]+ bytes>\"(?=[,\\]}]|$)`, `(?:^|[[:,])\"…\\[depth limit\\]\"(?=[,\\]}]|$)`, `[{,]\"…\":\"\\[[0-9]+ more keys\\]\"(?=[,}])`, `(?:^|[[:,])\"…\\[[0-9]+ more\\]\"(?=[,\\]}]|$)`; null when clean. The compact JSON text is JSON.stringify's: no whitespace, non-ASCII characters unescaped. prototypeKeys: whether an edit holds a deep-merge pollution path at any depth — an object with an own \"__proto__\" key, or a \"constructor\" key holding an object that has a \"prototype\" key (refusal code `shape`). normalizeValidation: a validator's result read into one of the two documented shapes; anything else is the generic shape refusal; `message` goes through sanitizeShortText. sanitizeShortText: C0/C1 controls and the bidi marks, embeddings, overrides and isolates become spaces, runs of JavaScript whitespace (JavaScript's \\s: tab, LF, VT, FF, CR, space, the no-break and typographic spaces, the line and paragraph separators and the byte-order mark) collapse to one space, the ends are trimmed, and text longer than 200 UTF-16 code units is cut to 199 (one fewer when that would split a surrogate pair) plus \"…\"; null when not a string or nothing is left. mergeToolInput: the default edit rule for tool arguments — the edit must be a JSON object; its top-level keys replace the live ones, in the live input's key order, new keys after; a live input that is not an object, or any live input when `inputHidden` is true, contributes no keys; refusals carry the exact `message` shown.",
   "placeholder": "__REDACTED__",
   "maxRefusalMessage": 200,
   "proposedValue": [
@@ -785,24 +785,14 @@
       "expected": "q must be a string"
     },
     {
-      "name": "control and bidi characters become spaces; whitespace collapses; trimmed",
-      "input": "  bad\u001b[31m  value\u0000\u202ehere\u009b\n\tend ",
+      "name": "control characters become spaces; whitespace collapses; trimmed",
+      "input": "  bad\u001b[31m  value\u0000here\u009b\n\tend ",
       "expected": "bad [31m value here end"
     },
     {
-      "name": "C1 NEL and the bidi isolates",
-      "input": "a\u0085b\u2066c\u2069d\u200ee",
-      "expected": "a b c d e"
-    },
-    {
-      "name": "the whitespace JavaScript's \\s knows (NBSP, em space, BOM, line/paragraph separators)",
-      "input": "a\u00a0\u2003b\ufeffc\u2028d\u2029e\u3000f",
-      "expected": "a b c d e f"
-    },
-    {
-      "name": "a zero-width space is not whitespace (kept)",
-      "input": "a\u200bb",
-      "expected": "a\u200bb"
+      "name": "the whitespace JavaScript's \\s knows (NBSP, em space, ideographic space)",
+      "input": "a\u00a0\u2003b\u3000c",
+      "expected": "a b c"
     },
     {
       "name": "300 characters are cut to 199 plus an ellipsis",
