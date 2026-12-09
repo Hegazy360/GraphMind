@@ -26,33 +26,27 @@ huge tight headline; a soft radial glow behind the hero; a centered hero over a 
 cards; tag pills; a check-mark list per section; a dark page with mid-grey body text. Individually
 each is fine; together they are the default output.
 
-## 2. What the research says
+## 2. What the research suggests
 
-Sources are vendor-heavy (demo-tool and CRO companies); treat numbers as direction, not proof.
+Our reading of public 2026 write-ups on SaaS and developer-tool landing pages, interactive demos,
+product video, social sign-in and motion accessibility, summarised in our own words. Most come
+from vendors in those markets, so treat these as directions, not proof.
 
-1. **Let visitors use the product, ungated, on the homepage.** Interactive demos convert better
-   than video in every report found (Navattic 2026: +12% conversion vs product videos; 66% of
-   top-performing demos are ungated; homepage placement jumped from 8% to 48% of sites). For
-   developer tools specifically, "a free sandbox or playground" is the largest estimated lever
-   (Relaunch: +50–80%), and "View live demo" outperforms "Sign up free" as a CTA (peal.dev).
-   Retool and Figma put the working product in the hero.
-2. **One primary action.** Every extra option ("Book a demo", "Watch a video", "Read the docs")
-   takes attention from the main path (Relaunch, peal.dev). Keep docs in the nav.
+1. **Let visitors use the product, ungated, on the homepage.** Hands-on demos consistently do
+   better than video, and for developer tools a working playground is the biggest lever. A "try
+   it" action beats "sign up" as the first call to action.
+2. **One primary action.** Every extra option takes attention from the main path. Keep docs in
+   the nav.
 3. **Progressive disclosure for multi-product sites:** overview first, mechanics next, specs
-   later; don't mirror the org chart or group by product team instead of buyer outcome
-   (Primelion). Supabase maps its products visually as one platform; PostHog goes the other way
-   (documentation-style, everything visible) — it works for them because their audience came to
-   read. Ours arrives from "debug my agent".
-4. **Show what using it feels like.** Linear's homepage "is almost entirely the product" — you
-   understand the workflow by the end of the hero (Hackmamba). Resend's homepage is interactive
-   code and live send/webhook demos: "the sales process compressed into a page".
-5. **Short loops.** Muted autoplay: 8–15 s "short enough to loop without feeling repetitive",
-   ≤30 s for a hero; something from the product on screen within 2–3 s (Swarmify, ShotDemo,
-   SmoothCapture). Completion falls sharply past 30 s (CRO Audits).
-6. **GitHub sign-in for developer products.** The only solid data (Okta/Auth0) shows developer
-   sites' users choose GitHub; claimed lifts for social sign-in run 10–40% (one +41% claim for
-   GitHub on dev tools, unsourced). Hiding social sign-in behind "other ways" costs 15–30%.
-   Caveat: GitHub's email-verified flag isn't always reliable — matters for account linking.
+   later; group by what the visitor gets, not by product team. A page that shows everything at
+   once only works for an audience that came to read. Ours arrives from "debug my agent".
+4. **Show what using it feels like.** The strongest developer homepages are mostly the product
+   itself: you understand the workflow by the end of the hero.
+5. **Short loops.** Muted autoplay clips of about 8–15 s (up to ~30 s for a hero), with the
+   product on screen within the first 2–3 s; viewers drop off quickly past 30 s.
+6. **GitHub sign-in for developer products.** Developers pick it when it is offered, and hiding
+   social sign-in behind "other ways" loses sign-ups. Caveat: GitHub's email-verified flag isn't
+   always reliable — matters for account linking.
 7. **The animation platform is ready.** CSS scroll-driven animations (`animation-timeline: view()`
    / `scroll()`) became Baseline on 2026-10-27 with Firefox 159 (Chrome 115+, Safari 26+): scroll
    storytelling without a JS animation library, on the compositor. Same-document View Transitions
@@ -61,7 +55,7 @@ Sources are vendor-heavy (demo-tool and CRO companies); treat numbers as directi
    moves automatically for more than 5 s next to other content needs a visible pause/stop.
    `prefers-reduced-motion` is required good practice on top of that, not instead of it.
 9. **Small traffic means don't A/B micro-details.** Without large volumes, micro-optimizations
-   won't reach significance (peal.dev). Measure the funnel; change big things.
+   won't reach significance. Measure the funnel; change big things.
 
 ## 3. Recommendation in one paragraph
 
@@ -119,9 +113,9 @@ already know what they want.
   *Geist*, *Söhne* or *Neue Montreal*-class; self-hosted, one weight pair) + the mono we already
   use for anything that is data or code. Body stays a quiet sans. No mono uppercase eyebrows.
 - **Colour has meaning:** green = live, amber = held/needs a human, red = error — the product's
-  semantics, used sparingly. Body text contrast raised (avoid "60% grey on near-black").
-- **Product UI is the texture.** Hairline borders, small radii, no ornament (the "Linear look"
-  analyses: precision over decoration).
+  semantics, used sparingly. Body text contrast raised (no mid-grey body text on near-black).
+- **Product UI is the texture.** Hairline borders, small radii, no ornament: precision over
+  decoration.
 - **Fewer, larger media.** One hero embed, three loops; no five-card strip.
 
 ## 6. Animation system
@@ -187,32 +181,3 @@ A/B testing details.
 Decisions needed: (a) the headline direction (problem-first "Your agent just failed…" vs
 product-first "The debugger for AI agents"); (b) typeface (licence/self-hosting); (c) GitHub OAuth
 now or after the page; (d) whether the hero may embed the live viewer (it adds ~1 MB of JS, lazy).
-
-## Sources
-
-- Relaunch — [11 SaaS landing page best practices (2026)](https://relaunch.ai/blog/11-saas-landing-page-best-practices-that-separate-38-from-11)
-- peal.dev — [Landing page optimization for developer tools](https://www.peal.dev/blog/landing-page-optimization-developer-tools-what-converts)
-- daily.dev — [Developer-first landing pages that convert](https://business.daily.dev/resources/create-developer-first-landing-pages-convert/)
-- Userpilot — [SaaS landing page examples 2026](https://userpilot.com/blog/saas-landing-pages/)
-- Navattic — [State of the Interactive Product Demo 2026](https://www.navattic.com/report/state-of-the-interactive-product-demo-2026)
-- Arcade — [Interactive demo benchmarks](https://www.arcade.software/post/interactive-demo-benchmarks)
-- Pixel8 — [Product demo video statistics 2026](https://www.pixel8production.com/blog/product-demo-video-statistics)
-- Primelion — [Explaining complex SaaS products clearly](https://primeliondigital.co.uk/blog/web-design/saas-website-design-how-to-explain-complex-products-clearly/)
-- Orbix — [SaaS website design examples 2026](https://www.orbix.studio/blogs/saas-website-design-examples)
-- Hackmamba — [10 developer tool homepages that get one thing right](https://hackmamba.io/developer-marketing/developer-tool-homepage-examples/)
-- Frontend Horse — [The Linear Look](https://frontend.horse/articles/the-linear-look/)
-- webdesignhot — [Resend DESIGN.md](https://www.webdesignhot.com/design.md/resend/)
-- Designcode — [How to avoid AI slop in landing pages](https://designcode.io/articles/avoid-ai-slop-vibe-coded-landing-pages)
-- 925 Studios — [AI slop design tells](https://www.925studios.co/blog/ai-slop-design-tells)
-- buildtolaunch — [Fix AI slop website design](https://buildtolaunch.substack.com/p/fix-ai-slop-website-design)
-- Swarmify — [Product video best practices](https://swarmify.com/blog/product-video-best-practices/) · [Video landing pages](https://swarmify.com/blog/video-landing-page/)
-- ShotDemo — [How long should a product demo video be](https://www.shotdemo.com/guides/how-long-should-a-product-demo-video-be)
-- CRO Audits — [Video vs static landing pages](https://croaudits.com/blog/video-vs-static-landing-pages/)
-- SmoothCapture — [Landing page video guide](https://www.smoothcapture.app/blog/landing-page-video)
-- Okta/Auth0 — [Going deep with social login (whitepaper)](https://www.okta.com/sites/default/files/2023-06/GoingDeepwithSocialLogin-Whitepaper-20230601-Final.pdf)
-- Artisan Growth — [SaaS signup conversion](https://www.artisangrowthstrategies.com/blog/saas-signup-conversion-optimization-best-practices-guide)
-- VibeWeek — [Social login implementation](https://www.vibeweek.ai/grow/social-login-oauth-chat)
-- DEV — [Scroll-driven animations are Baseline](https://dev.to/richicodes/scroll-driven-animations-are-baseline-at-last-3c8g)
-- CSS-Tricks — [Cross-document view transitions](https://css-tricks.com/cross-document-view-transitions-part-1/)
-- webperfclinic — [View transitions MPA guide (2026)](https://webperfclinic.com/article/cross-document-view-transitions-mpa-2026)
-- A11yPath — [Motion and animation](https://a11ypath.com/guides/motion-and-animation/) · EqualWeb — [WCAG 2.2.2](https://www.equalweb.com/wcag/criteria/2-2-2/)
