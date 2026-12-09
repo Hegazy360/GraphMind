@@ -175,14 +175,14 @@ describe('resources and prompts', () => {
     const h = await makeHarness(gm);
     cleanups.push(h.close);
 
-    const result = await h.client.getPrompt({ name: 'greet', arguments: { name: 'Ada' } });
-    expect(JSON.stringify(result.messages)).toContain('Ada');
+    const result = await h.client.getPrompt({ name: 'greet', arguments: { name: 'User C' } });
+    expect(JSON.stringify(result.messages)).toContain('User C');
 
     const start = await viewer.waitFor(
       (f) => f.type === 'node.started' && f.payload['nodeId'] === 'prompt:greet',
     );
     expect(start.payload['kind']).toBe('prompt');
-    expect(start.payload['input']).toEqual({ name: 'Ada' });
+    expect(start.payload['input']).toEqual({ name: 'User C' });
   });
 
   it('a throwing resource surfaces a JSON-RPC error to the client', async () => {

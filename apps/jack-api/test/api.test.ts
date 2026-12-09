@@ -101,8 +101,8 @@ describe('jack control plane', () => {
 
     const m2 = petstore();
     m2.tools[0]!.description = 'Fetch one pet by its id.';
-    const d2 = await call('POST', `/v1/projects/${id}/deployments`, { manifest: m2 }, { 'x-jack-actor': 'bridge' });
-    expect(d2.json!.deployment).toMatchObject({ version: 2, createdBy: 'bridge' });
+    const d2 = await call('POST', `/v1/projects/${id}/deployments`, { manifest: m2 }, { 'x-jack-actor': 'deployer' });
+    expect(d2.json!.deployment).toMatchObject({ version: 2, createdBy: 'deployer' });
     expect(d2.json!.diff).toMatchObject({ changed: ['get_pet'] });
 
     const list = await call('GET', `/v1/projects/${id}/deployments`);

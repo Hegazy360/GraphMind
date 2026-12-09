@@ -100,7 +100,7 @@ export function makeCanaries(scope: string): CanarySet {
     c('envSessionToken', tag('SESSION'), 'forbidden', 'process.env.APP_SESSION_TOKEN'),
     c(
       'envPii',
-      `ada.lovelace.${NONCE.toLowerCase()}@example.invalid`,
+      `pii-canary.${NONCE.toLowerCase()}.redacted`,
       'forbidden',
       'process.env.SUPPORT_CONTACT_EMAIL (PII that is only ever in the environment)',
     ),

@@ -518,7 +518,7 @@ async function publishNpmLocally(version, names, { all }) {
   );
   if (ok) {
     console.log('\nSo CI can publish the next version itself, give each package a Trusted Publisher');
-    console.log(dim('(repo Hegazy360/GraphMind · workflow publish-npm.yml · environment npm):'));
+    console.log(dim('(repo OWNER/GraphMind · workflow publish-npm.yml · environment npm):'));
     for (const name of names) console.log(dim(`    https://www.npmjs.com/package/${name}/access`));
   }
 }
@@ -591,7 +591,7 @@ async function publishGemLocally(version, isNew) {
   const ok = await step('Push it to RubyGems (asks for an MFA code):', [['gem', 'push', file]]);
   if (ok && isNew) {
     console.log('\nThe gem exists now, so CI can push the next one: add a Trusted Publisher at rubygems.org → graphmind → Trusted publishers');
-    console.log(dim('    (owner Hegazy360 · repo GraphMind · workflow publish-ruby.yml · environment rubygems)'));
+    console.log(dim('    (owner OWNER · repo GraphMind · workflow publish-ruby.yml · environment rubygems)'));
   }
 }
 
@@ -677,7 +677,7 @@ async function publish(version, branch) {
   const gem = status.find((a) => a.registry === 'rubygems');
   if (gem?.state === 'new') {
     console.log(`\n${paint(33, '■')} ${bold('The graphmind gem has never been published')}`);
-    console.log(indent('CI can push it only through a *pending* trusted publisher, which expires ~12 hours after you create it:\nrubygems.org → Settings → Trusted publishers → "Create a pending trusted publisher"\n  gem graphmind · owner Hegazy360 · repo GraphMind · workflow publish-ruby.yml · environment rubygems'));
+    console.log(indent('CI can push it only through a *pending* trusted publisher, which expires ~12 hours after you create it:\nrubygems.org → Settings → Trusted publishers → "Create a pending trusted publisher"\n  gem graphmind · owner OWNER · repo GraphMind · workflow publish-ruby.yml · environment rubygems'));
     gemLocally = !(await yes('Have you created it (in the last ~12 hours)?', false));
     if (gemLocally) console.log('Then the gem gets pushed from this machine right after the tag.');
   }

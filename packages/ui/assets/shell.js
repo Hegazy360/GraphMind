@@ -326,7 +326,7 @@ function renderCheckEmail(container, address, { what = 'confirm your email', onS
 
 /** "Forgot password": asks for the email and sends a reset link. Same answer whether or not the address has an account. */
 export function renderRecover(container, shell, { onSwitch } = {}) {
-  const email = h('input', { class: 'gm-input', type: 'email', id: 'recover-email', autocomplete: 'email', placeholder: 'you@company.com', required: true });
+  const email = h('input', { class: 'gm-input', type: 'email', id: 'recover-email', autocomplete: 'email', placeholder: 'redacted-email-8', required: true });
   const status = h('p', { class: 'gm-auth-status', role: 'alert' });
   const submit = h('button', { class: 'gm-btn gm-btn-primary gm-btn-block', type: 'submit', style: 'margin-top:18px', 'data-testid': 'recover-submit' }, 'Send reset link');
   const form = h('form', {
@@ -383,7 +383,7 @@ export function renderAuth(container, shell, { mode = 'signin', onSignedIn, onSw
   const server = shell.server;
   if (mode === 'recover' && server.reset) return renderRecover(container, shell, { onSwitch });
   const signup = mode === 'signup' && server.signup;
-  const email = h('input', { class: 'gm-input', type: 'email', id: 'auth-email', autocomplete: 'email', placeholder: 'you@company.com', required: true });
+  const email = h('input', { class: 'gm-input', type: 'email', id: 'auth-email', autocomplete: 'email', placeholder: 'redacted-email-8', required: true });
   const name = h('input', { class: 'gm-input', type: 'text', id: 'auth-name', autocomplete: 'name', placeholder: 'How should we address you?' });
   const password = h('input', {
     class: 'gm-input',

@@ -43,8 +43,8 @@ afterAll(async () => pg?.drop());
 const grant = (id: string, createdAt: number, over: Partial<GrantRecord> = {}): GrantRecord => ({
   id,
   clientId: 'c1',
-  subject: 'alice',
-  display: 'Alice',
+  subject: 'usera',
+  display: 'User A',
   scopes: ['read', 'write'],
   resource: 'https://jack.test/mcp',
   createdAt,

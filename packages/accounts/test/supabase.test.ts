@@ -149,33 +149,33 @@ d('createSupabaseAccounts', () => {
   });
 
   it('signs up with confirmation: 202, PKCE cookie, callback exchanges the code into a session', async () => {
-    const r = await req('POST', '/auth/signup', { email: 'Ada@Example.com', password: 'correct horse battery', name: 'Ada' });
+    const r = await req('POST', '/auth/signup', { email: 'REDACTED-EMAIL-9', password: 'correct horse battery', name: 'User C' });
     expect(r.status).toBe(202);
-    expect(await r.json()).toEqual({ confirm: true, email: 'ada@example.com' });
+    expect(await r.json()).toEqual({ confirm: true, email: 'redacted-email-9' });
     expect(jar['__Host-gm_pkce']).toBeTruthy();
     expect(fake.calls.find((c) => c.path.startsWith('/signup'))!.path).toContain(`redirect_to=${encodeURIComponent(`${ORIGIN}/app/auth/callback`)}`);
-    expect((await req('POST', '/auth/login', { email: 'ada@example.com', password: 'correct horse battery' })).status).toBe(403);
+    expect((await req('POST', '/auth/login', { email: 'redacted-email-9', password: 'correct horse battery' })).status).toBe(403);
 
-    const cb = await req('GET', '/auth/callback?code=code_ada@example.com');
+    const cb = await req('GET', '/auth/callback?code=redacted-email-10');
     expect(cb.status).toBe(302);
     expect(cb.headers.get('location')).toBe('/app/#/');
     expect(jar['__Host-gm_pkce']).toBeUndefined();
     const me = await req('GET', '/auth/me');
     expect(me.status).toBe(200);
-    expect(((await me.json()) as { user: unknown }).user).toMatchObject({ email: 'ada@example.com', name: 'Ada' });
+    expect(((await me.json()) as { user: unknown }).user).toMatchObject({ email: 'redacted-email-9', name: 'User C' });
   });
 
   it('a callback without the verifier (other browser) asks to sign in, and never sets a session', async () => {
-    await req('POST', '/auth/signup', { email: 'bo@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-11', password: 'correct horse battery' });
     jar = {};
-    const cb = await req('GET', '/auth/callback?code=code_bo@example.com');
+    const cb = await req('GET', '/auth/callback?code=redacted-email-12');
     expect(cb.headers.get('location')).toBe('/app/#/signin?notice=confirmed');
     expect(jar['__Host-gm_session']).toBeUndefined();
   });
 
   it('signs in and out; the session cookie is HttpOnly, Secure, __Host-', async () => {
     fake.confirm = false;
-    const up = await req('POST', '/auth/signup', { email: 'cy@example.com', password: 'correct horse battery' });
+    const up = await req('POST', '/auth/signup', { email: 'redacted-email-13', password: 'correct horse battery' });
     expect(up.status).toBe(201);
     const set = up.headers.getSetCookie().join('\n');
     expect(set).toMatch(/__Host-gm_session=.*HttpOnly.*SameSite=Lax.*Secure/);
@@ -187,12 +187,12 @@ d('createSupabaseAccounts', () => {
 
   it('refreshes an expired access token inside requireUser and rotates the cookie', async () => {
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'di@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-14', password: 'correct horse battery' });
     const before = jar['__Host-gm_session'];
     fake.ttl = -60; // the next issued tokens are already expired...
     const s = JSON.parse(Buffer.from(decodeURIComponent(before!), 'base64url').toString());
-    const u = fake.users.get('di@example.com')!;
-    jar['__Host-gm_session'] = encodeURIComponent(Buffer.from(JSON.stringify({ a: fake.access(u.id, 'di@example.com', fake.nowS() - 10), r: s.r })).toString('base64url'));
+    const u = fake.users.get('redacted-email-14')!;
+    jar['__Host-gm_session'] = encodeURIComponent(Buffer.from(JSON.stringify({ a: fake.access(u.id, 'redacted-email-14', fake.nowS() - 10), r: s.r })).toString('base64url'));
     fake.ttl = 3600; // ...but refreshing yields a fresh one
     const r = await req('GET', '/protected');
     expect(r.status).toBe(200);
@@ -203,8 +203,8 @@ d('createSupabaseAccounts', () => {
   });
 
   it('rejects forged, foreign-issuer and garbage session cookies', async () => {
-    const forged = jwt(fake.other.privateKey, 'k1', { sub: 'x', email: 'x@x', exp: fake.nowS() + 600, iss: ISS, aud: 'authenticated', role: 'authenticated' });
-    const foreign = jwt(fake.key.privateKey, 'k1', { sub: 'x', email: 'x@x', exp: fake.nowS() + 600, iss: 'https://evil.supabase.co/auth/v1', aud: 'authenticated', role: 'authenticated' });
+    const forged = jwt(fake.other.privateKey, 'k1', { sub: 'x', email: 'redacted-email-41', exp: fake.nowS() + 600, iss: ISS, aud: 'authenticated', role: 'authenticated' });
+    const foreign = jwt(fake.key.privateKey, 'k1', { sub: 'x', email: 'redacted-email-41', exp: fake.nowS() + 600, iss: 'https://evil.supabase.co/auth/v1', aud: 'authenticated', role: 'authenticated' });
     const anon = jwt(fake.key.privateKey, 'k1', { sub: 'x', exp: fake.nowS() + 600, iss: ISS, aud: 'authenticated', role: 'anon' });
     for (const a of [forged, foreign, anon, 'not.a.jwt']) {
       jar = { '__Host-gm_session': encodeURIComponent(Buffer.from(JSON.stringify({ a, r: 'nope' })).toString('base64url')) };
@@ -216,55 +216,55 @@ d('createSupabaseAccounts', () => {
 
   it('maps Supabase errors to fixed messages and never echoes their bodies', async () => {
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'ed@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-15', password: 'correct horse battery' });
     jar = {};
-    const dup = await req('POST', '/auth/signup', { email: 'ed@example.com', password: 'correct horse battery' });
+    const dup = await req('POST', '/auth/signup', { email: 'redacted-email-15', password: 'correct horse battery' });
     expect(dup.status).toBe(409);
     expect(await dup.text()).not.toContain('secret internal detail');
-    const bad = await req('POST', '/auth/login', { email: 'ed@example.com', password: 'wrong password!!' });
+    const bad = await req('POST', '/auth/login', { email: 'redacted-email-15', password: 'wrong password!!' });
     expect(bad.status).toBe(401);
   });
 
   it('refuses cross-site sign-in, sign-up and session mutations', async () => {
     const evil = { origin: 'https://evil.example' };
-    expect((await req('POST', '/auth/login', { email: 'a@b.co', password: 'x' }, evil)).status).toBe(403);
-    expect((await req('POST', '/auth/signup', { email: 'a@b.co', password: 'correct horse battery' }, evil)).status).toBe(403);
+    expect((await req('POST', '/auth/login', { email: 'redacted-email-16', password: 'x' }, evil)).status).toBe(403);
+    expect((await req('POST', '/auth/signup', { email: 'redacted-email-16', password: 'correct horse battery' }, evil)).status).toBe(403);
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'fi@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-17', password: 'correct horse battery' });
     expect((await req('POST', '/auth/tokens', { name: 'x' }, evil)).status).toBe(403);
   });
 
   it('password reset: recover is uniform, the link signs in, then the password changes', async () => {
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'gu@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-18', password: 'correct horse battery' });
     jar = {};
-    const known = await req('POST', '/auth/recover', { email: 'gu@example.com' });
-    const unknown = await req('POST', '/auth/recover', { email: 'nobody@example.com' });
+    const known = await req('POST', '/auth/recover', { email: 'redacted-email-18' });
+    const unknown = await req('POST', '/auth/recover', { email: 'redacted-email-19' });
     expect([known.status, unknown.status]).toEqual([202, 202]);
     expect(fake.calls.find((c) => c.path.startsWith('/recover'))!.path).toContain(encodeURIComponent(`${ORIGIN}/app/auth/callback?next=reset`));
     // The latest recover set the verifier cookie; replay the known address's flow with it.
     jar = {};
-    await req('POST', '/auth/recover', { email: 'gu@example.com' });
-    const cb = await req('GET', '/auth/callback?code=code_gu@example.com&next=reset');
+    await req('POST', '/auth/recover', { email: 'redacted-email-18' });
+    const cb = await req('GET', '/auth/callback?code=redacted-email-20&next=reset');
     expect(cb.headers.get('location')).toBe('/app/#/reset');
     expect((await req('POST', '/auth/password', { password: 'a brand new password' })).status).toBe(204);
     jar = {};
-    expect((await req('POST', '/auth/login', { email: 'gu@example.com', password: 'a brand new password' })).status).toBe(200);
+    expect((await req('POST', '/auth/login', { email: 'redacted-email-18', password: 'a brand new password' })).status).toBe(200);
   });
 
   it('personal API tokens: created from a session, accepted as bearer, revocable, scoped to the owner', async () => {
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'ha@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-21', password: 'correct horse battery' });
     const created = (await (await req('POST', '/auth/tokens', { name: 'ci' })).json()) as { token: string; id: string };
     expect(created.token).toMatch(/^gmt_/);
     const asBearer = { authorization: `Bearer ${created.token}` };
     const session = jar;
     jar = {};
-    expect(await (await req('GET', '/protected', undefined, asBearer)).json()).toEqual({ email: 'ha@example.com' });
+    expect(await (await req('GET', '/protected', undefined, asBearer)).json()).toEqual({ email: 'redacted-email-21' });
     // A token cannot manage tokens.
     expect((await req('GET', '/auth/tokens', undefined, asBearer)).status).toBe(401);
     // Another account cannot revoke it.
-    await req('POST', '/auth/signup', { email: 'io@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-22', password: 'correct horse battery' });
     expect((await req('DELETE', `/auth/tokens/${created.id}`)).status).toBe(404);
     jar = session;
     const list = (await (await req('GET', '/auth/tokens')).json()) as { tokens: { id: string }[] };
@@ -278,7 +278,7 @@ d('createSupabaseAccounts', () => {
   it('forwards the visitor IP only with a secret key, only from the trusted header', async () => {
     fake.confirm = false;
     const ipHeaders = { 'x-vercel-forwarded-for': '203.0.113.7', 'x-forwarded-for': '6.6.6.6', 'sb-forwarded-for': '6.6.6.6' };
-    await req('POST', '/auth/signup', { email: 'ju@example.com', password: 'correct horse battery' }, ipHeaders);
+    await req('POST', '/auth/signup', { email: 'redacted-email-23', password: 'correct horse battery' }, ipHeaders);
     const noSecret = fake.calls.find((c) => c.path.startsWith('/signup'))!;
     expect(noSecret.headers.apikey).toBe('sb_publishable_test');
     expect(noSecret.headers['sb-forwarded-for']).toBeUndefined();
@@ -286,7 +286,7 @@ d('createSupabaseAccounts', () => {
     secretKey = 'sb_secret_test';
     build();
     jar = {};
-    await req('POST', '/auth/login', { email: 'ju@example.com', password: 'correct horse battery' }, ipHeaders);
+    await req('POST', '/auth/login', { email: 'redacted-email-23', password: 'correct horse battery' }, ipHeaders);
     const withSecret = fake.calls.filter((c) => c.path === '/token?grant_type=password').at(-1)!;
     expect(withSecret.headers.apikey).toBe('sb_secret_test');
     expect(withSecret.headers['sb-forwarded-for']).toBe('203.0.113.7');
@@ -295,7 +295,7 @@ d('createSupabaseAccounts', () => {
 
   it('status reports the provider, reset support and a user count', async () => {
     fake.confirm = false;
-    await req('POST', '/auth/signup', { email: 'ka@example.com', password: 'correct horse battery' });
+    await req('POST', '/auth/signup', { email: 'redacted-email-24', password: 'correct horse battery' });
     build(); // a fresh instance: the count is read, not cached
     const st = (await (await req('GET', '/auth/status')).json()) as { users: number };
     expect(st).toMatchObject({ accounts: true, signup: true, reset: true, provider: 'supabase' });

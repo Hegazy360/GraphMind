@@ -102,12 +102,12 @@ describe('v2: the shape of a request', () => {
     const h = await makeHarnessV2(gm);
     cleanups.push(h.close);
 
-    const prompt = await h.client.getPrompt({ name: 'greet', arguments: { name: 'Ada' } });
-    expect(JSON.stringify(prompt.messages)).toContain('Say hello to Ada');
+    const prompt = await h.client.getPrompt({ name: 'greet', arguments: { name: 'User C' } });
+    expect(JSON.stringify(prompt.messages)).toContain('Say hello to User C');
     await viewer.waitFor((f) => f.type === 'node.finished' && f.payload['nodeId'] === 'prompt:greet');
     expect(starts(viewer.received, 'prompt:greet')[0]?.payload).toMatchObject({
       kind: 'prompt',
-      input: { name: 'Ada' },
+      input: { name: 'User C' },
       parentId: 'server:trip-server-v2',
     });
 

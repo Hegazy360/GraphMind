@@ -19,7 +19,7 @@ export interface Order {
 export const ORDERS: Record<string, Order> = {
   '1041': {
     orderId: '1041',
-    customer: 'Dana Whitfield',
+    customer: 'Customer A',
     placedAt: '2026-10-29',
     status: 'shipped',
     trackingId: 'TRK-5520-X', // this carrier lane is down — see trackShipment
@@ -28,7 +28,7 @@ export const ORDERS: Record<string, Order> = {
   },
   '1042': {
     orderId: '1042',
-    customer: 'Sam Ortega',
+    customer: 'Customer B',
     placedAt: '2026-10-30',
     status: 'delivered',
     trackingId: 'TRK-1042-OK',

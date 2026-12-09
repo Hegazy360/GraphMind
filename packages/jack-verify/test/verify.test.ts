@@ -27,10 +27,10 @@ describe('createJackVerifier', () => {
     const jack = createJackVerifier({ secret: SECRET, issuer: ISSUER, audience: AUD, ...clock });
     const req = jack.verifyLinkRequest(request());
     expect(req).toEqual({ requestId: 'jar_1', returnUrl: `${ISSUER}/oauth/link/callback`, scopes: ['notes:read'] });
-    const url = new URL(jack.linkResponseUrl(request(), { userId: 'usr_1', name: 'Alice', email: 'a@x.test' }));
+    const url = new URL(jack.linkResponseUrl(request(), { userId: 'usr_1', name: 'User A', email: 'redacted-email-3' }));
     expect(url.origin + url.pathname).toBe(`${ISSUER}/oauth/link/callback`);
     const p = verifyHs256(url.searchParams.get('response')!, SECRET, { typ: TYP.response, issuer: AUD, audience: ISSUER, now: t });
-    expect(p).toMatchObject({ jti: 'jar_1', sub: 'usr_1', name: 'Alice', email: 'a@x.test' });
+    expect(p).toMatchObject({ jti: 'jar_1', sub: 'usr_1', name: 'User A', email: 'redacted-email-3' });
     expect(() => jack.linkResponse(request(), { userId: '' })).toThrow(/userId/);
   });
 

@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Hegazy360/GraphMind.git",
+    "url": "git+https://github.com/OWNER/GraphMind.git",
     "directory": "packages/schema"
   },
   "homepage": "https://graphmind.ai"

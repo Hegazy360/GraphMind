@@ -36,8 +36,8 @@ function fakeRepo({ version = '1.2.3', python = version, ruby = version, extra =
     mkdirSync(join(root, 'packages', dir), { recursive: true });
     writeFileSync(join(root, 'packages', dir, 'package.json'), JSON.stringify(manifest, null, 2));
   };
-  pkg('cli', { name: 'graphmind-ai', version, repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' }, dependencies: { '@graphmind-ai/client': 'workspace:*' }, ...extra.cli });
-  pkg('client', { name: '@graphmind-ai/client', version, repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' }, ...extra.client });
+  pkg('cli', { name: 'graphmind-ai', version, repository: { url: 'git+https://github.com/OWNER/GraphMind.git' }, dependencies: { '@graphmind-ai/client': 'workspace:*' }, ...extra.cli });
+  pkg('client', { name: '@graphmind-ai/client', version, repository: { url: 'git+https://github.com/OWNER/GraphMind.git' }, ...extra.client });
   pkg('internal', { name: 'internal-thing', version: '0.0.0', private: true });
   mkdirSync(join(root, 'packages', 'no-manifest'));
   if (python !== null) {
@@ -141,9 +141,9 @@ describe('pack', () => {
   });
 
   it('flags what npm --provenance would refuse', () => {
-    assert.deepEqual(findProvenanceBlockers({ repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' } }, 'Hegazy360/GraphMind'), []);
-    assert.deepEqual(findProvenanceBlockers({}, 'Hegazy360/GraphMind'), ['repository.url is missing']);
-    assert.match(findProvenanceBlockers({ repository: { url: 'https://github.com/other/repo' } }, 'Hegazy360/GraphMind')[0], /does not name/);
+    assert.deepEqual(findProvenanceBlockers({ repository: { url: 'git+https://github.com/OWNER/GraphMind.git' } }, 'OWNER/GraphMind'), []);
+    assert.deepEqual(findProvenanceBlockers({}, 'OWNER/GraphMind'), ['repository.url is missing']);
+    assert.match(findProvenanceBlockers({ repository: { url: 'https://github.com/other/repo' } }, 'OWNER/GraphMind')[0], /does not name/);
     assert.deepEqual(findProvenanceBlockers({ repository: { url: 'x' }, private: true }, undefined), ['package is private']);
   });
 
@@ -162,10 +162,10 @@ describe('pack', () => {
     const exec = (_tar, args) => {
       const file = basename(args[1]);
       return file.startsWith('cli-')
-        ? JSON.stringify({ name: 'graphmind-ai', version: '1.2.3', repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' }, dependencies: { '@graphmind-ai/client': '1.2.3' } })
-        : JSON.stringify({ name: '@graphmind-ai/client', version: '1.2.3', repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' } });
+        ? JSON.stringify({ name: 'graphmind-ai', version: '1.2.3', repository: { url: 'git+https://github.com/OWNER/GraphMind.git' }, dependencies: { '@graphmind-ai/client': '1.2.3' } })
+        : JSON.stringify({ name: '@graphmind-ai/client', version: '1.2.3', repository: { url: 'git+https://github.com/OWNER/GraphMind.git' } });
     };
-    const result = packAll({ root, outDir: out, repoSlug: 'Hegazy360/GraphMind', spawn, exec });
+    const result = packAll({ root, outDir: out, repoSlug: 'OWNER/GraphMind', spawn, exec });
     assert.deepEqual(result.problems, []);
     assert.equal(result.tarballs.length, 2);
     assert.deepEqual(calls[0].slice(0, 2), ['pnpm', 'pack']);
@@ -178,9 +178,9 @@ describe('pack', () => {
       return { status: 0 };
     };
     const exec = (_tar, args) => (basename(args[1]).startsWith('cli-')
-      ? JSON.stringify({ name: 'graphmind-ai', version: '1.2.3', repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' }, dependencies: { '@graphmind-ai/client': 'workspace:*' } })
-      : JSON.stringify({ name: '@graphmind-ai/client', version: '1.2.3', repository: { url: 'git+https://github.com/Hegazy360/GraphMind.git' } }));
-    const result = packAll({ root, outDir: join(root, 'out'), repoSlug: 'Hegazy360/GraphMind', spawn, exec });
+      ? JSON.stringify({ name: 'graphmind-ai', version: '1.2.3', repository: { url: 'git+https://github.com/OWNER/GraphMind.git' }, dependencies: { '@graphmind-ai/client': 'workspace:*' } })
+      : JSON.stringify({ name: '@graphmind-ai/client', version: '1.2.3', repository: { url: 'git+https://github.com/OWNER/GraphMind.git' } }));
+    const result = packAll({ root, outDir: join(root, 'out'), repoSlug: 'OWNER/GraphMind', spawn, exec });
     assert.equal(result.problems.length, 1);
     assert.match(result.problems[0], /workspace:\* — pack with pnpm, not npm/);
   });
@@ -514,7 +514,7 @@ describe('status', () => {
     const blockers = findBlockers({ root, version: '0.6.0' });
     assert.deepEqual(blockers.map((b) => b.id), ['version-mismatch', 'provenance:@graphmind-ai/client']);
     assert.deepEqual(blockers[0].fix, { kind: 'set-version', version: '0.6.0', outliers: ['@graphmind-ai/client'] });
-    assert.deepEqual(blockers[1].fix.repository, { type: 'git', url: 'git+https://github.com/Hegazy360/GraphMind.git', directory: 'packages/client' });
+    assert.deepEqual(blockers[1].fix.repository, { type: 'git', url: 'git+https://github.com/OWNER/GraphMind.git', directory: 'packages/client' });
   });
 
   it('findBlockers: a missing CHANGELOG section, fixable from Unreleased when there is one', () => {

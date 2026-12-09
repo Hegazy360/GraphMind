@@ -38,7 +38,7 @@ export const SCENARIOS: Record<string, Scenario> = {
     runName: 'ticket-where-is-1042',
     ticket: 'Where is my order? (everything works)',
     prompt:
-      'Customer message: "Hi, I\'m Sam Ortega — where is my order #1042, and when will it arrive?"',
+      'Customer message: "Hi, I\'m Customer B — where is my order #1042, and when will it arrive?"',
     maxSteps: 6,
     expect: [
       'a clean run: lookupOrder, then trackShipment, all green',
@@ -84,7 +84,7 @@ export const SCENARIOS: Record<string, Scenario> = {
     runName: 'ticket-where-is-1041',
     ticket: 'Tracking a shipment on a dead carrier lane (the retry loop)',
     prompt:
-      'Customer message: "It\'s Dana — order #1041 was shipped a week ago and I still have ' +
+      'Customer message: "It\'s Customer A — order #1041 was shipped a week ago and I still have ' +
       'nothing. Where is it right now?"',
     maxSteps: 8,
     expect: [

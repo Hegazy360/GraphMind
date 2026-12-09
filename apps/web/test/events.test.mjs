@@ -28,14 +28,14 @@ test('non-POST is 405', async () => {
 test('only the named events, a short session id and word-shaped labels get through', async () => {
   process.env.BLOB_READ_WRITE_TOKEN = 't';
   const bad = [undefined, {}, [], 'nope', valid({ event: 'pageview' }), valid({ event: 'CTA-CLICK' }), valid({ sid: 'x' }), valid({ sid: 'has space!' }),
-    valid({ where: 'Hero Button' }), valid({ which: 'x/../y' }), valid({ email: 'a@b.co' }) === undefined ? null : JSON.stringify(valid({ pad: 'x'.repeat(600) }))];
+    valid({ where: 'Hero Button' }), valid({ which: 'x/../y' }), valid({ email: 'redacted-email-16' }) === undefined ? null : JSON.stringify(valid({ pad: 'x'.repeat(600) }))];
   for (const b of bad) {
     const res = await call('POST', b);
     assert.equal(res.statusCode, 400, JSON.stringify(b)?.slice(0, 60));
   }
   assert.equal(putCalls.length, 0);
   // Unknown keys are ignored, never stored.
-  assert.deepEqual(parseWebEvent(valid({ email: 'a@b.co' })), { event: 'cta-click', sid: 'k3j9x2m7q1', where: 'hero' });
+  assert.deepEqual(parseWebEvent(valid({ email: 'redacted-email-16' })), { event: 'cta-click', sid: 'k3j9x2m7q1', where: 'hero' });
 });
 
 test('missing token is 503; a valid event is 204 and stored under events/<event>/<day>/', async () => {

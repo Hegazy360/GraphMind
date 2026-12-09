@@ -16,7 +16,7 @@
     "jack": "node ../../scripts/jack-ensure-built.mjs && node ../../packages/jack-cli/dist/cli.js",
     "preview": "node ../../scripts/jack-ensure-built.mjs && node dist/with-api.js preview",
     "test": "vitest run",
-    "preview:single": "node ../../scripts/jack-ensure-built.mjs && JACK_UPSTREAM_API_KEY=${JACK_UPSTREAM_API_KEY:-tk_demo_alice} node dist/with-api.js preview",
+    "preview:single": "node ../../scripts/jack-ensure-built.mjs && JACK_UPSTREAM_API_KEY=${JACK_UPSTREAM_API_KEY:-tk_demo_usera} node dist/with-api.js preview",
     "preview:oidc": "node ../../scripts/jack-ensure-built.mjs && node dist/with-api.js preview --config jack.oidc.yaml",
     "dev": "node ../../scripts/jack-ensure-built.mjs && node dist/dev.js",
     "preview:link": "node ../../scripts/jack-ensure-built.mjs && node dist/with-api.js preview --config jack.link.yaml"

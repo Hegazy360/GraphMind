@@ -7,7 +7,7 @@ reports from real agent code.
 ## Getting set up
 
 ```sh
-git clone https://github.com/Hegazy360/GraphMind.git
+git clone https://github.com/OWNER/GraphMind.git
 cd GraphMind
 pnpm install
 pnpm build:packages                      # packages must build before typecheck

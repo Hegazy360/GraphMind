@@ -10,9 +10,9 @@ lives in the docs: [Security & compliance](https://graphmind.ai/docs/reference/s
 ## Reporting a vulnerability
 
 - Preferred: **GitHub Private Vulnerability Reporting** on
-  [Hegazy360/GraphMind](https://github.com/Hegazy360/GraphMind/security/advisories/new)
+  [OWNER/GraphMind](https://github.com/OWNER/GraphMind/security/advisories/new)
   (a private advisory the maintainer sees immediately).
-- Or email **hello@graphmind.ai**. Include what you found, how to reproduce
+- Or email **redacted-email-1**. Include what you found, how to reproduce
   it, and the version (`graphmind --version`, `pip show graphmind-ai`).
 - Please do not open a public issue for anything exploitable.
 

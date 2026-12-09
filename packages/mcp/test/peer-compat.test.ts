@@ -76,8 +76,8 @@ describe('@modelcontextprotocol/sdk 1.26.0 (the declared floor)', () => {
     expect(start.payload['parentId']).toBe('server:old-sdk');
 
     // Prompts work on this version too.
-    const prompt = await client.getPrompt({ name: 'greet', arguments: { who: 'Ada' } });
-    expect(JSON.stringify(prompt.messages)).toContain('hi Ada');
+    const prompt = await client.getPrompt({ name: 'greet', arguments: { who: 'User C' } });
+    expect(JSON.stringify(prompt.messages)).toContain('hi User C');
     await viewer.waitFor(
       (f) => f.type === 'node.started' && f.payload['nodeId'] === 'prompt:greet',
     );

@@ -3,15 +3,15 @@
   "version": "0.6.0",
   "description": "GraphMind — local server + CLI for the GraphMind live agent debugger. Instrumented apps stream execution events in; the viewer watches live, replays history, and sends control commands.",
   "license": "MIT",
-  "author": "Mohamed Hegazy",
+  "author": "GraphMind",
   "homepage": "https://graphmind.ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Hegazy360/GraphMind.git",
+    "url": "git+https://github.com/OWNER/GraphMind.git",
     "directory": "packages/cli"
   },
   "bugs": {
-    "url": "https://github.com/Hegazy360/GraphMind/issues"
+    "url": "https://github.com/OWNER/GraphMind/issues"
   },
   "keywords": [
     "ai",

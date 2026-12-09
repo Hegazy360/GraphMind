@@ -64,22 +64,22 @@ test('homepage → create a free account → the hub', async () => {
   await page.click('.hero-actions a.btn-solid'); // "Start free" → /signup → /app/#/signup
   await page.waitForSelector('[data-testid=signup-form]');
   assert.equal(new URL(page.url()).pathname, '/app/');
-  await page.fill('#auth-email', 'ada@example.com');
-  await page.fill('#auth-name', 'Ada');
+  await page.fill('#auth-email', 'redacted-email-9');
+  await page.fill('#auth-name', 'User C');
   await page.fill('#auth-password', 'correct-horse-battery');
   await page.click('[data-testid=auth-submit]');
   await page.waitForSelector('[data-testid=open-circuit]');
-  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'Ada');
+  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'User C');
   assert.equal(await page.textContent('.gm-products .on'), 'Home');
 });
 
 test('Circuit, already signed in: start the demo run and watch it pause', async () => {
   await page.click('[data-testid=open-circuit]');
-  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are ada@example.com'));
+  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are redacted-email-9'));
   assert.equal(new URL(page.url()).pathname, '/app/circuit/');
   // The same bar as the hub: the switcher marks Circuit, the user menu is the same account.
   assert.equal(await page.textContent('.gm-products .on'), 'Circuit');
-  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'Ada');
+  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'User C');
   await page.getByRole('button', { name: 'New run' }).click();
   await page.selectOption('#nr-wf', 'triage-invoice'); // pre-fills the flaky demo invoice, which pauses
   await page.getByRole('button', { name: 'Start run' }).click();
@@ -90,16 +90,16 @@ test('Circuit, already signed in: start the demo run and watch it pause', async 
 test('Jack, same session: import an API and get an MCP URL at the origin root', async () => {
   await page.goto(`${base}/app/jack/`);
   await page.waitForSelector('[data-testid=start]'); // no sign-in asked: the hub's session is good here
-  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'Ada');
+  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'User C');
   assert.equal(await page.textContent('.gm-products .on'), 'Jack');
   await page.goto(`${base}/app/jack/#/new`);
-  await page.fill('#spec-text', JSON.stringify({ openapi: '3.0.3', info: { title: 'Ada API', version: '1' }, servers: [{ url: 'https://api.ada.test' }], paths: { '/things': { get: { operationId: 'listThings', summary: 'List the things.', responses: {} } } } }));
+  await page.fill('#spec-text', JSON.stringify({ openapi: '3.0.3', info: { title: 'User C API', version: '1' }, servers: [{ url: 'https://api.userc.test' }], paths: { '/things': { get: { operationId: 'listThings', summary: 'List the things.', responses: {} } } } }));
   await page.click('#analyze');
   await page.waitForSelector('[data-testid=import-preview]');
   await page.click('#create-project');
   await page.waitForSelector('[data-testid=project-name]');
   const mcpUrl = await page.textContent('.head .meta .mono');
-  assert.equal(mcpUrl.trim(), `${base}/p/ada-api/mcp`);
+  assert.equal(mcpUrl.trim(), `${base}/p/userc-api/mcp`);
 });
 
 test('account settings live in one place: every product\'s menu leads to the hub', async () => {
@@ -130,7 +130,7 @@ test('signed out, a dashboard sends you to the hub to sign in, and back', async 
   await other.goto(`${base}/app/jack/#/new`);
   await other.waitForSelector('[data-testid=signin-form]');
   assert.equal(new URL(other.url()).pathname, '/app/'); // the hub's sign-in, not a second one
-  await other.fill('#auth-email', 'ada@example.com');
+  await other.fill('#auth-email', 'redacted-email-9');
   await other.fill('#auth-password', 'correct-horse-battery');
   await other.click('[data-testid=auth-submit]');
   await other.waitForURL(`${base}/app/jack/#/new`); // ...and straight back where they were going

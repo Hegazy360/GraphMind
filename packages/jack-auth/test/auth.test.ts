@@ -108,9 +108,9 @@ describe('sign-in, end to end with the SDK client', () => {
     // The browser saw Jack's own API-key page, then consent — flagged as an unverified app (DCR).
     expect(browse!.visited.some((u) => u.includes('/oauth/apikey'))).toBe(true);
     const r = await client.callTool({ name: 'whoami', arguments: {} });
-    expect(JSON.parse(text(r))).toEqual({ id: 'alice', name: 'Alice Martin' });
-    expect(s.api.authorizations).toContain('Bearer key-alice');
-    expect(JSON.stringify(provider.savedTokens)).not.toContain('key-alice');
+    expect(JSON.parse(text(r))).toEqual({ id: 'usera', name: 'User A' });
+    expect(s.api.authorizations).toContain('Bearer key-usera');
+    expect(JSON.stringify(provider.savedTokens)).not.toContain('key-usera');
     expect(s.calls.at(-1)).toMatchObject({ tool: 'whoami', status: 'ok', clientId: expect.stringMatching(/^jdc_/) });
     expect(s.events.map((e) => e.type)).toEqual(['client.registered', 'grant.created']);
   });
@@ -119,20 +119,20 @@ describe('sign-in, end to end with the SDK client', () => {
     const s = await createStack('oidc');
     let consentHtml = '';
     const { client, provider } = await signedInClient(s, new TestOAuthProvider({ cimd: true }), {
-      'idp-login': () => ({ username: 'alice' }),
+      'idp-login': () => ({ username: 'usera' }),
       'jack-consent': ({ html }) => {
         consentHtml = html;
         return { decision: 'approve' };
       },
     });
     expect(consentHtml).toContain('Verified app from <strong>app.example</strong>');
-    expect(consentHtml).toContain('Signed in as <span class="who">Alice Martin</span>');
+    expect(consentHtml).toContain('Signed in as <span class="who">User A</span>');
     expect(consentHtml).toMatch(/Read<\/span>[\s\S]*Who am I/);
     const r = await client.callTool({ name: 'add_note', arguments: { text: 'buy milk' } });
-    expect(JSON.parse(text(r))).toMatchObject({ ok: true, by: 'alice', text: 'buy milk' });
-    expect(s.api.authorizations).toContain('Bearer idp-at-alice');
-    expect(JSON.stringify(provider.savedTokens)).not.toContain('idp-at-alice');
-    expect((await s.store.listGrants())[0]).toMatchObject({ clientId: CIMD_URL, subject: 'https://idp.test|alice', display: 'Alice Martin' });
+    expect(JSON.parse(text(r))).toMatchObject({ ok: true, by: 'usera', text: 'buy milk' });
+    expect(s.api.authorizations).toContain('Bearer idp-at-usera');
+    expect(JSON.stringify(provider.savedTokens)).not.toContain('idp-at-usera');
+    expect((await s.store.listGrants())[0]).toMatchObject({ clientId: CIMD_URL, subject: 'https://idp.test|usera', display: 'User A' });
   });
 
   it('renews the upstream token with the IdP before it expires (once, shared by concurrent calls)', async () => {
@@ -141,13 +141,13 @@ describe('sign-in, end to end with the SDK client', () => {
     const { client } = await signedInClient(s, new TestOAuthProvider({ cimd: true }));
     await Promise.all([1, 2, 3].map(() => client.callTool({ name: 'whoami', arguments: {} })));
     expect(s.idp.refreshes).toBe(1);
-    expect(s.api.authorizations.filter((a) => a === 'Bearer idp-at-alice-r1')).toHaveLength(3);
+    expect(s.api.authorizations.filter((a) => a === 'Bearer idp-at-usera-r1')).toHaveLength(3);
   });
 
   it('a cancelled consent sends access_denied back and creates nothing', async () => {
     const s = await createStack('apikey');
     const res = await s.browser(authorizeUrl({}), {
-      'jack-apikey': () => ({ api_key: 'key-alice' }),
+      'jack-apikey': () => ({ api_key: 'key-usera' }),
       'jack-consent': () => ({ decision: 'deny' }),
     });
     expect(new URL(res.url!).searchParams.get('error')).toBe('access_denied');
@@ -178,7 +178,7 @@ describe('an issuer with a path (many projects on one origin, as jack serve host
 
     const { client, browse } = await signedInClient(s, new TestOAuthProvider({ cimd: true }));
     expect(browse!.visited.some((u) => u.startsWith(`${JACK}/p/notes/oauth/apikey`))).toBe(true);
-    expect(JSON.parse(text(await client.callTool({ name: 'whoami', arguments: {} })))).toMatchObject({ id: 'alice' });
+    expect(JSON.parse(text(await client.callTool({ name: 'whoami', arguments: {} })))).toMatchObject({ id: 'usera' });
     const t = (await s.store.listGrants())[0]!;
     expect(t.resource).toBe(`${JACK}/p/notes/mcp`);
   });
@@ -360,7 +360,7 @@ describe('the browser side', () => {
     const evil = await s.net(`${JACK}/oauth/apikey`, {
       method: 'POST',
       headers: { cookie, origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' },
-      body: `request=${id}&api_key=key-alice`,
+      body: `request=${id}&api_key=key-usera`,
     });
     expect(evil.status).toBe(403);
   });
@@ -386,14 +386,14 @@ describe('account linking (link mode)', () => {
     const s = await createStack('link');
     let consent = '';
     const { client, browse } = await signedInClient(s, new TestOAuthProvider({ cimd: true }), {
-      'customer-login': () => ({ username: 'alice' }),
+      'customer-login': () => ({ username: 'usera' }),
       'jack-consent': ({ html }) => ((consent = html), { decision: 'approve' }),
     });
     // The user went: Jack → the app's link route → the app's login → back to the link route → Jack's consent.
     expect(browse!.visited.filter((u) => u.startsWith(API)).map((u) => new URL(u).pathname)).toEqual(['/jack/link', '/login', '/login', '/jack/link']);
-    expect(consent).toContain('Signed in as <span class="who">Alice Martin</span>');
+    expect(consent).toContain('Signed in as <span class="who">User A</span>');
     const r = await client.callTool({ name: 'add_note', arguments: { text: 'linked' } });
-    expect(JSON.parse(text(r))).toMatchObject({ ok: true, by: 'alice', text: 'linked' });
+    expect(JSON.parse(text(r))).toMatchObject({ ok: true, by: 'usera', text: 'linked' });
     // No upstream token exists: the API saw one fresh assertion per call and no Authorization header.
     expect(s.api.assertions).toHaveLength(1);
     expect(s.api.authorizations.at(-1)).toBe('');
@@ -401,7 +401,7 @@ describe('account linking (link mode)', () => {
     await client.callTool({ name: 'whoami', arguments: {} });
     expect(s.api.assertions).toHaveLength(2);
     expect(s.api.assertions[0]).not.toBe(s.api.assertions[1]);
-    expect((await s.store.listGrants())[0]).toMatchObject({ subject: 'link:alice', display: 'Alice Martin' });
+    expect((await s.store.listGrants())[0]).toMatchObject({ subject: 'link:usera', display: 'User A' });
     // What Jack stored for the grant is just the app's user id, sealed — there is nothing else to steal.
     const verifier = createJackVerifier({ secret: LINK_SECRET, issuer: JACK, audience: API });
     expect(() => verifier.verifyAssertion(s.api.assertions[1]!)).not.toThrow();
@@ -515,8 +515,8 @@ describe('at rest', () => {
         return '';
       }
     })();
-    for (const secret of ['idp-at-alice', 'rt:alice:0', 'key-alice', t.refresh_token]) expect(bytes, secret).not.toContain(secret);
+    for (const secret of ['idp-at-usera', 'rt:usera:0', 'key-usera', t.refresh_token]) expect(bytes, secret).not.toContain(secret);
     // Non-vacuity: the grant really is in this file.
-    expect(bytes).toContain('https://idp.test|alice');
+    expect(bytes).toContain('https://idp.test|usera');
   });
 });

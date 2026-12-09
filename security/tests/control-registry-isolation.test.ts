@@ -83,22 +83,22 @@ async function resume(server: GraphMindServer, runId: string, pauseId: string, t
 describe('S10: pauses are isolated per run', () => {
   it('two runs both holding "p1": each resume reaches only its own app, and closing one leaves the other held', async () => {
     const server = await boot();
-    const alice = await Peer.connect(server, 'alice');
-    const bob = await Peer.connect(server, 'bob');
-    alice.hold('run-alice');
-    bob.hold('run-bob');
+    const usera = await Peer.connect(server, 'usera');
+    const userb = await Peer.connect(server, 'userb');
+    usera.hold('run-usera');
+    userb.hold('run-userb');
     await until(() => server.hub.listPauses().length === 2);
-    // Alice's app never answers: her pause stays resolving (first writer wins)...
-    const pending = resume(server, 'run-alice', 'p1', 2_000);
-    await until(() => alice.resumes.length === 1);
-    // ...which must not block Bob's pause of the same id.
-    const forBob = resume(server, 'run-bob', 'p1');
-    await until(() => bob.resumes.length === 1);
-    bob.send('exec.resumed', 'run-bob', { pauseId: 'p1', action: 'continue', requestId: bob.resumes[0]?.requestId });
+    // User A's app never answers: her pause stays resolving (first writer wins)...
+    const pending = resume(server, 'run-usera', 'p1', 2_000);
+    await until(() => usera.resumes.length === 1);
+    // ...which must not block User B's pause of the same id.
+    const forBob = resume(server, 'run-userb', 'p1');
+    await until(() => userb.resumes.length === 1);
+    userb.send('exec.resumed', 'run-userb', { pauseId: 'p1', action: 'continue', requestId: userb.resumes[0]?.requestId });
     expect((await forBob).outcome).toBe('resumed');
-    expect(alice.resumes).toHaveLength(1);
-    expect(bob.resumes).toHaveLength(1);
-    expect(server.hub.listPauses().map((p) => [p.runId, p.state])).toEqual([['run-alice', 'resolving']]);
+    expect(usera.resumes).toHaveLength(1);
+    expect(userb.resumes).toHaveLength(1);
+    expect(server.hub.listPauses().map((p) => [p.runId, p.state])).toEqual([['run-usera', 'resolving']]);
     expect((await pending).outcome).toBe('timeout');
   });
 

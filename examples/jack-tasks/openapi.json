@@ -2697,7 +2697,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Personal API key, e.g. tk_demo_alice"
+        "description": "Personal API key, e.g. tk_demo_usera"
       },
       "acme_oauth": {
         "type": "oauth2",

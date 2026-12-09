@@ -21,8 +21,8 @@ export type Scope = keyof typeof SCOPES;
 
 /** Demo users' passwords (printed by `pnpm start` on purpose). */
 export const DEMO_PASSWORDS: Record<string, { userId: string; password: string }> = {
-  alice: { userId: 'usr_alice', password: 'alice-password' },
-  bob: { userId: 'usr_bob', password: 'bob-password' },
+  usera: { userId: 'usr_usera', password: 'usera-password' },
+  userb: { userId: 'usr_userb', password: 'userb-password' },
 };
 
 export interface OidcClient {
@@ -55,7 +55,7 @@ ${hidden}
 <label>Username <input type="text" name="username" autocomplete="username"></label>
 <label>Password <input type="password" name="password" autocomplete="current-password"></label>
 <button type="submit">Sign in</button>
-<p style="font-size:12px;color:#6b7280">Demo users: alice / alice-password · bob / bob-password</p>
+<p style="font-size:12px;color:#6b7280">Demo users: usera / usera-password · userb / userb-password</p>
 </form>`;
 }
 

@@ -141,7 +141,7 @@ describe('fork (what-if)', () => {
     await executor.drain();
     expect((await executor.getRun(original.id))?.output).toEqual({ total: 60_000 });
 
-    const fork = await executor.fork(original.id, { actor: 'dev@team', substitute: { seq: 0, output: 10 } });
+    const fork = await executor.fork(original.id, { actor: 'dev-team', substitute: { seq: 0, output: 10 } });
     await executor.drain();
     const forked = await executor.getRun(fork.id);
     expect(forked?.status).toBe('completed');
@@ -150,7 +150,7 @@ describe('fork (what-if)', () => {
     expect(forked?.forkedFrom).toEqual({ runId: original.id, fromSeq: 0 });
     // The substitution is audited on the forked journal.
     expect((await executor.getJournal(fork.id))[0]?.interventions.at(-1)).toMatchObject({
-      actor: 'dev@team',
+      actor: 'dev-team',
       action: 'inject',
     });
     // Original run untouched.

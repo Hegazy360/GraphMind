@@ -46,7 +46,7 @@ const PIPEDREAM_SAMPLE = {
   triggers: [{ type: 'cron', cron: { cron: '0 8 * * *' } }],
   steps: [
     { namespace: 'fetch_items', code: "export default defineComponent({\n  async run({ steps }) {\n    return await fetch('https://api.example.com/items');\n  }\n});" },
-    { namespace: 'send_email', component: { key: 'gmail-send-email' }, props: { to: 'team@example.com' } },
+    { namespace: 'send_email', component: { key: 'gmail-send-email' }, props: { to: 'redacted-email-29' } },
   ],
 };
 
@@ -84,7 +84,7 @@ describe('importN8n', () => {
     expect(held?.name).toBe('clean-up');
     expect(held?.error?.message).toContain('TODO(circuit-import)');
     // Porting workflow: inject a value for the unported step; the run moves on.
-    await executor.resume(run.id, 0, 'inject', { actor: 'porter', output: { email: 'a@b.c' } });
+    await executor.resume(run.id, 0, 'inject', { actor: 'porter', output: { email: 'redacted-email-40' } });
     await executor.drain();
     expect((await executor.getRun(run.id))?.status).toBe('suspended'); // now at the 2h sleep
   });

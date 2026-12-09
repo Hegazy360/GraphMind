@@ -7,7 +7,7 @@ import { createTasksApp } from '../src/app.js';
 import { buildOpenApi } from '../src/openapi.js';
 import { routes } from '../src/routes.js';
 
-const call = async (app: Awaited<ReturnType<typeof createTasksApp>>['app'], method: string, path: string, key: string | null = 'tk_demo_alice', body?: unknown) => {
+const call = async (app: Awaited<ReturnType<typeof createTasksApp>>['app'], method: string, path: string, key: string | null = 'tk_demo_usera', body?: unknown) => {
   const res = await app.request(path, {
     method,
     headers: { ...(key ? { authorization: `Bearer ${key}` } : {}), ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
@@ -36,14 +36,14 @@ describe('Acme Tasks API', () => {
     expect((await call(app, 'GET', '/openapi.json', null)).json!.openapi).toBe('3.1.0');
   });
 
-  it('isolates users: Bob never sees or touches Alice\'s data', async () => {
+  it('isolates users: User B never sees or touches User A\'s data', async () => {
     const { app } = await createTasksApp();
-    const bobs = (await call(app, 'GET', '/tasks', 'tk_demo_bob')).json!.items as Array<{ id: string }>;
+    const bobs = (await call(app, 'GET', '/tasks', 'tk_demo_userb')).json!.items as Array<{ id: string }>;
     const alices = (await call(app, 'GET', '/tasks?limit=100')).json!.items as Array<{ id: string }>;
     expect(bobs.length).toBe(2);
     expect(alices.some((t) => bobs.some((b) => b.id === t.id))).toBe(false);
-    expect((await call(app, 'GET', `/tasks/${alices[0]!.id}`, 'tk_demo_bob')).status).toBe(404);
-    expect((await call(app, 'DELETE', `/tasks/${alices[0]!.id}`, 'tk_demo_bob')).status).toBe(404);
+    expect((await call(app, 'GET', `/tasks/${alices[0]!.id}`, 'tk_demo_userb')).status).toBe(404);
+    expect((await call(app, 'DELETE', `/tasks/${alices[0]!.id}`, 'tk_demo_userb')).status).toBe(404);
   });
 
   it('paginates with an opaque cursor and sorts most urgent first', async () => {
@@ -59,12 +59,12 @@ describe('Acme Tasks API', () => {
 
   it('validates input and reports field errors', async () => {
     const { app } = await createTasksApp();
-    const bad = await call(app, 'POST', '/tasks', 'tk_demo_alice', { projectId: 'prj_0001', title: '', dueDate: 'next week' });
+    const bad = await call(app, 'POST', '/tasks', 'tk_demo_usera', { projectId: 'prj_0001', title: '', dueDate: 'next week' });
     expect(bad.status).toBe(400);
     expect(bad.json!.errors.map((e: { path: string }) => e.path).sort()).toEqual(['dueDate', 'title']);
-    expect((await call(app, 'POST', '/tasks', 'tk_demo_alice', '{nope')).status).toBe(400);
-    expect((await call(app, 'PATCH', '/tasks/tsk_0003', 'tk_demo_alice', {})).status).toBe(400);
-    expect((await call(app, 'POST', '/projects', 'tk_demo_alice', { name: 'operations' })).status).toBe(409);
+    expect((await call(app, 'POST', '/tasks', 'tk_demo_usera', '{nope')).status).toBe(400);
+    expect((await call(app, 'PATCH', '/tasks/tsk_0003', 'tk_demo_usera', {})).status).toBe(400);
+    expect((await call(app, 'POST', '/projects', 'tk_demo_usera', { name: 'operations' })).status).toBe(409);
   });
 
   it('routes the literal /tasks/search before /tasks/{taskId}', async () => {

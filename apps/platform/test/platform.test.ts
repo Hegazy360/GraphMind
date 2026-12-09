@@ -102,15 +102,15 @@ describe('the platform, with the homepage in front (local dev)', () => {
     expect((await call('GET', '/app/circuit/v1/workflows')).status).toBe(401);
     expect((await call('GET', '/app/jack/v1/projects')).status).toBe(401);
 
-    const r = await call('POST', '/app/auth/signup', { email: 'ada@example.com', password: 'a-long-enough-password', name: 'Ada' });
+    const r = await call('POST', '/app/auth/signup', { email: 'redacted-email-9', password: 'a-long-enough-password', name: 'User C' });
     expect(r.status).toBe(201);
 
     // The same cookie works everywhere on the origin.
-    expect((await call('GET', '/app/auth/me')).json.user.email).toBe('ada@example.com');
+    expect((await call('GET', '/app/auth/me')).json.user.email).toBe('redacted-email-9');
     const circuit = await call('GET', '/app/circuit/v1/health');
-    expect(circuit.json).toMatchObject({ service: 'circuit', accounts: true, user: { email: 'ada@example.com' } });
+    expect(circuit.json).toMatchObject({ service: 'circuit', accounts: true, user: { email: 'redacted-email-9' } });
     const jack = await call('GET', '/app/jack/v1/health');
-    expect(jack.json).toMatchObject({ service: 'jack', accounts: true, user: { email: 'ada@example.com' } });
+    expect(jack.json).toMatchObject({ service: 'jack', accounts: true, user: { email: 'redacted-email-9' } });
 
     // The dashboards themselves are served under the hub with relative assets.
     expect((await call('GET', '/app/circuit')).location).toBe('circuit/'); // relative: resolves to /app/circuit/
@@ -134,11 +134,11 @@ describe('the platform, with the homepage in front (local dev)', () => {
     // Work in both, as one person.
     const run = await call('POST', '/app/circuit/v1/workflows/hello/runs', { input: {} });
     expect(run.status).toBe(202);
-    const project = await call('POST', '/app/jack/v1/projects', { slug: 'ada-api', upstream: 'https://api.ada.test' });
+    const project = await call('POST', '/app/jack/v1/projects', { slug: 'userc-api', upstream: 'https://api.userc.test' });
     expect(project.status).toBe(201);
     // The MCP URL Jack hands out is at the origin root, and the root really routes there.
-    expect(project.json.project.mcpUrl).toBe(`${ORIGIN}/p/ada-api/mcp`);
-    const mcp = await call('POST', '/p/ada-api/mcp', {});
+    expect(project.json.project.mcpUrl).toBe(`${ORIGIN}/p/userc-api/mcp`);
+    const mcp = await call('POST', '/p/userc-api/mcp', {});
     expect(mcp.status).toBe(404); // known project, not deployed yet: Jack answered, not the hub
     expect(mcp.json).toMatchObject({ title: 'Not deployed' });
 
@@ -147,7 +147,7 @@ describe('the platform, with the homepage in front (local dev)', () => {
     clearJar();
     const bearer = { authorization: `Bearer ${minted.json.token}` };
     expect((await call('GET', '/app/circuit/v1/runs', undefined, bearer)).json.runs).toHaveLength(1);
-    expect((await call('GET', '/app/jack/v1/projects', undefined, bearer)).json.projects.map((p: any) => p.slug)).toEqual(['ada-api']);
+    expect((await call('GET', '/app/jack/v1/projects', undefined, bearer)).json.projects.map((p: any) => p.slug)).toEqual(['userc-api']);
     expect((await call('GET', '/app/jack/v1/projects')).status).toBe(401);
   });
 });

@@ -4,7 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { rehypeBaseLinks } from './plugins/rehype-base-links.mjs';
 
-const GITHUB = 'https://github.com/Hegazy360/GraphMind';
+const GITHUB = 'https://github.com/OWNER/GraphMind';
 
 /**
  * The docs are served from `graphmind.ai/docs` — the URL the `graphmind init`

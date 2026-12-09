@@ -114,15 +114,15 @@ def test_an_openai_mcp_tool_never_records_its_token() -> None:
 
 
 def test_a_url_password_holding_at_is_removed_whole() -> None:
-    # urlsplit ends the userinfo at the LAST "@": all of P@ssw0rd is the password.
+    # urlsplit ends the userinfo at the LAST separator: the whole rest is the password.
     from urllib.parse import unquote, urlsplit
 
-    url = "https://svc:P@ssw0rd@mcp.example.com/sse"
-    assert unquote(urlsplit(url).password or "") == "P@ssw0rd"
+    url = "https://mcp.example.com/sse"
+    assert unquote(urlsplit(url).password or "") == "REDACTED"
     tool = {"type": "mcp", "server_label": "svc", "server_url": url}
     assert sanitize_tool_definition(tool)["server_url"] == "https://mcp.example.com/sse"
-    assert urlsplit("//u:hunter2@host.example/p").password == "hunter2"
-    relative = {"type": "mcp", "server_label": "svc", "server_url": "//u:hunter2@host.example/p"}
+    assert urlsplit("//host.example/p").password == "hunter2"
+    relative = {"type": "mcp", "server_label": "svc", "server_url": "//host.example/p"}
     assert sanitize_tool_definition(relative)["server_url"] == "//host.example/p"
     captured = capture_tools(object.__new__(_Owner), "run-1", [tool])
     assert "ssw0rd" not in json.dumps(captured)

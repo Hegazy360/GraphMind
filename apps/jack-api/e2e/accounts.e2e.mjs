@@ -53,22 +53,22 @@ test('first visitor: sign up, own workspace, API token, sign out, sign in', asyn
   const page = await newPage();
   await page.goto(`${base}/`);
   await page.waitForSelector('[data-testid=signup-form]');
-  await page.fill('#auth-email', 'ada@example.com');
-  await page.fill('#auth-name', 'Ada');
+  await page.fill('#auth-email', 'redacted-email-9');
+  await page.fill('#auth-name', 'User C');
   await page.fill('#auth-password', 'correct-horse-battery');
   await page.click('[data-testid=auth-submit]');
   await page.waitForSelector('[data-testid=start]'); // the empty home: "Import your API"
-  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'Ada');
+  assert.equal(await page.textContent('[data-testid=who] .gm-user-name'), 'User C');
   assert.equal(await page.textContent('.gm-products .on'), 'Jack'); // standalone: no product switcher, just this product
 
   // Create a project so there is something to be private.
   await page.goto(`${base}/#/new`);
-  await page.fill('#spec-text', JSON.stringify({ openapi: '3.0.3', info: { title: 'Ada API', version: '1' }, servers: [{ url: 'https://api.ada.test' }], paths: { '/things': { get: { operationId: 'listThings', summary: 'List the things.', responses: {} } } } }));
+  await page.fill('#spec-text', JSON.stringify({ openapi: '3.0.3', info: { title: 'User C API', version: '1' }, servers: [{ url: 'https://api.userc.test' }], paths: { '/things': { get: { operationId: 'listThings', summary: 'List the things.', responses: {} } } } }));
   await page.click('#analyze');
   await page.waitForSelector('[data-testid=import-preview]');
   await page.click('#create-project');
   await page.waitForSelector('[data-testid=project-name]');
-  assert.equal(await page.textContent('[data-testid=project-name]'), 'Ada API');
+  assert.equal(await page.textContent('[data-testid=project-name]'), 'User C API');
 
   // The account page, from the user menu: mint a token, shown once.
   await page.click('[data-testid=who]');
@@ -83,22 +83,22 @@ test('first visitor: sign up, own workspace, API token, sign out, sign in', asyn
   assert.ok(token.startsWith('gmt_'), token);
   assert.ok((await page.textContent('[data-testid=tokens]')).includes('laptop'));
 
-  // The token works from a CLI (no cookies) and sees Ada's project.
+  // The token works from a CLI (no cookies) and sees User C's project.
   const res = await fetch(`${base}/v1/projects`, { headers: { authorization: `Bearer ${token}` } });
   assert.equal(res.status, 200);
-  assert.deepEqual((await res.json()).projects.map((p) => p.name), ['Ada API']);
+  assert.deepEqual((await res.json()).projects.map((p) => p.name), ['User C API']);
 
   // Sign out, then back in.
   await page.click('[data-testid=sign-out]');
   await page.waitForSelector('[data-testid=signin-form]');
-  await page.fill('#auth-email', 'ada@example.com');
+  await page.fill('#auth-email', 'redacted-email-9');
   await page.fill('#auth-password', 'wrong-password-here');
   await page.click('[data-testid=auth-submit]');
   await page.waitForFunction(() => document.querySelector('[data-testid=auth-status]')?.textContent?.includes('wrong email or password'));
   await page.fill('#auth-password', 'correct-horse-battery');
   await page.click('[data-testid=auth-submit]');
   await page.waitForSelector('#project-list a');
-  assert.equal(await page.textContent('#project-list a'), 'Ada APInot deployed');
+  assert.equal(await page.textContent('#project-list a'), 'User C APInot deployed');
   await page.context().close();
 });
 
@@ -108,7 +108,7 @@ test('second account: the first one’s projects do not exist', async () => {
   await page.waitForSelector('[data-testid=signin-form]'); // not the first user any more: sign-in first
   await page.click('[data-testid=to-signup]');
   await page.waitForSelector('[data-testid=signup-form]');
-  await page.fill('#auth-email', 'bob@example.com');
+  await page.fill('#auth-email', 'redacted-email-38');
   await page.fill('#auth-password', 'another-long-password');
   await page.click('[data-testid=auth-submit]');
   await page.waitForSelector('[data-testid=start]');

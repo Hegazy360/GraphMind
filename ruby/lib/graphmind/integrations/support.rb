@@ -305,7 +305,7 @@ module Graphmind
         end
       end
 
-      # scheme://user:pass@host/path?query#fragment -> scheme://host/path
+      # Drops credentials, query and fragment from a URL, keeping only scheme, host and path.
       def without_url_secrets(url)
         cut = [url.index("?"), url.index("#")].compact.min || url.length
         url[0, cut].sub(URL_USERINFO_RE) { Regexp.last_match(1) }

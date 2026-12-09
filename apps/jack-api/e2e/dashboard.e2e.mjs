@@ -118,14 +118,14 @@ test('test sign-in through the real pages, then try tools as that user', async (
   await page.click('[data-testid=test-signin]');
   await page.waitForSelector('#jack-apikey'); // Jack's own key page, served at /p/acme/oauth/apikey
   assert.ok(page.url().startsWith(`${base}/p/acme/oauth/apikey`));
-  await page.fill('#api_key', 'tk_demo_alice');
+  await page.fill('#api_key', 'tk_demo_usera');
   await page.click('#jack-apikey button[type=submit]');
   await page.waitForSelector('#jack-consent');
-  assert.match(await page.textContent('body'), /Signed in as Alice Martin/);
+  assert.match(await page.textContent('body'), /Signed in as User A/);
   await shot('05-consent');
   await page.click('#jack-consent button[value=approve]');
   await page.waitForSelector('[data-testid=signed-in-as]');
-  assert.equal(await page.textContent('[data-testid=signed-in-as]'), 'Signed in for testing as Alice Martin');
+  assert.equal(await page.textContent('[data-testid=signed-in-as]'), 'Signed in for testing as User A');
 
   await page.selectOption('[data-testid=try-tool]', 'create_task');
   await page.fill('[data-testid=try-args]', JSON.stringify({ projectId: 'prj_0001', title: 'Made from the dashboard' }));
@@ -145,17 +145,17 @@ test('test sign-in through the real pages, then try tools as that user', async (
   await shot('06-try');
 });
 
-test('activity shows every call, users shows Alice, and disconnecting her works', async () => {
+test('activity shows every call, users shows User A, and disconnecting her works', async () => {
   await tab('activity');
   await page.waitForSelector('[data-testid=calls]');
   const calls = await page.textContent('[data-testid=calls]');
   assert.match(calls, /delete_task[\s\S]*ok[\s\S]*delete_task[\s\S]*declined[\s\S]*create_task/);
-  assert.match(calls, /user:usr_alice/);
+  assert.match(calls, /user:usr_usera/);
   await shot('07-activity');
 
   await tab('users');
   await page.waitForSelector('[data-testid=grants]');
-  assert.match(await page.textContent('[data-testid=grants]'), /Alice Martin[\s\S]*registered app \(unverified\)/);
+  assert.match(await page.textContent('[data-testid=grants]'), /User A[\s\S]*registered app \(unverified\)/);
   await page.click('[data-testid=grants] button.danger');
   await page.waitForFunction(() => /disconnected/.test(document.querySelector('[data-testid=grants]')?.textContent ?? ''));
   await shot('08-users');

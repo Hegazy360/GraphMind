@@ -57,13 +57,13 @@ show('held at', `entry #${d.run.pausedSeq} "${d.journal[0].name}"`);
 show('error', d.journal[0].error.message);
 
 step(3, 'An engineer fixes it live: retry the step, with an audited reason');
-await call('POST', `/runs/${runId}/entries/0/resume`, { action: 'retry', reason: 'ERP back up' }, { 'x-circuit-actor': 'you@team' });
+await call('POST', `/runs/${runId}/entries/0/resume`, { action: 'retry', reason: 'ERP back up' }, { 'x-circuit-actor': 'you-team' });
 d = await settle(runId);
 show('run status', d.run.status);
 show('now held at', `entry #${d.run.pausedSeq} "${d.journal[1].name}" (invoice > 10k needs sign-off)`);
 
 step(4, 'Finance approves');
-await call('POST', `/runs/${runId}/approvals/1`, { approved: true, by: 'cfo@team' });
+await call('POST', `/runs/${runId}/approvals/1`, { approved: true, by: 'cfo-team' });
 d = await settle(runId);
 show('run status', d.run.status);
 show('waiting for event', d.journal[2].waitEvent);

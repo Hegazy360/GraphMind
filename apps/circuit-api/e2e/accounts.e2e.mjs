@@ -48,10 +48,10 @@ test('sign up, start a run as yourself, mint a token, sign out and in', async ()
   });
   await page.goto(`${base}/`);
   await page.waitForSelector('[data-testid=signup-form]');
-  await page.fill('#auth-email', 'ada@example.com');
+  await page.fill('#auth-email', 'redacted-email-9');
   await page.fill('#auth-password', 'correct-horse-battery');
   await page.click('[data-testid=auth-submit]');
-  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are ada@example.com'));
+  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are redacted-email-9'));
 
   await page.click('#btn-new-run');
   await page.waitForSelector('dialog[open]');
@@ -73,10 +73,10 @@ test('sign up, start a run as yourself, mint a token, sign out and in', async ()
 
   await page.click('[data-testid=sign-out]');
   await page.waitForSelector('[data-testid=signin-form]');
-  await page.fill('#auth-email', 'ada@example.com');
+  await page.fill('#auth-email', 'redacted-email-9');
   await page.fill('#auth-password', 'correct-horse-battery');
   await page.click('[data-testid=auth-submit]');
-  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are ada@example.com'));
+  await page.waitForFunction(() => document.getElementById('conn')?.textContent?.includes('you are redacted-email-9'));
   assert.deepEqual(pageErrors, []);
   await page.close();
 });

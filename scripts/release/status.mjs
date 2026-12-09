@@ -30,7 +30,7 @@ import { checkVersions } from './check-versions.mjs';
 import { findProvenanceBlockers } from './pack.mjs';
 import { extractChangelogSection } from './release-notes.mjs';
 
-export const REPO_SLUG = 'Hegazy360/GraphMind';
+export const REPO_SLUG = 'OWNER/GraphMind';
 export const REPO_URL = `git+https://github.com/${REPO_SLUG}.git`;
 export const PYPI_NAME = 'graphmind-ai';
 export const GEM_NAME = 'graphmind';

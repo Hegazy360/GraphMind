@@ -105,7 +105,7 @@ What stays in-house even when hosted:
 
 ### 1.5 Facts checked (2026-11-15/16)
 
-- Vercel team `hegazy360s-projects` is on **Hobby**: non-commercial use only,
+- Vercel team `owners-projects` is on **Hobby**: non-commercial use only,
   functions up to 300 s, schedules at most every 15 minutes.
   [Terms](https://vercel.com/legal/terms), [Hobby](https://vercel.com/docs/plans/hobby.md),
   [Limits](https://vercel.com/docs/functions/limitations), [Schedules](https://vercel.com/docs/schedules/limits).
@@ -143,7 +143,7 @@ What stays in-house even when hosted:
   not through Supabase's REST Data API, which is turned off.
 - **Supabase `pg_cron` drives the engine tick** every minute, which works on
   Vercel Hobby (no Vercel Schedule needed).
-- **One Supabase project** (`GraphMind`, ref `kgfougyikmmpmqmjnkiq`,
+- **One Supabase project** (`GraphMind`, ref `PROJECT_REF`,
   eu-west-1, Postgres 17). No staging project for now. Preview deployments
   and CI get no Supabase variables at all: the site boots on SQLite in the
   function's temp directory plus the in-house accounts package, which is
@@ -298,7 +298,7 @@ settings are listed here.
     low rate limit). Sign up for an email provider (Resend, Postmark, SES),
     verify `graphmind.ai` there (the SPF/DKIM records go in at Namecheap),
     create an API key **in that provider's dashboard and paste it directly
-    into this SMTP form**. Sender `no-reply@graphmind.ai`. Then customise the
+    into this SMTP form**. Sender `redacted-email-5`. Then customise the
     confirm/reset email templates' link to land on `/app/`.
 11. **Optional: Auth → Attack Protection → CAPTCHA** with Cloudflare
     Turnstile. The Turnstile secret goes only into this form; the site key is
@@ -450,7 +450,7 @@ Nothing in Step 1 changes what is live.
 
 Both CLIs are logged in on the maintainer's machine. The repo root is linked
 to the Vercel project `graphmind` (`.vercel/`, git-ignored) and to the
-Supabase project `kgfougyikmmpmqmjnkiq` (`supabase/.temp/`, git-ignored).
+Supabase project `PROJECT_REF` (`supabase/.temp/`, git-ignored).
 Commands below print no secret values; the ones that would are listed under
 "never run".
 
@@ -459,11 +459,11 @@ Commands below print no secret values; the ones that would are listed under
 ```sh
 # Which project is linked (ref, region, status; no keys)
 supabase projects list --output-format json | python3 -c 'import sys,json; [print(p["ref"], p["name"], p["region"], p["status"], "linked" if p["linked"] else "") for p in json.load(sys.stdin)["projects"]]'
-# expected: kgfougyikmmpmqmjnkiq GraphMind eu-west-1 ACTIVE_HEALTHY linked
+# expected: PROJECT_REF GraphMind eu-west-1 ACTIVE_HEALTHY linked
 
 # Create the app role (the ONLY step that needs the postgres password; type it at the prompt)
 #   host/port/user: Dashboard → Connect → "Session pooler" tab. Enter the URI without the password.
-psql "postgresql://postgres.kgfougyikmmpmqmjnkiq@aws-0-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require"
+psql "postgresql://aws-0-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require"
 #   then, inside psql:
 #   create role graphmind_app login;
 #   \password graphmind_app          -- prompts twice; generate the value in the password manager
@@ -478,7 +478,7 @@ psql "postgresql://postgres.kgfougyikmmpmqmjnkiq@aws-0-eu-west-1.pooler.supabase
 #   select schema_name, schema_owner from information_schema.schemata where schema_name = 'graphmind';
 
 # Verify the app role can connect through the TRANSACTION pooler (port 6543); password at the prompt
-psql "postgresql://graphmind_app.kgfougyikmmpmqmjnkiq@aws-0-eu-west-1.pooler.supabase.com:6543/postgres?sslmode=require" -c 'select current_user, current_schema();'
+psql "postgresql://aws-0-eu-west-1.pooler.supabase.com:6543/postgres?sslmode=require" -c 'select current_user, current_schema();'
 # expected: graphmind_app | graphmind
 
 # Extensions for the engine tick (idempotent)
@@ -513,8 +513,8 @@ captured deliberately.
 
 ```sh
 # Linked project and team
-cat .vercel/project.json                 # projectName graphmind, orgId team_Dp8LiV7XQFRYPkyucddtu5Na
-vercel whoami                            # hegazy360
+cat .vercel/project.json                 # projectName graphmind, orgId team_REDACTED
+vercel whoami                            # owner
 
 # Add each secret: the command prompts for the value; paste it, press Enter.
 # Nothing is passed on the command line.

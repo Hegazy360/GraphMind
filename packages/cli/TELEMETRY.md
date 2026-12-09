@@ -107,9 +107,9 @@ convention defines. The table is implemented by one pure function,
   only in aggregate: per-day event counts, unique installs, and returning
   installs.
 - The implementation is small and open — see
-  [`packages/cli/src/telemetry.ts`](https://github.com/Hegazy360/GraphMind/blob/master/packages/cli/src/telemetry.ts)
+  [`packages/cli/src/telemetry.ts`](https://github.com/OWNER/GraphMind/blob/master/packages/cli/src/telemetry.ts)
   for the client and
-  [`apps/web/api/telemetry.ts`](https://github.com/Hegazy360/GraphMind/blob/master/apps/web/api/telemetry.ts)
+  [`apps/web/api/telemetry.ts`](https://github.com/OWNER/GraphMind/blob/master/apps/web/api/telemetry.ts)
   for the receiving end.
 - Telemetry is a **CLI-only** feature. `@graphmind-ai/sdk`,
   `@graphmind-ai/client` and the other adapters make no outbound requests

@@ -261,7 +261,7 @@
         .then(function (res) {
           if (res.ok) { form.classList.add('is-done'); setStatus('You’re on the list.', 'ok'); }
           else if (res.status === 400) setStatus('That email doesn’t look right.', 'error');
-          else setStatus('Something went wrong — email hello@graphmind.ai.', 'error');
+          else setStatus('Something went wrong — email redacted-email-1.', 'error');
         })
         .catch(function () { setStatus('Network hiccup — try again.', 'error'); })
         .then(function () { button.disabled = false; button.textContent = label; });

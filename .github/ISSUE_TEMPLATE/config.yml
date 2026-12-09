@@ -4,5 +4,5 @@ contact_links:
     url: https://docs.graphmind.ai
     about: Guides, integrations, CLI reference and the wire protocol.
   - name: Questions and ideas
-    url: https://github.com/Hegazy360/GraphMind/discussions
+    url: https://github.com/OWNER/GraphMind/discussions
     about: Anything that is not a bug report.

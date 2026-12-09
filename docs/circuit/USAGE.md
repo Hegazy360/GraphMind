@@ -180,13 +180,13 @@ curl -s $API/runs/$RUN
 # 3. Fix it. Pick one:
 #    retry the step for real
 curl -s -X POST $API/runs/$RUN/entries/0/resume -H 'content-type: application/json' \
-  -H 'x-circuit-actor: you@team' -d '{"action":"retry","reason":"ERP back up"}'
+  -H 'x-circuit-actor: you-team' -d '{"action":"retry","reason":"ERP back up"}'
 #    …or skip the call and supply the result yourself
 # -d '{"action":"inject","output":{"invoiceId":"flaky-big-001","amount":25000,"customer":"acme"}}'
 
 # 4. It now waits at the approval (journal entry 1). Approve it:
 curl -s -X POST $API/runs/$RUN/approvals/1 -H 'content-type: application/json' \
-  -d '{"approved":true,"by":"cfo@team"}'
+  -d '{"approved":true,"by":"cfo-team"}'
 
 # 5. It waits for payment. Send the event:
 curl -s -X POST $API/events -H 'content-type: application/json' \
@@ -202,7 +202,7 @@ The same thing from the CLI, in another terminal, run from
 ```sh
 pnpm circuit runs                      # list runs
 pnpm circuit show <runId>              # run + full journal as JSON
-pnpm circuit resume <runId> 0 retry --reason "ERP back up" --actor you@team
+pnpm circuit resume <runId> 0 retry --reason "ERP back up" --actor you-team
 pnpm circuit resume <runId> 0 inject --output '{"amount":42}'
 ```
 

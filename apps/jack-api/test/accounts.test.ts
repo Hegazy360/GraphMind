@@ -70,43 +70,43 @@ describe('jack with accounts', () => {
     expect(r.json).toMatchObject({ title: 'Not signed in' });
 
     const b = browser();
-    expect((await signup(b, 'ada@example.com')).status).toBe(201);
+    expect((await signup(b, 'redacted-email-9')).status).toBe(201);
     const mine = await b('GET', '/v1/health');
     expect(mine.status).toBe(200);
-    expect(mine.json).toMatchObject({ accounts: true, projects: 0, user: { email: 'ada@example.com' } });
+    expect(mine.json).toMatchObject({ accounts: true, projects: 0, user: { email: 'redacted-email-9' } });
   });
 
   it('keeps every account’s projects to itself', async () => {
     const { browser } = setup();
-    const ada = browser();
-    const bob = browser();
-    await signup(ada, 'ada@example.com');
-    await signup(bob, 'bob@example.com');
+    const userc = browser();
+    const userb = browser();
+    await signup(userc, 'redacted-email-9');
+    await signup(userb, 'redacted-email-38');
 
-    const created = await ada('POST', '/v1/projects', { slug: 'adas-api', upstream: 'https://api.ada.test' });
+    const created = await userc('POST', '/v1/projects', { slug: 'adas-api', upstream: 'https://api.userc.test' });
     expect(created.status).toBe(201);
     expect(created.json.project.ownerId).toBeUndefined(); // ownership is not on the wire
     const id = created.json.project.id as string;
 
-    expect((await ada('GET', '/v1/projects')).json.projects).toHaveLength(1);
-    expect((await bob('GET', '/v1/projects')).json.projects).toHaveLength(0);
+    expect((await userc('GET', '/v1/projects')).json.projects).toHaveLength(1);
+    expect((await userb('GET', '/v1/projects')).json.projects).toHaveLength(0);
 
-    // Bob cannot see, change, deploy to or delete Ada's project: it does not exist for him.
-    expect((await bob('GET', `/v1/projects/${id}`)).status).toBe(404);
-    expect((await bob('GET', `/v1/projects/${id}/draft`)).status).toBe(404);
-    expect((await bob('POST', `/v1/projects/${id}/deploy`, {})).status).toBe(404);
-    expect((await bob('DELETE', `/v1/projects/${id}`)).status).toBe(404);
-    expect((await ada('GET', `/v1/projects/${id}`)).status).toBe(200);
+    // User B cannot see, change, deploy to or delete User C's project: it does not exist for him.
+    expect((await userb('GET', `/v1/projects/${id}`)).status).toBe(404);
+    expect((await userb('GET', `/v1/projects/${id}/draft`)).status).toBe(404);
+    expect((await userb('POST', `/v1/projects/${id}/deploy`, {})).status).toBe(404);
+    expect((await userb('DELETE', `/v1/projects/${id}`)).status).toBe(404);
+    expect((await userc('GET', `/v1/projects/${id}`)).status).toBe(200);
 
-    // Slugs are global (they are hostnames), so Bob cannot take Ada's.
-    expect((await bob('POST', '/v1/projects', { slug: 'adas-api', upstream: 'https://api.bob.test' })).status).toBe(409);
+    // Slugs are global (they are hostnames), so User B cannot take User C's.
+    expect((await userb('POST', '/v1/projects', { slug: 'adas-api', upstream: 'https://api.userb.test' })).status).toBe(409);
   });
 
   it('records who deployed, by account email', async () => {
     const { browser, store } = setup();
-    const ada = browser();
-    await signup(ada, 'ada@example.com');
-    const { json } = await ada('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' });
+    const userc = browser();
+    await signup(userc, 'redacted-email-9');
+    const { json } = await userc('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' });
     const manifest = {
       version: 1,
       name: 'P',
@@ -115,17 +115,17 @@ describe('jack with accounts', () => {
       toolsets: [],
       scopes: [],
     };
-    const dep = await ada('POST', `/v1/projects/${json.project.id}/deployments`, { manifest });
+    const dep = await userc('POST', `/v1/projects/${json.project.id}/deployments`, { manifest });
     expect(dep.status).toBe(201);
-    expect((await store.getDeployment(json.project.id, 1))?.createdBy).toBe('ada@example.com');
+    expect((await store.getDeployment(json.project.id, 1))?.createdBy).toBe('redacted-email-9');
   });
 
   it('lets a CLI act as the account with a personal token, never with a cookie-less call', async () => {
     const { browser, cli } = setup();
-    const ada = browser();
-    await signup(ada, 'ada@example.com');
-    await ada('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' });
-    const minted = await ada('POST', '/auth/tokens', { name: 'laptop' });
+    const userc = browser();
+    await signup(userc, 'redacted-email-9');
+    await userc('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' });
+    const minted = await userc('POST', '/auth/tokens', { name: 'laptop' });
     expect(minted.status).toBe(201);
 
     const deploy = cli(minted.json.token);
@@ -141,21 +141,21 @@ describe('jack with accounts', () => {
 
   it('refuses a cross-site write even with a valid session', async () => {
     const { browser } = setup();
-    const ada = browser();
-    await signup(ada, 'ada@example.com');
-    const r = await ada('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' }, { origin: 'https://evil.example' });
+    const userc = browser();
+    await signup(userc, 'redacted-email-9');
+    const r = await userc('POST', '/v1/projects', { slug: 'proj-p', upstream: 'https://api.p.test' }, { origin: 'https://evil.example' });
     expect(r.status).toBe(403);
-    expect((await ada('GET', '/v1/projects', undefined, { origin: 'https://evil.example' })).status).toBe(200);
+    expect((await userc('GET', '/v1/projects', undefined, { origin: 'https://evil.example' })).status).toBe(200);
   });
 
   it('an operator key still works beside accounts and sees every project', async () => {
     const { browser, cli } = setup({ apiKeys: ['op-secret'] });
-    const ada = browser();
-    const bob = browser();
-    await signup(ada, 'ada@example.com');
-    await signup(bob, 'bob@example.com');
-    await ada('POST', '/v1/projects', { slug: 'proj-a', upstream: 'https://a.test' });
-    await bob('POST', '/v1/projects', { slug: 'proj-b', upstream: 'https://b.test' });
+    const userc = browser();
+    const userb = browser();
+    await signup(userc, 'redacted-email-9');
+    await signup(userb, 'redacted-email-38');
+    await userc('POST', '/v1/projects', { slug: 'proj-a', upstream: 'https://a.test' });
+    await userb('POST', '/v1/projects', { slug: 'proj-b', upstream: 'https://b.test' });
     const op = cli('op-secret');
     expect((await op('GET', '/v1/projects')).json.projects.map((p: any) => p.slug)).toEqual(['proj-a', 'proj-b']);
     expect((await cli('wrong')('GET', '/v1/projects')).status).toBe(401);
@@ -164,15 +164,15 @@ describe('jack with accounts', () => {
   it('can close sign-up', async () => {
     const { browser, cli } = setup({ allowSignup: false });
     expect((await cli()('GET', '/health')).json.signup).toBe(false);
-    expect((await signup(browser(), 'x@y.co')).status).toBe(403);
+    expect((await signup(browser(), 'redacted-email-39')).status).toBe(403);
   });
 
   it('projects created before accounts existed stay visible to the operator only', async () => {
     const { store, browser, cli } = setup({ apiKeys: ['op'] });
     await store.createProject({ slug: 'legacy', name: 'Legacy', upstream: 'https://legacy.test', auth: { mode: 'none', requireSignIn: false } });
-    const ada = browser();
-    await signup(ada, 'ada@example.com');
-    expect((await ada('GET', '/v1/projects')).json.projects).toHaveLength(0);
+    const userc = browser();
+    await signup(userc, 'redacted-email-9');
+    expect((await userc('GET', '/v1/projects')).json.projects).toHaveLength(0);
     expect((await cli('op')('GET', '/v1/projects')).json.projects.map((p: any) => p.slug)).toEqual(['legacy']);
   });
 });

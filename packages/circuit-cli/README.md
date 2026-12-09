@@ -8,7 +8,7 @@ circuit dev     --workflows workflows.mjs [--mcp circuit.mcp.json]
                                             # hot-reloads the workflows file on save
 circuit runs                                # list runs
 circuit show    <runId>                     # run + full journal
-circuit resume  <runId> <seq> <action> [--output '<json>'] [--reason ...] [--actor you@team]
+circuit resume  <runId> <seq> <action> [--output '<json>'] [--reason ...] [--actor you-team]
 circuit record  <runId> --out circuit.fixtures/name.json
 circuit test    --workflows workflows.mjs   # replay every fixture; fail on divergence/regression
 circuit check   --workflows workflows.mjs   # deploy check: would this code break in-flight runs?

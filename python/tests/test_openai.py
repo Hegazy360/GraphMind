@@ -225,7 +225,7 @@ def test_a_provider_error_propagates_untouched_on_continue(attached: Any) -> Non
     assert finished["payload"]["nodeId"] == "llm:step"
 
 
-IBAN = "DE89370400440532013000"
+IBAN = "redacted-iban"
 TRANSFER_ARGUMENTS = json.dumps({"iban": IBAN, "amount": 5000})
 TRANSFER_TOOLS = [{"type": "function", "name": "transfer", "parameters": {"type": "object"}}]
 

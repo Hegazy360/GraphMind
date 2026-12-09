@@ -37,7 +37,7 @@ describe('configuration', () => {
   });
 
   it('fails the hosted boot naming the missing variable, never a value', async () => {
-    const base = { POSTGRES_URL: 'postgres://u:supersecret@127.0.0.1:1/db', PUBLIC_ORIGIN: ORIGIN };
+    const base = { POSTGRES_URL: 'postgres://127.0.0.1:1/db', PUBLIC_ORIGIN: ORIGIN };
     await expect(createHostedPlatform({ env: base })).rejects.toThrow(new ConfigError('missing environment variable SUPABASE_URL'));
     const withAuth = { ...base, SUPABASE_URL: 'https://ref.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_x' };
     await expect(createHostedPlatform({ env: withAuth })).rejects.toThrow('CRON_SECRET');
@@ -48,7 +48,7 @@ describe('configuration', () => {
   });
 
   it('redacts connection strings and keys from log lines', () => {
-    const line = redact('connect ECONNREFUSED postgres://graphmind_app.ref:hunter2@pooler:6543/postgres with sb_secret_abc123 and Bearer xyz.abc');
+    const line = redact('connect ECONNREFUSED postgres://pooler:6543/postgres with sb_secret_abc123 and Bearer xyz.abc');
     expect(line).not.toMatch(/hunter2|abc123|xyz\.abc/);
   });
 });
@@ -109,7 +109,7 @@ dpg('production mode (Postgres + Supabase Auth)', () => {
     const url = String(input);
     if (url.endsWith('/auth/v1/.well-known/jwks.json')) return Response.json({ keys: [jwk] });
     if (url.endsWith('/auth/v1/token?grant_type=password')) {
-      return Response.json({ access_token: access('11111111-1111-4111-8111-111111111111', 'pg@example.com'), refresh_token: 'rt1' });
+      return Response.json({ access_token: access('11111111-1111-4111-8111-111111111111', 'redacted-email-34'), refresh_token: 'rt1' });
     }
     if (url.endsWith('/api/internal/tick')) {
       kicks.push(String((init?.headers as Record<string, string>)?.authorization));
@@ -158,7 +158,7 @@ dpg('production mode (Postgres + Supabase Auth)', () => {
     const login = await h.app.request(`${ORIGIN}/app/auth/login`, {
       method: 'POST',
       headers: { origin: ORIGIN, 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'pg@example.com', password: 'whatever-it-is' }),
+      body: JSON.stringify({ email: 'redacted-email-34', password: 'whatever-it-is' }),
     });
     expect(login.status).toBe(200);
     const cookie = login.headers.get('set-cookie')!.split(';')[0]!;

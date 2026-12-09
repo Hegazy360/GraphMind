@@ -356,7 +356,7 @@ def test_a_gm_tool_is_usable_as_a_langchain_structured_tool(attached: Any) -> No
     assert set(partial_tool.args) == {"region"}
 
     with instance.run("agent"):
-        assert plain_tool.invoke({"email": "a@b.c"}) == "a@b.c/5"
+        assert plain_tool.invoke({"email": "redacted-email-40"}) == "redacted-email-40/5"
         assert partial_tool.invoke({"region": "EMEA"}) == "sales-2026/EMEA"
 
     # Both went through the gate, so both are nodes the debugger owns.

@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 This page is written for the person who has to approve GraphMind for use on developer machines.
 Every claim on it names the file in the repository that makes it true, so it can be checked rather
 than believed. The short policy version is
-[`SECURITY.md`](https://github.com/Hegazy360/GraphMind/blob/master/SECURITY.md); vulnerability
+[`SECURITY.md`](https://github.com/OWNER/GraphMind/blob/master/SECURITY.md); vulnerability
 reports go there.
 
 ## One paragraph
@@ -29,7 +29,7 @@ licensed and built in the open.
 ## Threat model
 
 Full text with the CVE-2025-49596 mapping: [SECURITY.md → Localhost threat
-model](https://github.com/Hegazy360/GraphMind/blob/master/SECURITY.md#localhost-threat-model).
+model](https://github.com/OWNER/GraphMind/blob/master/SECURITY.md#localhost-threat-model).
 Summary:
 
 | Boundary | Position | Evidence |
@@ -215,7 +215,7 @@ Nothing below is claimed that a CI job does not execute on every push (`.github/
 ## License
 
 MIT, for every package in the repository (`LICENSE`; `"license": "MIT"` in each `package.json`,
-`pyproject.toml`, and the gemspec). Copyright 2026 GraphMind (Mohamed Hegazy). No CLA; contributions
+`pyproject.toml`, and the gemspec). Copyright 2026 The GraphMind Authors. No CLA; contributions
 are accepted under the same license (`CONTRIBUTING.md`).
 
 ## Questions your security team will ask
@@ -306,7 +306,7 @@ output, held to shared conformance fixtures and a differential test generated fr
 Release; every action in the build pinned by SHA; CodeQL and Scorecard public.
 
 **Who is accountable?** A single maintainer (`CODEOWNERS`). Report privately via GitHub Private
-Vulnerability Reporting or `hello@graphmind.ai`; acknowledgement within 3 business days, fix
+Vulnerability Reporting or `redacted-email-1`; acknowledgement within 3 business days, fix
 targets by severity in `SECURITY.md`.
 
 **What are the known gaps?** No encryption at rest; any local process — under any OS user — can

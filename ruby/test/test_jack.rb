@@ -35,11 +35,11 @@ class TestJack < Minitest::Test
     jack = verifier({ t: T0.to_f })
     req = jack.verify_link_request(request_token)
     assert_equal ["jar_1", "#{ISSUER}/oauth/link/callback", ["notes:read"]], [req.request_id, req.return_url, req.scopes]
-    url = jack.link_response_url(request_token, user_id: "usr_1", name: "Alice", email: "a@x.test")
+    url = jack.link_response_url(request_token, user_id: "usr_1", name: "User A", email: "redacted-email-3")
     assert url.start_with?("#{ISSUER}/oauth/link/callback?response=")
     token = url.split("response=", 2).last
     p = Graphmind::Jack.verify_hs256(token, SECRET, typ: Graphmind::Jack::TYP_RESPONSE, issuer: AUD, audience: ISSUER, now: T0)
-    assert_equal %w[jar_1 usr_1 Alice a@x.test], [p["jti"], p["sub"], p["name"], p["email"]]
+    assert_equal ["jar_1", "usr_1", "User A", "redacted-email-3"], [p["jti"], p["sub"], p["name"], p["email"]]
     assert_raises(Graphmind::Jack::LinkError) { jack.link_response(request_token, user_id: "") }
   end
 

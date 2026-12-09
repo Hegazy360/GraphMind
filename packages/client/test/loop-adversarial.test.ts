@@ -16,7 +16,7 @@ afterEach(async () => {
 });
 
 const LOOKUP: GateNode = { nodeId: 'tool:lookupUser', kind: 'tool', name: 'lookupUser' };
-const PII = { email: 'alice@corp.example' };
+const PII = { email: 'redacted-email-30' };
 
 let instances = 0;
 
@@ -67,7 +67,7 @@ describe('loop hold — redaction', () => {
     // The input itself is hidden on the wire...
     for (const started of viewer.ofType('node.started')) expect(started.payload['input']).toBe(REDACTED);
     // ...so the fingerprint of it must be hidden too: a 128-bit digest of
-    // `{"email":"alice@corp.example"}` is a dictionary attack away from the email.
+    // `{"email":"redacted-email-30"}` is a dictionary attack away from the email.
     const loop = paused.payload['loop'] as { fingerprint: string };
     expect(loop.fingerprint).toBe(REDACTED);
     expect(loop.fingerprint).not.toBe(fingerprintCall(LOOKUP.nodeId, PII));

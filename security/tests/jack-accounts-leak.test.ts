@@ -54,12 +54,12 @@ describe('accounts never return or store a password or an API token in clear', (
     };
     const keep = (r: { record: string }) => surfaces.push(r.record);
 
-    keep(await call('POST', '/auth/signup', { email: 'canary@example.com', password: PASSWORD, name: 'Canary' }));
+    keep(await call('POST', '/auth/signup', { email: 'redacted-email-4', password: PASSWORD, name: 'Canary' }));
     expect(jar).toMatch(/^gm_session=/);
     expect(surfaces[0]).toMatch(/set-cookie: gm_session=[^;]+; Path=\/; HttpOnly; SameSite=Lax/);
     keep(await call('POST', '/auth/logout', {}));
-    keep(await call('POST', '/auth/login', { email: 'canary@example.com', password: 'not-the-password-at-all' }));
-    keep(await call('POST', '/auth/login', { email: 'canary@example.com', password: PASSWORD }));
+    keep(await call('POST', '/auth/login', { email: 'redacted-email-4', password: 'not-the-password-at-all' }));
+    keep(await call('POST', '/auth/login', { email: 'redacted-email-4', password: PASSWORD }));
     keep(await call('GET', '/auth/me'));
     keep(await call('GET', '/auth/status'));
 
@@ -76,7 +76,7 @@ describe('accounts never return or store a password or an API token in clear', (
     keep(await call('GET', `/v1/projects/${created.json.project.id}`));
     for (const file of ['/', '/app.js', '/style.css', '/health']) keep(await call('GET', file));
     // Error paths too.
-    keep(await call('POST', '/auth/signup', { email: 'canary@example.com', password: PASSWORD }));
+    keep(await call('POST', '/auth/signup', { email: 'redacted-email-4', password: PASSWORD }));
     keep(await call('POST', '/auth/tokens', { name: '' }));
     keep(await call('DELETE', '/auth/tokens/tok_nope'));
 

@@ -39,8 +39,8 @@ dependencies = ["websockets>=12"]
 
 [project.urls]
 Homepage = "https://graphmind.ai"
-Repository = "https://github.com/Hegazy360/GraphMind"
-Issues = "https://github.com/Hegazy360/GraphMind/issues"
+Repository = "https://github.com/OWNER/GraphMind"
+Issues = "https://github.com/OWNER/GraphMind/issues"
 
 [project.optional-dependencies]
 openai = ["openai>=1.40"]

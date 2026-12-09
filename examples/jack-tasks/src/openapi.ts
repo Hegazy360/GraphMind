@@ -95,7 +95,7 @@ export function buildOpenApi(routes: RouteDef[], origin = DEFAULT_ORIGIN): Json 
     paths,
     components: {
       securitySchemes: {
-        bearerAuth: { type: 'http', scheme: 'bearer', description: 'Personal API key, e.g. tk_demo_alice' },
+        bearerAuth: { type: 'http', scheme: 'bearer', description: 'Personal API key, e.g. tk_demo_usera' },
         acme_oauth: {
           type: 'oauth2',
           description: 'Acme sign-in (OpenID Connect discovery at /.well-known/openid-configuration)',

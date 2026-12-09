@@ -8,7 +8,7 @@
 # ONE-TIME SETUP (the gem has never been published, so the publisher must be
 # created as a PENDING one): rubygems.org → Settings → Trusted publishers →
 # "Create a pending trusted publisher":
-#   gem name graphmind · owner Hegazy360 · repo GraphMind
+#   gem name graphmind · owner OWNER · repo GraphMind
 #   workflow publish-ruby.yml · environment rubygems
 # A pending publisher reserves the name and expires after ~12 hours if
 # nothing is pushed, so create it right before the first tagged release.

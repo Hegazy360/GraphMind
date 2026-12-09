@@ -88,9 +88,9 @@ async function main() {
       console.error('test:pg: createdb failed');
       return 1;
     }
-    const url = `postgres://gm@127.0.0.1:${port}/gm_test`;
+    const url = `postgres://127.0.0.1:${port}/gm_test`;
     console.log(`test:pg — temporary Postgres on 127.0.0.1:${port} (removed afterwards)`);
-    return await run('pnpm', ['test:stores'], { ...process.env, PG_TEST_URL: url });
+    return await run('pnpm', ['test:stores'], { ...process.env, PG_TEST_URL: url, PGUSER: 'gm' });
   } finally {
     stop();
   }

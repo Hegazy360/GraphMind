@@ -23,10 +23,10 @@ Gem::Specification.new do |spec|
   spec.homepage = "https://graphmind.ai"
   spec.metadata = {
     "homepage_uri" => spec.homepage,
-    "source_code_uri" => "https://github.com/Hegazy360/GraphMind",
-    "bug_tracker_uri" => "https://github.com/Hegazy360/GraphMind/issues",
-    "changelog_uri" => "https://github.com/Hegazy360/GraphMind/blob/master/CHANGELOG.md",
-    "documentation_uri" => "https://github.com/Hegazy360/GraphMind/blob/master/ruby/README.md",
+    "source_code_uri" => "https://github.com/OWNER/GraphMind",
+    "bug_tracker_uri" => "https://github.com/OWNER/GraphMind/issues",
+    "changelog_uri" => "https://github.com/OWNER/GraphMind/blob/master/CHANGELOG.md",
+    "documentation_uri" => "https://github.com/OWNER/GraphMind/blob/master/ruby/README.md",
     "rubygems_mfa_required" => "true"
   }
 

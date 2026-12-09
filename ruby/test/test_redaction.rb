@@ -193,9 +193,9 @@ class TestRedaction < Minitest::Test
   def test_symbol_kind_tool_arguments_never_reach_the_wire
     session, viewer = attached_session(env: { "GRAPHMIND_HIDE_TOOL_ARGS" => "1" })
     lookup = Graphmind::Wrap.gate_callable(->(email) { email.size }, -> { session }, name: "lookup", kind: :tool)
-    session.run("r") { lookup.call("alice@example.com") }
+    session.run("r") { lookup.call("redacted-email-2") }
     viewer.wait_for_frame("run.finished")
-    refute_includes JSON.generate(viewer.received), "alice@example.com"
+    refute_includes JSON.generate(viewer.received), "redacted-email-2"
     started = viewer.frames_of("node.started").find { |f| f["payload"]["nodeId"] == "tool:lookup" }
     assert_equal ["tool", REDACTED], [started["payload"]["kind"], started["payload"]["input"]]
   end
@@ -470,20 +470,20 @@ class TestRedaction < Minitest::Test
     session, viewer = attached_session(
       env: { "GRAPHMIND_HIDE_TOOL_ARGS" => "1", "GRAPHMIND_HIDE_TOOL_RESULTS" => "true" }
     )
-    lookup = Graphmind::Wrap.gate_callable(->(email) { { "ssn" => "123-45-6789", "email" => email } },
+    lookup = Graphmind::Wrap.gate_callable(->(email) { { "ssn" => "redacted-ssn", "email" => email } },
                                            -> { session }, name: "lookup")
     result = session.run("r") do
       session.start_node(node_id: "custom:plan", kind: "custom", name: "plan", instance_id: "p1",
                          input: { "prompt" => "VISIBLE-PROMPT" })
       session.finish_node(node_id: "custom:plan", instance_id: "p1", duration_ms: 1, output: "VISIBLE-PLAN")
-      lookup.call("alice@example.com")
+      lookup.call("redacted-email-2")
     end
-    assert_equal({ "ssn" => "123-45-6789", "email" => "alice@example.com" }, result)
+    assert_equal({ "ssn" => "redacted-ssn", "email" => "redacted-email-2" }, result)
 
     viewer.wait_for_frame("run.finished")
     raw = JSON.generate(viewer.received)
-    refute_includes raw, "alice@example.com"
-    refute_includes raw, "123-45-6789"
+    refute_includes raw, "redacted-email-2"
+    refute_includes raw, "redacted-ssn"
     assert_includes raw, "VISIBLE-PROMPT"
     assert_includes raw, "VISIBLE-PLAN"
     started = viewer.frames_of("node.started").find { |f| f["payload"]["nodeId"] == "tool:lookup" }
@@ -678,7 +678,7 @@ class TestRedaction < Minitest::Test
     session, viewer = attached_session(hide_tool_args: true, loop_guard: { threshold: 3 })
     lookup = Graphmind::Wrap.gate_callable(->(email) { "found #{email}" }, -> { session },
                                            name: "lookup", kind: liar.new("tool"))
-    worker = Thread.new { 3.times { lookup.call("alice@example.com") } }
+    worker = Thread.new { 3.times { lookup.call("redacted-email-2") } }
     paused = viewer.wait_for_frame("exec.paused").first
     assert_equal "loop", paused["payload"]["reason"]
     assert_equal Graphmind::Redaction::REDACTED, paused["payload"]["loop"]["fingerprint"]

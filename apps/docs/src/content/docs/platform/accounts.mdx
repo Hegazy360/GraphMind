@@ -11,7 +11,7 @@ import { Aside } from '@astrojs/starlight/components';
 The [Circuit](/platform/circuit/) and [Jack](/platform/jack/) dashboards can be started with
 accounts on: anyone who reaches the server creates their own account with an email and a
 password, signs in, and gets personal API tokens for the CLIs. The code is one package,
-[`@graphmind-ai/accounts`](https://github.com/Hegazy360/GraphMind/tree/master/packages/accounts),
+[`@graphmind-ai/accounts`](https://github.com/OWNER/GraphMind/tree/master/packages/accounts),
 mounted by both servers.
 
 <Aside title="The debugger has no account">
@@ -44,7 +44,7 @@ signs you in. From a terminal:
 
 ```sh
 curl -s -X POST http://127.0.0.1:4810/auth/signup -H 'content-type: application/json' \
-  -d '{"email":"you@example.com","password":"correct horse battery","name":"You"}'
+  -d '{"email":"redacted-email-36","password":"correct horse battery","name":"You"}'
 # 201 {"user":{…}} and a Set-Cookie for the session
 ```
 

@@ -4,15 +4,15 @@ import { SUPABASE_ROOT_CA_2021, connectionOptions } from '../src/index.js';
 
 describe('connectionOptions', () => {
   it('verifies Supabase hosts against the pinned root and drops URL ssl overrides', () => {
-    const o = connectionOptions('postgres://graphmind_app.ref:pw@aws-0-eu-west-1.pooler.supabase.com:6543/postgres?sslmode=require&uselibpqcompat=true');
-    expect(o.connectionString).toBe('postgres://graphmind_app.ref:pw@aws-0-eu-west-1.pooler.supabase.com:6543/postgres');
+    const o = connectionOptions('postgres://aws-0-eu-west-1.pooler.supabase.com:6543/postgres?sslmode=require&uselibpqcompat=true');
+    expect(o.connectionString).toBe('postgres://aws-0-eu-west-1.pooler.supabase.com:6543/postgres');
     expect(o.ssl).toEqual({ ca: SUPABASE_ROOT_CA_2021, rejectUnauthorized: true, servername: 'aws-0-eu-west-1.pooler.supabase.com' });
-    expect(connectionOptions('postgres://u:p@db.ref.supabase.co:5432/postgres').ssl).toMatchObject({ rejectUnauthorized: true });
+    expect(connectionOptions('postgres://db.ref.supabase.co:5432/postgres').ssl).toMatchObject({ rejectUnauthorized: true });
   });
 
   it('leaves other hosts alone, including look-alikes', () => {
-    expect(connectionOptions('postgres://gm@127.0.0.1:5432/x')).toEqual({ connectionString: 'postgres://gm@127.0.0.1:5432/x' });
-    expect(connectionOptions('postgres://u:p@supabase.com.evil.example/x').ssl).toBeUndefined();
+    expect(connectionOptions('postgres://127.0.0.1:5432/x')).toEqual({ connectionString: 'postgres://127.0.0.1:5432/x' });
+    expect(connectionOptions('postgres://supabase.com.evil.example/x').ssl).toBeUndefined();
   });
 
   it('never echoes an unparseable connection string', () => {

@@ -121,7 +121,7 @@ const toolDefinitionInputs = [
     in: {
       type: 'mcp',
       server_label: 'stripe',
-      server_url: 'https://user:pw@mcp.stripe.com/v1/sse?api_key=sk_live_QUERY#frag',
+      server_url: 'https://mcp.stripe.com/v1/sse?api_key=sk_live_QUERY#frag',
       authorization: 'sk_live_OAUTH',
       headers: { Authorization: 'Bearer sk_live_HEADER', 'X-Trace': 'ok' },
       require_approval: 'never',
@@ -190,12 +190,12 @@ const toolDefinitionInputs = [
     in: {
       type: 'mcp',
       server_label: 'svc',
-      server_url: 'https://svc:P@ssw0rd@mcp.example.com/sse?api_key=q',
-      mirror_url: '//u:hunter2@mirror.example/p',
-      padded_url: '  https://u:hunter2@host.example/p',
-      backslash_url: 'https:\\\\u:hunter2@host.example/p',
-      icon_url: 'https://cdn.example.com/img@2x.png',
-      relative_url: 'relative/path@2x.png',
+      server_url: 'https://mcp.example.com/sse?api_key=q',
+      mirror_url: '//mirror.example/p',
+      padded_url: '  https://host.example/p',
+      backslash_url: 'https:\\\\host.example/p',
+      icon_url: 'https://cdn.example.com/img-2x.png',
+      relative_url: 'relative/path-2x.png',
     },
   },
 ];

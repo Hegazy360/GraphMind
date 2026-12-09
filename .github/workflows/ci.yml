@@ -163,7 +163,9 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U gm" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      PG_TEST_URL: postgres://gm:gm@127.0.0.1:5432/gm_test
+      PG_TEST_URL: postgres://127.0.0.1:5432/gm_test
+      PGUSER: gm
+      PGPASSWORD: gm
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

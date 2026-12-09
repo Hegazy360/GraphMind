@@ -75,8 +75,8 @@ test('invalid emails return 400', async () => {
     { email: '' },
     { email: '   ' },
     { email: 'not-an-email' },
-    { email: 'missing@tld' },
-    { email: 'two words@example.com' },
+    { email: 'redacted-email-42' },
+    { email: 'two redacted-email-31' },
     { email: 42 },
     { email: 'a'.repeat(250) + '@example.com' }, // over 254 chars
     'not json {{',
@@ -91,7 +91,7 @@ test('invalid emails return 400', async () => {
 
 test('missing BLOB_READ_WRITE_TOKEN returns 503', async () => {
   withToken(undefined);
-  const res = await call('POST', { email: 'dev@example.com' });
+  const res = await call('POST', { email: 'redacted-email-32' });
   assert.equal(res.statusCode, 503);
   assert.deepEqual(res.body, { ok: false, error: 'not configured' });
   assert.equal(putCalls.length, 0);
@@ -99,13 +99,13 @@ test('missing BLOB_READ_WRITE_TOKEN returns 503', async () => {
 
 test('valid email returns 200 and writes an idempotent blob key', async () => {
   withToken('test-token');
-  const res = await call('POST', { email: '  Dev@Example.COM ' });
+  const res = await call('POST', { email: '  REDACTED-EMAIL-32 ' });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, { ok: true });
 
   assert.equal(putCalls.length, 1);
   const { pathname, body, options } = putCalls[0];
-  const expectedHash = createHash('sha256').update('dev@example.com').digest('hex');
+  const expectedHash = createHash('sha256').update('redacted-email-32').digest('hex');
   assert.equal(pathname, `waitlist/${expectedHash}.json`);
   assert.deepEqual(options, {
     access: 'private',
@@ -114,13 +114,13 @@ test('valid email returns 200 and writes an idempotent blob key', async () => {
     contentType: 'application/json',
   });
   const stored = JSON.parse(body);
-  assert.equal(stored.email, 'dev@example.com');
+  assert.equal(stored.email, 'redacted-email-32');
   assert.ok(!Number.isNaN(Date.parse(stored.ts)), 'ts is a valid timestamp');
 });
 
 test('re-subscribing the same email still returns 200 with the same key', async () => {
   withToken('test-token');
-  const res = await call('POST', { email: 'dev@example.com' });
+  const res = await call('POST', { email: 'redacted-email-32' });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, { ok: true });
   assert.equal(putCalls.length, 2);
@@ -129,7 +129,7 @@ test('re-subscribing the same email still returns 200 with the same key', async 
 
 test('string JSON bodies are accepted', async () => {
   withToken('test-token');
-  const res = await call('POST', JSON.stringify({ email: 'string-body@example.com' }));
+  const res = await call('POST', JSON.stringify({ email: 'redacted-email-33' }));
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, { ok: true });
 });
@@ -138,7 +138,7 @@ test('blob write failure returns 500', async () => {
   withToken('test-token');
   putShouldThrow = true;
   try {
-    const res = await call('POST', { email: 'dev@example.com' });
+    const res = await call('POST', { email: 'redacted-email-32' });
     assert.equal(res.statusCode, 500);
     assert.deepEqual(res.body, { ok: false, error: 'storage error' });
   } finally {

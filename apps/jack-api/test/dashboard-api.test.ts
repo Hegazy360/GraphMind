@@ -233,26 +233,26 @@ describe('sign-in through a hosted project, users and activity', () => {
     const start = await t.call('POST', `/v1/projects/${id}/test-signin`);
     const done = await browse(start.json.url, (u, i) => t.fetchJack(u, i), {
       stopAt: (u) => new URL(u).pathname === '/' , // the callback redirects back into the dashboard
-      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_alice' }), 'jack-consent': () => ({ decision: 'approve' }) },
+      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_usera' }), 'jack-consent': () => ({ decision: 'approve' }) },
     });
     expect(done.url).toMatch(new RegExp(`/#/p/${id}/try\\?signin=ok$`));
-    expect((await t.call('GET', `/v1/projects/${id}`)).json.testSession).toEqual({ signedIn: true, as: 'Alice Martin' });
+    expect((await t.call('GET', `/v1/projects/${id}`)).json.testSession).toEqual({ signedIn: true, as: 'User A' });
 
-    // Try it: a real call through /p/acme/mcp as Alice.
+    // Try it: a real call through /p/acme/mcp as User A.
     const tried = await t.call('POST', `/v1/projects/${id}/try`, { tool: 'get_me', args: {} });
-    expect(tried.json.result).toMatchObject({ isError: false, as: 'Alice Martin', approval: 'not-needed' });
-    expect(JSON.parse(tried.json.result.content[0].text)).toMatchObject({ id: 'usr_alice' });
+    expect(tried.json.result).toMatchObject({ isError: false, as: 'User A', approval: 'not-needed' });
+    expect(JSON.parse(tried.json.result.content[0].text)).toMatchObject({ id: 'usr_usera' });
     const badArgs = await t.call('POST', `/v1/projects/${id}/try`, { tool: 'list_tasks', args: { status: 'finished' } });
     expect(badArgs.json.result.isError).toBe(true);
 
     const grants = (await t.call('GET', `/v1/projects/${id}/grants`)).json.grants;
-    expect(grants).toEqual([expect.objectContaining({ user: 'Alice Martin', app: 'registered app (unverified)', revokedAt: null })]);
+    expect(grants).toEqual([expect.objectContaining({ user: 'User A', app: 'registered app (unverified)', revokedAt: null })]);
     const calls = (await t.call('GET', `/v1/projects/${id}/calls`)).json.calls;
     expect(calls.map((c: any) => [c.tool, c.status])).toEqual([
       ['list_tasks', 'invalid_arguments'],
       ['get_me', 'ok'],
     ]);
-    expect(calls[1]).toMatchObject({ version: 1, upstreamStatus: 200, subject: 'user:usr_alice' });
+    expect(calls[1]).toMatchObject({ version: 1, upstreamStatus: 200, subject: 'user:usr_usera' });
 
     // Disconnect from the dashboard: the very next call is refused.
     expect((await t.call('DELETE', `/v1/projects/${id}/grants/${grants[0].id}`)).status).toBe(204);
@@ -280,7 +280,7 @@ describe('sign-in through a hosted project, users and activity', () => {
     const authz = `${ORIGIN}/p/alpha/oauth/authorize?${new URLSearchParams({ response_type: 'code', client_id: reg.client_id, redirect_uri: redirect, code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', resource: `${ORIGIN}/p/alpha/mcp` })}`;
     const done = await browse(authz, (u, i) => t.fetchJack(u, i), {
       stopAt: (u) => u.startsWith(redirect),
-      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_alice' }), 'jack-consent': () => ({ decision: 'approve' }) },
+      forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_usera' }), 'jack-consent': () => ({ decision: 'approve' }) },
     });
     const tok = (await (
       await t.fetchJack(`${ORIGIN}/p/alpha/oauth/token`, {
@@ -300,7 +300,7 @@ describe('sign-in through a hosted project, users and activity', () => {
     const refused = await post('beta');
     expect(refused.status).toBe(401);
     expect(refused.headers.get('www-authenticate')).toContain(`${ORIGIN}/.well-known/oauth-protected-resource/p/beta/mcp`);
-    // Separate sign-in databases: beta has never seen Alice.
+    // Separate sign-in databases: beta has never seen User A.
     expect((await t.call('GET', `/v1/projects/${ids.beta}/grants`)).json.grants).toEqual([]);
   });
 });

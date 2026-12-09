@@ -20,10 +20,10 @@ import type { TasksStore, User } from './store.js';
 
 export const SESSION_COOKIE = 'acme_session';
 /** Demo session cookie values (a real app signs or stores these). */
-const SESSIONS: Record<string, string> = { 'sess-alice': 'usr_alice', 'sess-bob': 'usr_bob' };
+const SESSIONS: Record<string, string> = { 'sess-usera': 'usr_usera', 'sess-userb': 'usr_userb' };
 const PASSWORDS: Record<string, { userId: string; password: string; session: string }> = {
-  alice: { userId: 'usr_alice', password: 'alice-password', session: 'sess-alice' },
-  bob: { userId: 'usr_bob', password: 'bob-password', session: 'sess-bob' },
+  usera: { userId: 'usr_usera', password: 'usera-password', session: 'sess-usera' },
+  userb: { userId: 'usr_userb', password: 'userb-password', session: 'sess-userb' },
 };
 
 export function sessionUser(cookieHeader: string | undefined, store: TasksStore): User | null {
@@ -61,7 +61,7 @@ export function linkRoutes(store: TasksStore, jack: JackVerifier | null): Hono {
 ${c.req.query('error') ? '<p style="color:#b91c1c">Wrong username or password.</p>' : ''}
 <label>Username <input name="username" autocomplete="username"></label>
 <label>Password <input type="password" name="password" autocomplete="current-password"></label>
-<button>Log in</button><p style="font-size:12px;color:#6b7280">Demo: alice / alice-password · bob / bob-password</p></form>`),
+<button>Log in</button><p style="font-size:12px;color:#6b7280">Demo: usera / usera-password · userb / userb-password</p></form>`),
   );
 
   app.post('/session/login', async (c) => {

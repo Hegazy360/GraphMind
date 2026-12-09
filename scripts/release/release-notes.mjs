@@ -41,7 +41,7 @@ export function extractChangelogSection(text, version) {
 }
 
 /** The release body: the CHANGELOG section plus a fixed verification footer. */
-export function releaseBody({ version, section, repoSlug = 'Hegazy360/GraphMind' }) {
+export function releaseBody({ version, section, repoSlug = 'OWNER/GraphMind' }) {
   const packages = ['graphmind-ai', '@graphmind-ai/sdk', '@graphmind-ai/client', '@graphmind-ai/schema', '@graphmind-ai/anthropic', '@graphmind-ai/openai', '@graphmind-ai/langgraph', '@graphmind-ai/mcp'];
   return [
     section,
@@ -73,7 +73,7 @@ if (isMain(import.meta.url)) {
     console.error(`CHANGELOG.md has no "## ${version}" section — write the release notes before tagging.`);
     process.exit(1);
   }
-  const body = releaseBody({ version, section, repoSlug: process.env.GITHUB_REPOSITORY ?? 'Hegazy360/GraphMind' });
+  const body = releaseBody({ version, section, repoSlug: process.env.GITHUB_REPOSITORY ?? 'OWNER/GraphMind' });
   if (typeof args.out === 'string') {
     writeFileSync(args.out, body);
     console.log(`release notes for ${version} written to ${args.out} (${body.length} chars)`);

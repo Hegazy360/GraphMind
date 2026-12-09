@@ -67,7 +67,7 @@ afterAll(async () => {
 
 describe('jack preview of Acme Tasks', () => {
   it('publishes exactly the curated tools, with annotations and model-facing descriptions', async () => {
-    const { handle, io } = await preview('tk_demo_alice');
+    const { handle, io } = await preview('tk_demo_usera');
     expect(io.lines[0]).toMatch(/jack preview — Acme Tasks: 12 tools/);
     const client = await connectClient({ url: handle.url! }, capture());
     const { tools } = await client.listTools();
@@ -93,9 +93,9 @@ describe('jack preview of Acme Tasks', () => {
   });
 
   it('an agent-style session: look up, create, update, comment, relabel, filter', async () => {
-    const { call } = await preview('tk_demo_alice');
+    const { call } = await preview('tk_demo_usera');
     const me = await call('get_me');
-    expect(me.json).toMatchObject({ id: 'usr_alice', name: 'Alice Martin' });
+    expect(me.json).toMatchObject({ id: 'usr_usera', name: 'User A' });
 
     const projects = await call('list_projects');
     const launch = projects.json.items.find((p: { name: string }) => p.name === 'Website launch');
@@ -106,7 +106,7 @@ describe('jack preview of Acme Tasks', () => {
     const id = created.json.id as string;
 
     expect((await call('update_task', { taskId: id, status: 'done' })).json).toMatchObject({ status: 'done' });
-    expect((await call('add_comment', { taskId: id, body: 'Sent to the agency.' })).json).toMatchObject({ author: { name: 'Alice Martin' } });
+    expect((await call('add_comment', { taskId: id, body: 'Sent to the agency.' })).json).toMatchObject({ author: { name: 'User A' } });
     // Array request body (bodyArg) all the way through.
     expect((await call('replace_task_labels', { taskId: id, body: ['press', 'launch'] })).json.labels).toEqual(['press', 'launch']);
 
@@ -117,7 +117,7 @@ describe('jack preview of Acme Tasks', () => {
   });
 
   it('delete_task needs the user\'s approval: declined does nothing, approved deletes', async () => {
-    const { call, io } = await preview('tk_demo_alice');
+    const { call, io } = await preview('tk_demo_usera');
     const target = (await call('list_tasks', { q: 'on-call' })).json.items[0].id as string;
 
     const no = await call('delete_task', { taskId: target }, 'no');
@@ -135,16 +135,16 @@ describe('jack preview of Acme Tasks', () => {
     expect(io.errors.some((l) => /✗ delete_task +— .*declined/.test(l))).toBe(true);
   });
 
-  it('acts as exactly one user: Bob\'s preview cannot see Alice\'s tasks', async () => {
-    const alice = await preview('tk_demo_alice');
-    const bob = await preview('tk_demo_bob');
-    const aliceTask = (await alice.call('list_tasks')).json.items[0].id as string;
-    expect((await bob.call('get_me')).json.id).toBe('usr_bob');
-    expect((await bob.call('get_task', { taskId: aliceTask })).text).toMatch(/HTTP 404/);
+  it('acts as exactly one user: User B\'s preview cannot see User A\'s tasks', async () => {
+    const usera = await preview('tk_demo_usera');
+    const userb = await preview('tk_demo_userb');
+    const aliceTask = (await usera.call('list_tasks')).json.items[0].id as string;
+    expect((await userb.call('get_me')).json.id).toBe('usr_userb');
+    expect((await userb.call('get_task', { taskId: aliceTask })).text).toMatch(/HTTP 404/);
   });
 
   it('tells the model what went wrong: bad arguments, API validation, truncation', async () => {
-    const { call } = await preview('tk_demo_alice');
+    const { call } = await preview('tk_demo_usera');
     const enumErr = await call('update_task', { taskId: 'tsk_0003', status: 'finished' });
     expect(enumErr.text).toMatch(/Invalid arguments for update_task: \/status must be equal to one of the allowed values/);
     const apiErr = await call('create_project', { name: 'Operations' });
@@ -164,7 +164,7 @@ describe('jack preview of Acme Tasks', () => {
   });
 
   it('--egress public behaves like the hosted service: localhost is refused', async () => {
-    const { call } = await preview('tk_demo_alice', { egress: 'public' });
+    const { call } = await preview('tk_demo_usera', { egress: 'public' });
     expect((await call('get_me')).text).toMatch(/not a public address/);
   });
 });

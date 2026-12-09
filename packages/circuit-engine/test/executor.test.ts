@@ -198,7 +198,7 @@ describe.skipIf(unavailable(backend))('executor', () => {
       expect(entry?.pausePoint).toBe('error');
       expect(entry?.error?.message).toBe('provider 500');
 
-      await executor.resume(run.id, 0, 'inject', { actor: 'ops@team', output: 21, reason: 'provider was down; value from dashboard' });
+      await executor.resume(run.id, 0, 'inject', { actor: 'ops-team', output: 21, reason: 'provider was down; value from dashboard' });
       await executor.drain();
       const done = await executor.getRun(run.id);
       expect(done?.status).toBe('completed');
@@ -206,14 +206,14 @@ describe.skipIf(unavailable(backend))('executor', () => {
       // The intervention is on the record, not erased.
       const fixed = (await executor.getJournal(run.id))[0];
       expect(fixed?.interventions).toHaveLength(1);
-      expect(fixed?.interventions[0]).toMatchObject({ actor: 'ops@team', action: 'inject', injectedOutput: true });
+      expect(fixed?.interventions[0]).toMatchObject({ actor: 'ops-team', action: 'inject', injectedOutput: true });
     });
 
     it('continue at an error gate lets the original error fail the run', async () => {
       const { executor } = await setup([flaky()]);
       const run = await executor.enqueue('pays', null);
       await executor.drain();
-      await executor.resume(run.id, 0, 'continue', { actor: 'ops@team' });
+      await executor.resume(run.id, 0, 'continue', { actor: 'ops-team' });
       await executor.drain();
       const done = await executor.getRun(run.id);
       expect(done?.status).toBe('failed');
@@ -233,7 +233,7 @@ describe.skipIf(unavailable(backend))('executor', () => {
       await executor.drain();
       expect((await executor.getRun(run.id))?.status).toBe('paused');
       healthy = true;
-      await executor.resume(run.id, 0, 'retry', { actor: 'ops@team' });
+      await executor.resume(run.id, 0, 'retry', { actor: 'ops-team' });
       await executor.drain();
       expect((await executor.getRun(run.id))?.output).toBe('live value');
       expect((await executor.getJournal(run.id))[0]?.attempts).toHaveLength(2);
@@ -249,7 +249,7 @@ describe.skipIf(unavailable(backend))('executor', () => {
       const { executor } = await setup([wf]);
       const run = await executor.enqueue('skippy', null);
       await executor.drain();
-      await executor.resume(run.id, 0, 'skip', { actor: 'ops@team' });
+      await executor.resume(run.id, 0, 'skip', { actor: 'ops-team' });
       await executor.drain();
       expect((await executor.getRun(run.id))?.output).toEqual({ extra: 'none' });
     });
@@ -258,7 +258,7 @@ describe.skipIf(unavailable(backend))('executor', () => {
       const { executor } = await setup([flaky()]);
       const run = await executor.enqueue('pays', null);
       await executor.drain();
-      await executor.resume(run.id, 0, 'abort', { actor: 'ops@team', reason: 'duplicate run' });
+      await executor.resume(run.id, 0, 'abort', { actor: 'ops-team', reason: 'duplicate run' });
       await executor.drain();
       expect((await executor.getRun(run.id))?.status).toBe('aborted');
     });
@@ -267,7 +267,7 @@ describe.skipIf(unavailable(backend))('executor', () => {
       const { executor } = await setup([flaky()]);
       const runs = [await executor.enqueue('pays', null), await executor.enqueue('pays', null), await executor.enqueue('pays', null)];
       await executor.drain();
-      const resumed = await executor.resumeAllPausedAt('pays', 'convert-currency', 'inject', { actor: 'ops@team', output: 5 });
+      const resumed = await executor.resumeAllPausedAt('pays', 'convert-currency', 'inject', { actor: 'ops-team', output: 5 });
       expect(resumed).toHaveLength(3);
       await executor.drain();
       for (const run of runs) {
@@ -409,9 +409,9 @@ describe.skipIf(unavailable(backend))('executor', () => {
       const run = await executor.enqueue('signoff', null);
       await executor.drain();
       expect((await executor.getRun(run.id))?.status).toBe('paused');
-      await executor.approve(run.id, 0, { approved: true, by: 'cfo@team' });
+      await executor.approve(run.id, 0, { approved: true, by: 'cfo-team' });
       await executor.drain();
-      expect((await executor.getRun(run.id))?.output).toBe('approved by cfo@team');
+      expect((await executor.getRun(run.id))?.output).toBe('approved by cfo-team');
     });
 
     it('approval times out to denied', async () => {
@@ -533,9 +533,9 @@ describe.skipIf(unavailable(backend))('executor', () => {
       await executor.drain();
       expect((await executor.getRun(run.id))?.status).toBe('suspended');
 
-      const cancelled = await executor.cancel(run.id, { actor: 'ops@team', reason: 'duplicate' });
+      const cancelled = await executor.cancel(run.id, { actor: 'ops-team', reason: 'duplicate' });
       expect(cancelled.status).toBe('aborted');
-      expect(cancelled.error?.message).toContain('ops@team');
+      expect(cancelled.error?.message).toContain('ops-team');
 
       // The event the run was waiting for must not resurrect or touch it.
       const after = await executor.publishEvent('go.signal', { x: 1 });
@@ -554,9 +554,9 @@ describe.skipIf(unavailable(backend))('executor', () => {
       const { executor } = await setup([wf]);
       const run = await executor.enqueue('pauser', null);
       await executor.drain();
-      await executor.cancel(run.id, { actor: 'ops@team' });
+      await executor.cancel(run.id, { actor: 'ops-team' });
       expect((await executor.getRun(run.id))?.status).toBe('aborted');
-      expect((await executor.getJournal(run.id))[0]?.interventions.at(-1)).toMatchObject({ action: 'abort', actor: 'ops@team' });
+      expect((await executor.getJournal(run.id))[0]?.interventions.at(-1)).toMatchObject({ action: 'abort', actor: 'ops-team' });
     });
   });
 

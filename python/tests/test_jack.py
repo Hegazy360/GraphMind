@@ -73,11 +73,11 @@ def test_link_request_response_round_trip() -> None:
         f"{ISSUER}/oauth/link/callback",
         ["notes:read"],
     )
-    url = jack.link_response_url(make_request(T0), user_id="usr_1", name="Alice", email="a@x.test")
+    url = jack.link_response_url(make_request(T0), user_id="usr_1", name="User A", email="redacted-email-3")
     assert url.startswith(f"{ISSUER}/oauth/link/callback?response=")
     token = url.split("response=", 1)[1]
     p = verify_hs256(token, SECRET, typ=TYP_RESPONSE, issuer=AUD, audience=ISSUER, now=T0)
-    assert (p["jti"], p["sub"], p["name"], p["email"]) == ("jar_1", "usr_1", "Alice", "a@x.test")
+    assert (p["jti"], p["sub"], p["name"], p["email"]) == ("jar_1", "usr_1", "User A", "redacted-email-3")
     with pytest.raises(JackLinkError, match="user_id"):
         jack.link_response(make_request(T0), user_id="")
 

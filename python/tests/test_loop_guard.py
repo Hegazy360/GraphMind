@@ -731,14 +731,14 @@ class TestHold:
     def test_the_fingerprint_is_hidden_when_tool_args_are_hidden(self, attached: Any) -> None:
         instance, view = attached(gm_options={"hide_tool_args": True})
         tool = instance.tool(lambda email: "x", name="lookup")
-        thread, _ = start_worker(lambda: [tool("alice@example.com") for _ in range(3)])
+        thread, _ = start_worker(lambda: [tool("redacted-email-2") for _ in range(3)])
         held = view.wait_for(lambda f: f.get("type") == "exec.paused")
         loop = held["payload"]["loop"]
         assert loop["fingerprint"] == REDACTED
         assert loop["repeats"] == 3 and isinstance(loop["firstSeq"], int)
         view.resume(held["payload"]["pauseId"], "continue")
         thread.join(5)
-        assert "alice@example.com" not in json.dumps(view.frames())
+        assert "redacted-email-2" not in json.dumps(view.frames())
 
     def test_the_fingerprint_is_hidden_under_hide_inputs_but_not_hide_outputs(
         self, attached: Any

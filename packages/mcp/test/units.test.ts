@@ -187,7 +187,7 @@ describe('stdio safety', () => {
     try {
       await h.client.callTool({ name: 'searchFlights', arguments: { from: 'A', to: 'B' } });
       await h.client.readResource({ uri: 'config://app' });
-      await h.client.getPrompt({ name: 'greet', arguments: { name: 'Ada' } });
+      await h.client.getPrompt({ name: 'greet', arguments: { name: 'User C' } });
     } finally {
       process.stdout.write = original;
     }
@@ -215,8 +215,8 @@ describe('RegisteredTool.update', () => {
       await raw.close();
     });
 
-    expect(toolText(await client.callTool({ name: 'greet', arguments: { who: 'Ada' } }))).toBe(
-      'v1 Ada',
+    expect(toolText(await client.callTool({ name: 'greet', arguments: { who: 'User C' } }))).toBe(
+      'v1 User C',
     );
 
     const before = gm.session.stats().seq;
@@ -225,8 +225,8 @@ describe('RegisteredTool.update', () => {
         content: [{ type: 'text' as const, text: `v2 ${String(args['who'])}` }],
       }),
     });
-    expect(toolText(await client.callTool({ name: 'greet', arguments: { who: 'Ada' } }))).toBe(
-      'v2 Ada',
+    expect(toolText(await client.callTool({ name: 'greet', arguments: { who: 'User C' } }))).toBe(
+      'v2 User C',
     );
     // The replacement still emits (start + finish for both the server and the
     // tool node), i.e. instrumentation survived the swap.

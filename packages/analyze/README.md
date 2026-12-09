@@ -84,4 +84,4 @@ are pinned by tests against `@graphmind-ai/client` (a devDependency here —
 the shipped package is platform-neutral and never imports it), so a run the
 live guard would hold on analyzes the same way.
 
-MIT, part of [GraphMind](https://github.com/Hegazy360/GraphMind).
+MIT, part of [GraphMind](https://github.com/OWNER/GraphMind).

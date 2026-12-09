@@ -21,7 +21,7 @@ gm = Graphmind.configure(app: "support-agent")
 search = gm.tool("search_orders") { |email:| Order.where(email: email).limit(5).as_json }
 
 gm.run("handle-ticket") do
-  search.call(email: "alex@example.com")
+  search.call(email: "redacted-email-37")
 end
 ```
 

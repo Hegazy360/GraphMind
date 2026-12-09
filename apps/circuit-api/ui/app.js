@@ -587,7 +587,7 @@ async function runDeployCheck() {
 function askForKey() {
   if ($('dialog').open) return;
   const key = h('input', { id: 'key', type: 'password', placeholder: 'ck_…', required: true });
-  const who = h('input', { id: 'who', value: localStorage.getItem('circuit.actor') ?? '', placeholder: 'you@team' });
+  const who = h('input', { id: 'who', value: localStorage.getItem('circuit.actor') ?? '', placeholder: 'you-team' });
   openDialog('This server requires an API key', h('div', {},
     h('div', { class: 'field' }, h('label', { for: 'key' }, 'API key (kept for this browser tab only)'), key),
     h('div', { class: 'field' }, h('label', { for: 'who' }, 'Your name (recorded on fixes and approvals)'), who),

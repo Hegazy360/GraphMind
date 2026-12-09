@@ -412,17 +412,17 @@ class TestSession:
 
         @instance.tool
         def lookup(email: str) -> dict[str, str]:
-            return {"ssn": "123-45-6789", "email": email}
+            return {"ssn": "redacted-ssn", "email": email}
 
         with instance.run("r"):
             with instance.span("plan", kind="custom", input={"prompt": "VISIBLE-PROMPT"}) as span:
                 span.set_output({"plan": "VISIBLE-PLAN"})
-            result = lookup("alice@example.com")
-        assert result == {"ssn": "123-45-6789", "email": "alice@example.com"}  # host untouched
+            result = lookup("redacted-email-2")
+        assert result == {"ssn": "redacted-ssn", "email": "redacted-email-2"}  # host untouched
 
         wait_until(lambda: len(_frames(view, "run.finished")) == 1, label="run.finished")
         raw = json.dumps(view.frames())
-        assert "alice@example.com" not in raw and "123-45-6789" not in raw
+        assert "redacted-email-2" not in raw and "redacted-ssn" not in raw
         assert "VISIBLE-PROMPT" in raw and "VISIBLE-PLAN" in raw
         started = next(
             f for f in _frames(view, "node.started") if f["payload"]["nodeId"] == "tool:lookup"

@@ -35,7 +35,7 @@ export function rectsOverlap(a: Rect, b: Rect): boolean {
 
 /**
  * Does the open segment p→q pass through the interior of `rect`?
- * Liang–Barsky clipping; a segment that only touches the boundary is not a
+ * Parametric line clipping; a segment that only touches the boundary is not a
  * hit, so an edge running exactly along a card's edge (or ending on one) is
  * not reported.
  */

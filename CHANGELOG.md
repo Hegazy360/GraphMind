@@ -1871,7 +1871,7 @@ script, a compromised dependency:
   frame) is relayed untouched.
 - An envelope with no `payload` key was rejected, contradicting the stated
   forward-compatibility contract.
-- Proxy runs reported `sdk: mcp@stdio` — a transport, not a version.
+- Proxy runs reported `sdk: mcp/stdio` — a transport, not a version.
 - Proxy run labels were full of absolute paths from the host's config;
   arguments that are bare paths are now shown by basename.
 

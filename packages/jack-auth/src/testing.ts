@@ -4,7 +4,7 @@
  * own tests and the example's — and handy for testing your own setup.
  *
  *   const final = await browse(authorizationUrl, fetchImpl, {
- *     forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_alice' }), 'jack-consent': () => ({ decision: 'approve' }) },
+ *     forms: { 'jack-apikey': () => ({ api_key: 'tk_demo_usera' }), 'jack-consent': () => ({ decision: 'approve' }) },
  *     stopAt: (url) => url.startsWith('http://127.0.0.1:'),   // the client's redirect_uri
  *   });
  */

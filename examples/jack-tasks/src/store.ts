@@ -1,6 +1,6 @@
 /**
  * Acme Tasks — the data layer. In memory, seeded with two users so the
- * example can show per-user isolation: Alice's key never sees Bob's work.
+ * example can show per-user isolation: User A's key never sees User B's work.
  *
  * Nothing here knows about Jack or MCP. That is the point of the example:
  * this is an ordinary API, and Jack is added without changing it.
@@ -54,8 +54,8 @@ export interface ActivityEvent {
 
 /** Demo API keys. A real app stores hashes; these are printed in the README on purpose. */
 export const DEMO_KEYS: Record<string, string> = {
-  tk_demo_alice: 'usr_alice',
-  tk_demo_bob: 'usr_bob',
+  tk_demo_usera: 'usr_usera',
+  tk_demo_userb: 'usr_userb',
 };
 
 export class TasksStore {
@@ -145,24 +145,24 @@ export class TasksStore {
 
 /** Two users, a few projects and tasks, and a long activity history (to exercise truncation). */
 export function seed(store: TasksStore): TasksStore {
-  store.users.set('usr_alice', { id: 'usr_alice', name: 'Alice Martin', email: 'alice@acme.test' });
-  store.users.set('usr_bob', { id: 'usr_bob', name: 'Bob Okafor', email: 'bob@acme.test' });
+  store.users.set('usr_usera', { id: 'usr_usera', name: 'User A', email: 'redacted-email-6' });
+  store.users.set('usr_userb', { id: 'usr_userb', name: 'User B', email: 'redacted-email-7' });
 
-  const launch = store.createProject('usr_alice', { name: 'Website launch', description: 'Public launch of the new marketing site.' });
-  const ops = store.createProject('usr_alice', { name: 'Operations' });
-  const t1 = store.createTask('usr_alice', { projectId: launch.id, title: 'Write launch announcement', priority: 'high', labels: ['marketing'], dueDate: '2026-11-20' });
-  store.createTask('usr_alice', { projectId: launch.id, title: 'Fix broken links on pricing page', priority: 'urgent', labels: ['bug', 'web'] });
-  const t3 = store.createTask('usr_alice', { projectId: launch.id, title: 'Set up analytics', labels: ['web'] });
-  store.createTask('usr_alice', { projectId: ops.id, title: 'Renew TLS certificates', priority: 'high', labels: ['infra'], dueDate: '2026-11-15' });
-  store.createTask('usr_alice', { projectId: ops.id, title: 'Rotate on-call schedule', priority: 'low' });
+  const launch = store.createProject('usr_usera', { name: 'Website launch', description: 'Public launch of the new marketing site.' });
+  const ops = store.createProject('usr_usera', { name: 'Operations' });
+  const t1 = store.createTask('usr_usera', { projectId: launch.id, title: 'Write launch announcement', priority: 'high', labels: ['marketing'], dueDate: '2026-11-20' });
+  store.createTask('usr_usera', { projectId: launch.id, title: 'Fix broken links on pricing page', priority: 'urgent', labels: ['bug', 'web'] });
+  const t3 = store.createTask('usr_usera', { projectId: launch.id, title: 'Set up analytics', labels: ['web'] });
+  store.createTask('usr_usera', { projectId: ops.id, title: 'Renew TLS certificates', priority: 'high', labels: ['infra'], dueDate: '2026-11-15' });
+  store.createTask('usr_usera', { projectId: ops.id, title: 'Rotate on-call schedule', priority: 'low' });
   store.updateTask(t3, { status: 'done' });
   store.updateTask(t1, { status: 'in_progress' });
-  store.addComment(t1, 'usr_alice', 'First draft is in the shared folder.');
+  store.addComment(t1, 'usr_usera', 'First draft is in the shared folder.');
   // A long tail of history so the activity report is bigger than a tool should return.
   for (let i = 0; i < 120; i++) store.updateTask(t1, { description: `Draft revision ${i + 1}` });
 
-  const bobs = store.createProject('usr_bob', { name: 'Hiring', description: 'Engineering hiring pipeline.' });
-  store.createTask('usr_bob', { projectId: bobs.id, title: 'Review take-home submissions', priority: 'high' });
-  store.createTask('usr_bob', { projectId: bobs.id, title: 'Schedule onsite interviews' });
+  const bobs = store.createProject('usr_userb', { name: 'Hiring', description: 'Engineering hiring pipeline.' });
+  store.createTask('usr_userb', { projectId: bobs.id, title: 'Review take-home submissions', priority: 'high' });
+  store.createTask('usr_userb', { projectId: bobs.id, title: 'Schedule onsite interviews' });
   return store;
 }

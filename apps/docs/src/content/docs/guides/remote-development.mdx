@@ -96,7 +96,7 @@ Run the agent and `npx graphmind-ai --no-open` on the remote host, and forward t
 the same number on both ends:
 
 ```sh
-ssh -L 4747:127.0.0.1:4747 you@remote-host
+ssh -L 4747:127.0.0.1:4747 remote-host
 ```
 
 Then open `http://localhost:4747` locally. VS Code Remote-SSH does the same when you forward the
@@ -106,7 +106,7 @@ If 4747 is taken on your machine, forward another local port and allow that orig
 remote server:
 
 ```sh
-ssh -L 8888:127.0.0.1:4747 you@remote-host
+ssh -L 8888:127.0.0.1:4747 remote-host
 # on the remote host:
 GRAPHMIND_ALLOWED_ORIGINS=http://localhost:8888 npx graphmind-ai --no-open
 ```
@@ -167,5 +167,5 @@ Tested on macOS on 2026-09-14 against the built CLI:
 Described from how each environment forwards ports, but **not run** here: a real VS Code
 devcontainer, a Codespace (in VS Code or in the browser), WSL 2, SSH, and Docker on Linux with
 `host-gateway`. If one of these behaves differently for you,
-[open an issue](https://github.com/Hegazy360/GraphMind/issues) with the Ports panel entry or
+[open an issue](https://github.com/OWNER/GraphMind/issues) with the Ports panel entry or
 the `403` body; the server's message names the header it refused.

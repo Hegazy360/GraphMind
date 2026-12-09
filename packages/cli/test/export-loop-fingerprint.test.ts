@@ -10,7 +10,7 @@ import { fingerprintCall } from '@graphmind-ai/client';
 import { REDACTED, redactStoredEvents } from '../src/redact-secrets.js';
 import type { StoredEvent } from '../src/storage.js';
 
-const INPUT = { user: 'alice', password: 'hunter2' };
+const INPUT = { user: 'usera', password: 'hunter2' };
 const NODE = 'tool:login';
 
 function run(): StoredEvent[] {
@@ -52,7 +52,7 @@ describe('graphmind record drops the loop fingerprint', () => {
     const original = run().find((e) => e.type === 'exec.paused')!;
     const fp = (original.payload as { loop: { fingerprint: string } }).loop.fingerprint;
     const recovered = ['password', '123456', 'letmein', 'hunter2', 'qwerty'].find(
-      (guess) => fingerprintCall(NODE, { user: 'alice', password: guess }) === fp,
+      (guess) => fingerprintCall(NODE, { user: 'usera', password: guess }) === fp,
     );
     expect(recovered).toBe('hunter2');
   });

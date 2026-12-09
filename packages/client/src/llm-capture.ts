@@ -305,7 +305,7 @@ const MAX_TOOL_DEFINITION_DEPTH = 16;
  */
 const URL_USERINFO_RE = /^([^/\\]*[/\\][\t\n\r]*[/\\])[^/]*@/;
 
-/** `scheme://user:pass@host/path?query#fragment` -> `scheme://host/path`. */
+/** Drops credentials, query and fragment from a URL, keeping only scheme, host and path. */
 function withoutUrlSecrets(url: string): string {
   let cut = url.length;
   const query = url.indexOf('?');

@@ -105,7 +105,7 @@ async function createIdp(controls: IdpControls) {
       token_type: 'Bearer',
       expires_in: controls.expiresIn,
       refresh_token: `rt:${rec.sub}:0`,
-      id_token: await sign(rec.sub, 'jack-client', { nonce, name: rec.sub === 'alice' ? 'Alice Martin' : rec.sub, email: `${rec.sub}@idp.test` }),
+      id_token: await sign(rec.sub, 'jack-client', { nonce, name: rec.sub === 'usera' ? 'User A' : rec.sub, email: `${rec.sub}@idp.test` }),
     });
   });
   return app;
@@ -147,14 +147,14 @@ function createApi(log: ApiLog, link: { issuer: string } | null) {
     }
     const user = sessionUser(c);
     if (!user) return c.redirect(`/login?next=${encodeURIComponent(c.req.path + '?' + new URL(c.req.url).searchParams.toString())}`, 302);
-    return c.redirect(jack.linkResponseUrl(token, { userId: user, name: user === 'alice' ? 'Alice Martin' : user }), 302);
+    return c.redirect(jack.linkResponseUrl(token, { userId: user, name: user === 'usera' ? 'User A' : user }), 302);
   });
 
   const who = (auth: string): string | null => {
     const token = auth.replace(/^Bearer /, '');
     if (token.startsWith('idp-at-')) return token.split('-')[2] ?? null;
-    if (token === 'key-alice') return 'alice';
-    if (token === 'key-bob') return 'bob';
+    if (token === 'key-usera') return 'usera';
+    if (token === 'key-userb') return 'userb';
     return null;
   };
   if (jack) app.use('*', jack.hono() as never);
@@ -176,7 +176,7 @@ function createApi(log: ApiLog, link: { issuer: string } | null) {
   const current = (c: unknown) => (c as { get(k: string): string }).get('user');
   app.get('/me', (c) => {
     const id = current(c);
-    return c.json({ id, name: id === 'alice' ? 'Alice Martin' : 'Bob' });
+    return c.json({ id, name: id === 'usera' ? 'User A' : 'User B' });
   });
   app.post('/notes', async (c) => c.json({ ok: true, by: current(c), ...(await c.req.json()) }, 201));
   return app;
@@ -276,9 +276,9 @@ export async function createStack(mode: 'oidc' | 'apikey' | 'link' | 'none', ove
     browse(authorizationUrl, (url, init) => net(url, init), {
       stopAt: (url) => url.startsWith('http://127.0.0.1:'),
       forms: forms ?? {
-        'idp-login': () => ({ username: 'alice' }),
-        'jack-apikey': () => ({ api_key: 'key-alice' }),
-        'customer-login': () => ({ username: 'alice' }),
+        'idp-login': () => ({ username: 'usera' }),
+        'jack-apikey': () => ({ api_key: 'key-usera' }),
+        'customer-login': () => ({ username: 'usera' }),
         'jack-consent': () => ({ decision: 'approve' }),
       },
     });

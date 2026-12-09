@@ -14,7 +14,7 @@ the pattern to copy for your own service.
 | `src/routes.ts` | Endpoints declared once with Zod: validation, handler types **and** the OpenAPI spec come from the same code |
 | `src/openapi.ts` | The OpenAPI 3.1 generator (≈100 lines; FastAPI, NestJS, `@hono/zod-openapi` give you this for free) |
 | `openapi.json` | The generated spec, committed. A test fails if it drifts from the code |
-| `src/idp.ts` | Acme's own OpenID Connect login (demo users alice / bob). Jack federates to it like it would to Auth0 or Okta |
+| `src/idp.ts` | Acme's own OpenID Connect login (demo users usera / userb). Jack federates to it like it would to Auth0 or Okta |
 | `jack.yaml` | The **reviewed** Jack config: which tools exist, how they're described to models, which need approval. Users sign in with their API key |
 | `jack.oidc.yaml` | Six lines: `extends: ./jack.yaml` and switches sign-in to Acme's login |
 | `src/link.ts` | **Account linking, the customer side:** Acme's session login, the `/jack/link` route and the assertion middleware, with `@graphmind-ai/jack-verify` |
@@ -31,10 +31,10 @@ pnpm install
 pnpm build:jack                                  # builds Jack and this example
 
 # everything at once — API, Acme's login and Jack's preview, on free ports, wired together:
-pnpm --filter jack-tasks dev                     # users log in with Acme's login (alice / alice-password)
-pnpm --filter jack-tasks dev -- --auth apikey    # users paste their Acme API key (tk_demo_alice)
+pnpm --filter jack-tasks dev                     # users log in with Acme's login (usera / usera-password)
+pnpm --filter jack-tasks dev -- --auth apikey    # users paste their Acme API key (tk_demo_usera)
 pnpm --filter jack-tasks dev -- --auth link      # users log in with Acme's SESSION login; no OAuth anywhere in Acme
-pnpm --filter jack-tasks dev -- --auth single    # no sign-in: acts as tk_demo_alice for everyone
+pnpm --filter jack-tasks dev -- --auth single    # no sign-in: acts as tk_demo_usera for everyone
 
 # then, in another terminal in the same worktree — talk to it like an AI client would
 pnpm jack tools                                  # first time: opens your browser to sign in
@@ -58,8 +58,8 @@ dashboard URL.
 
 | Demo user | Password (OIDC login) | API key |
 |---|---|---|
-| Alice Martin | `alice-password` | `tk_demo_alice` |
-| Bob Okafor | `bob-password` | `tk_demo_bob` |
+| User A | `usera-password` | `tk_demo_usera` |
+| User B | `userb-password` | `tk_demo_userb` |
 
 ### Connect an AI client
 

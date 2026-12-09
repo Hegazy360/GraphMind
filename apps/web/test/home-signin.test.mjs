@@ -83,7 +83,7 @@ test('signed in: every sign-up call to action opens the app instead (products go
   const hero = link('/signup', 'Start free');
   const circuit = link('/signup?start=circuit', 'Open Circuit with a free account');
   const jack = link('/signup?start=jack', 'Open Jack with a free account');
-  const { els, ready } = loadWith([hero, circuit, jack], reply(200, { user: { email: 'a@b.c' } }));
+  const { els, ready } = loadWith([hero, circuit, jack], reply(200, { user: { email: 'redacted-email-40' } }));
   assert.equal(await ready, true);
   assert.deepEqual([hero.attrs.href, hero.textContent], ['/app/', 'Open app']);
   assert.deepEqual([circuit.attrs.href, circuit.textContent], ['/app/circuit/', 'Open Circuit']);
@@ -103,7 +103,7 @@ test('signed in: "Open app" replaces Sign in / Start free, and the skills sectio
   const { els, root, errors, ready } = load(async (url, init) => {
     if (url === '/api/events') return { status: 204, ok: true, json: async () => ({}) }; // the home-view funnel event
     calls.push({ url, init });
-    return reply(200, { user: { id: 'usr_1', email: 'ada@example.com', name: 'Ada' }, via: 'session' })();
+    return reply(200, { user: { id: 'usr_1', email: 'redacted-email-9', name: 'User C' }, via: 'session' })();
   });
   assert.equal(await ready, true);
   assert.equal(calls.length, 1);

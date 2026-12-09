@@ -472,14 +472,14 @@ class TestLoopGuard < Minitest::Test
     [[{ hide_tool_args: true }, true], [{ hide_inputs: true }, true], [{ hide_outputs: true }, false]].each do |options, hidden|
       session, viewer = attached_session(**options)
       t = Graphmind::Wrap.gate_callable(->(email) { email.size }, -> { session }, name: "lookup")
-      worker = Thread.new { Array.new(3) { t.call("alice@example.com") } }
+      worker = Thread.new { Array.new(3) { t.call("redacted-email-2") } }
       held = wait_paused(viewer, 1)
       loop_info = held["payload"]["loop"]
       assert_equal hidden, loop_info["fingerprint"] == REDACTED, options.inspect
       assert_equal 3, loop_info["repeats"]
       viewer.resume(held["payload"]["pauseId"], "continue")
       value_of(worker)
-      refute_includes JSON.generate(viewer.received), "alice@example.com" if options[:hide_tool_args]
+      refute_includes JSON.generate(viewer.received), "redacted-email-2" if options[:hide_tool_args]
     end
   end
 
@@ -489,13 +489,13 @@ class TestLoopGuard < Minitest::Test
   def test_symbol_kind_tools_are_watched_and_their_fingerprint_follows_hide_tool_args
     session, viewer = attached_session(hide_tool_args: true)
     t = Graphmind::Wrap.gate_callable(->(email) { email.size }, -> { session }, name: "lookup", kind: :tool)
-    worker = Thread.new { Array.new(3) { t.call("alice@example.com") } }
+    worker = Thread.new { Array.new(3) { t.call("redacted-email-2") } }
     held = wait_paused(viewer, 1)
     assert_equal ["loop", 3, REDACTED],
                  [held["payload"]["reason"], held["payload"]["loop"]["repeats"], held["payload"]["loop"]["fingerprint"]]
     viewer.resume(held["payload"]["pauseId"], "continue")
     assert_equal [17, 17, 17], value_of(worker)
-    refute_includes JSON.generate(viewer.received), "alice@example.com"
+    refute_includes JSON.generate(viewer.received), "redacted-email-2"
     guard = Graphmind::LoopGuard::Guard.new(LG.resolve({ kinds: [:tool], allow_nodes: [:poll] }, {}))
     assert guard.applies_to?(:tool, "tool:x", "x")
     refute guard.applies_to?("tool", "tool:poll", :poll)

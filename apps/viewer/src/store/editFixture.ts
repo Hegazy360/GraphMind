@@ -58,9 +58,9 @@ export const EDIT_ERROR = {
 export const EDIT_OUTPUT = {
   rowCount: 3,
   rows: [
-    { name: 'Ana Duarte', created_at: '2026-09-22T18:04:11Z' },
-    { name: 'Joost de Vries', created_at: '2026-09-22T16:47:02Z' },
-    { name: 'Mei Tanaka', created_at: '2026-09-22T09:31:45Z' },
+    { name: 'User D', created_at: '2026-09-22T18:04:11Z' },
+    { name: 'User E', created_at: '2026-09-22T16:47:02Z' },
+    { name: 'User F', created_at: '2026-09-22T09:31:45Z' },
   ],
 } as const;
 
@@ -165,7 +165,7 @@ export function generateEditRun(startTs: number = Date.now() - 4_000): LoopFixtu
     {
       nodeId: EDIT_NODES.llm,
       instanceId: 'step-2',
-      output: { finishReason: 'stop', text: 'The most recent signup is Ana Duarte (22 September, 18:04 UTC).' },
+      output: { finishReason: 'stop', text: 'The most recent signup is User D (22 September, 18:04 UTC).' },
       usage: { inputTokens: 1410, outputTokens: 22, inclusive: true },
       durationMs: 512.1,
       status: 'ok',
@@ -177,7 +177,7 @@ export function generateEditRun(startTs: number = Date.now() - 4_000): LoopFixtu
     {
       nodeId: EDIT_NODES.agent,
       instanceId: EDIT_RUN_ID,
-      output: { text: 'The most recent signup is Ana Duarte (22 September, 18:04 UTC).' },
+      output: { text: 'The most recent signup is User D (22 September, 18:04 UTC).' },
       durationMs: 1840,
       status: 'ok',
     },

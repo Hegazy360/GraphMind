@@ -78,7 +78,7 @@ describe('circuit API', () => {
       app,
       `/v1/runs/${runId}/entries/0/resume`,
       { action: 'retry', reason: 'ERP back up' },
-      { 'x-circuit-actor': 'ops@team' },
+      { 'x-circuit-actor': 'ops-team' },
     );
     expect(resumed.status).toBe(200);
     await executor.drain();
@@ -86,7 +86,7 @@ describe('circuit API', () => {
     // 4. Now held at the finance approval.
     detail = (await (await app.request(`/v1/runs/${runId}`)).json()) as typeof detail;
     expect(detail.run.status).toBe('paused');
-    const approve = await post(app, `/v1/runs/${runId}/approvals/1`, { approved: true, by: 'cfo@team' });
+    const approve = await post(app, `/v1/runs/${runId}/approvals/1`, { approved: true, by: 'cfo-team' });
     expect(approve.status).toBe(200);
     await executor.drain();
 

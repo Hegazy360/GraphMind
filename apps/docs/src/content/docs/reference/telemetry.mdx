@@ -8,7 +8,7 @@ sidebar:
 import { Aside } from '@astrojs/starlight/components';
 
 The `graphmind` CLI sends one small **anonymous** record per command invocation. This page is the
-short version; the [full disclosure](https://github.com/Hegazy360/GraphMind/blob/master/packages/cli/TELEMETRY.md)
+short version; the [full disclosure](https://github.com/OWNER/GraphMind/blob/master/packages/cli/TELEMETRY.md)
 ships in the package.
 
 <Aside type="tip" title="Opt out in one line">
@@ -99,9 +99,9 @@ rm ~/.graphmind/telemetry-id
 - Records are stored in a private blob store (not publicly readable) and used only in aggregate:
   per-day event counts, unique installs, returning installs.
 - The implementation is small and open — see
-  [`packages/cli/src/telemetry.ts`](https://github.com/Hegazy360/GraphMind/blob/master/packages/cli/src/telemetry.ts)
+  [`packages/cli/src/telemetry.ts`](https://github.com/OWNER/GraphMind/blob/master/packages/cli/src/telemetry.ts)
   for the client and
-  [`apps/web/api/telemetry.ts`](https://github.com/Hegazy360/GraphMind/blob/master/apps/web/api/telemetry.ts)
+  [`apps/web/api/telemetry.ts`](https://github.com/OWNER/GraphMind/blob/master/apps/web/api/telemetry.ts)
   for the receiving end.
 
 ## Adapters send nothing

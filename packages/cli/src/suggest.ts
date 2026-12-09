@@ -2,7 +2,7 @@
  * "Did you mean" for mistyped subcommands. The command table is a dozen short
  * words, so nothing clever is needed — only that the two typos people
  * actually make (`sevre`, `rnus`) land on the right name instead of a dead
- * end. Distance is Damerau–Levenshtein (optimal string alignment) so a
+ * end. Distance is the optimal-string-alignment edit distance so a
  * transposition costs 1, not 2: transposing letters IS the common typo.
  */
 

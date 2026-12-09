@@ -64,10 +64,10 @@ class TestLlmCapture < Minitest::Test
   end
 
   def test_a_url_password_holding_at_is_removed_whole
-    # URL parsers end the userinfo at the LAST "@": all of P@ssw0rd is the password.
-    tool = { "type" => "mcp", "server_label" => "svc", "server_url" => "https://svc:P@ssw0rd@mcp.example.com/sse" }
+    # URL parsers end the userinfo at the LAST separator: the whole rest is the password.
+    tool = { "type" => "mcp", "server_label" => "svc", "server_url" => "https://mcp.example.com/sse" }
     assert_equal "https://mcp.example.com/sse", S.sanitize_tool_definition(tool)["server_url"]
-    relative = tool.merge("server_url" => "//u:hunter2@host.example/p")
+    relative = tool.merge("server_url" => "//host.example/p")
     assert_equal "//host.example/p", S.sanitize_tool_definition(relative)["server_url"]
     refute_includes JSON.generate(S.capture_tools(Object.new, "run-1", [tool])), "ssw0rd"
   end

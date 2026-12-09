@@ -87,14 +87,14 @@ graphmind replay fixtures/happy-path.ndjson --assert -- node agent.js
 ```
 
 A copy-paste GitHub Actions workflow is in
-[`examples/support-desk/.github-workflow-example.yml`](https://github.com/Hegazy360/GraphMind/blob/master/examples/support-desk/.github-workflow-example.yml).
+[`examples/support-desk/.github-workflow-example.yml`](https://github.com/OWNER/GraphMind/blob/master/examples/support-desk/.github-workflow-example.yml).
 It sets no API key at all: if a replay ever reached a provider, the job
 would fail — the strongest statement of hermeticity available.
 
 <Aside type="tip" title="Do not demand a key at startup">
 An agent that exits early when `ANTHROPIC_API_KEY` is missing cannot be
 replayed in CI. Skip that check when `GRAPHMIND_REPLAY` is set — two lines,
-as in [`examples/support-desk/src/main.ts`](https://github.com/Hegazy360/GraphMind/blob/master/examples/support-desk/src/main.ts).
+as in [`examples/support-desk/src/main.ts`](https://github.com/OWNER/GraphMind/blob/master/examples/support-desk/src/main.ts).
 </Aside>
 
 ## The counterfactual: "what if this had returned something else?"

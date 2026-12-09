@@ -225,7 +225,7 @@ describe('resources and prompts gate the same way', () => {
     const h = await makeHarness(gm);
     cleanups.push(h.close);
 
-    const fetch = h.client.getPrompt({ name: 'greet', arguments: { name: 'Ada' } });
+    const fetch = h.client.getPrompt({ name: 'greet', arguments: { name: 'User C' } });
     const paused = await viewer.waitFor(pausedOn('prompt:greet'));
     viewer.resume(paused.payload['pauseId'] as string, 'inject', 'a totally different prompt');
 

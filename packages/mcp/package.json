@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "description": "In-process MCP server adapter for the GraphMind live agent debugger: wrap your McpServer to stream tool / resource / prompt / sampling events and honour pause / step / inject / retry / abort gates.",
   "license": "MIT",
-  "author": "Mohamed Hegazy",
+  "author": "GraphMind",
   "type": "module",
   "sideEffects": false,
   "engines": {
@@ -72,7 +72,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Hegazy360/GraphMind.git",
+    "url": "git+https://github.com/OWNER/GraphMind.git",
     "directory": "packages/mcp"
   },
   "homepage": "https://graphmind.ai"

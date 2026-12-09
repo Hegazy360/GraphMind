@@ -72,7 +72,7 @@ async function main() {
       model,
       tools,
       stopWhen: stepCountIs(8),
-      prompt: 'Customer alex@example.com says order #4471 arrived broken. Sort it out.',
+      prompt: 'Customer redacted-email-37 says order #4471 arrived broken. Sort it out.',
     });
     await result.consumeStream();
     return result.text;

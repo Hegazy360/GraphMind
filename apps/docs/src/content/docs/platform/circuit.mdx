@@ -16,7 +16,7 @@ crash, a deploy and a week-long `sleep`.
 
 This page is the short version. The long guide, with the full HTTP reference and a worked
 invoice story, is
-[`docs/circuit/USAGE.md`](https://github.com/Hegazy360/GraphMind/blob/master/docs/circuit/USAGE.md).
+[`docs/circuit/USAGE.md`](https://github.com/OWNER/GraphMind/blob/master/docs/circuit/USAGE.md).
 
 <Aside title="Separate from the debugger">
 The GraphMind debugger (`npx graphmind-ai`) is local-first and needs no account; nothing about
@@ -116,7 +116,7 @@ A paused run opens straight on the held step, and these are the actions:
 | `abort` | end the run as `aborted` |
 
 Each one is recorded on the journal entry with who did it, when, and why. From a terminal:
-`circuit resume <runId> <seq> retry --reason "ERP back up" --actor you@team`, or
+`circuit resume <runId> <seq> retry --reason "ERP back up" --actor you-team`, or
 `POST /v1/runs/:id/entries/:seq/resume`.
 
 ## MCP connectors

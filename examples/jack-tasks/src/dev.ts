@@ -5,7 +5,7 @@
  *   pnpm --filter jack-tasks dev                 # users sign in with Acme's login (OIDC)
  *   pnpm --filter jack-tasks dev -- --auth apikey   # users paste their Acme API key
  *   pnpm --filter jack-tasks dev -- --auth link     # users log in with Acme's session login (no OAuth server)
- *   pnpm --filter jack-tasks dev -- --auth single   # no sign-in; acts as tk_demo_alice
+ *   pnpm --filter jack-tasks dev -- --auth single   # no sign-in; acts as tk_demo_usera
  *
  * Ports are stable per worktree (and move to the next free one if taken), so
  * several worktrees can each run `dev` at the same time. Both servers are
@@ -51,7 +51,7 @@ const { app } = await createTasksApp({
 });
 apiFetch = app.fetch;
 const unregisterApi = writeRunInfo({ service: 'acme-tasks', url: api.origin }, root);
-console.log(`Acme Tasks API at ${api.origin}   (users: alice / alice-password · keys: tk_demo_alice)`);
+console.log(`Acme Tasks API at ${api.origin}   (users: usera / usera-password · keys: tk_demo_usera)`);
 
 // 2. Jack's preview, pointed at it.
 const env: Record<string, string | undefined> = {
@@ -61,7 +61,7 @@ const env: Record<string, string | undefined> = {
   JACK_LINK_SECRET: linkSecret,
 };
 // Only --auth single acts as one fixed key; otherwise an exported key must not silently disable sign-in.
-if (auth === 'single') env.JACK_UPSTREAM_API_KEY ??= 'tk_demo_alice';
+if (auth === 'single') env.JACK_UPSTREAM_API_KEY ??= 'tk_demo_usera';
 else delete env.JACK_UPSTREAM_API_KEY;
 const preview = await startPreview(
   {

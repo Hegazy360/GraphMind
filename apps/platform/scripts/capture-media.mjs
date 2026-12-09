@@ -292,7 +292,7 @@ async function startPlatform() {
   const res = await fetch(`${base}/app/auth/signup`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', origin: base },
-    body: JSON.stringify({ email: 'ada@acme.dev', password: 'correct-horse-battery', name: 'Ada Lovelace' }),
+    body: JSON.stringify({ email: 'redacted-email-35', password: 'correct-horse-battery', name: 'User C' }),
   });
   const cookie = res.headers.get('set-cookie').split(';')[0];
   const [name, value] = cookie.split('=');
