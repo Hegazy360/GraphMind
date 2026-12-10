@@ -122,7 +122,7 @@
           "p95": 489,
           "p99": 508,
           "max": 515,
-          "mean": 261.7004409021536
+          "mean": 261.7
         },
         "pacedLatency": {
           "rate": 2000,
@@ -133,37 +133,37 @@
           "p95": 4,
           "p99": 8,
           "max": 9,
-          "mean": 1.3783783783783783
+          "mean": 1.378
         },
         "throughput": {
           "events": 12008,
           "logicalNodes": 550,
           "payloadBytes": 2202815,
-          "emitMs": 54.94562500000001,
-          "inEmitMs": 41.25057100000146,
-          "drainMs": 517.8801659999999,
-          "eventsPerSecond": 20962.74327843594,
+          "emitMs": 54.946,
+          "inEmitMs": 41.251,
+          "drainMs": 517.88,
+          "eventsPerSecond": 20962.743,
           "rssBaseline": 99729408,
           "rssPeak": 111017984,
           "rssAfterGc": 111017984,
           "dbBytes": 7999040,
-          "apiRunsMs": 1.485166999999933,
-          "apiEvents1000Ms": 5.832457999999974,
-          "apiEvents5000Ms": 21.711875000000077,
-          "fullReadMs": 57.27525000000014,
+          "apiRunsMs": 1.485,
+          "apiEvents1000Ms": 5.832,
+          "apiEvents5000Ms": 21.712,
+          "fullReadMs": 57.275,
           "pageMs": {
             "count": 13,
-            "min": 2.2469999999998436,
-            "p50": 7.393542000000252,
-            "p90": 11.403291000000081,
-            "p95": 15.279417000000194,
-            "p99": 15.279417000000194,
-            "max": 15.279417000000194,
-            "mean": 7.568381461538558
+            "min": 2.247,
+            "p50": 7.394,
+            "p90": 11.403,
+            "p95": 15.279,
+            "p99": 15.279,
+            "max": 15.279,
+            "mean": 7.568
           },
           "problems": []
         },
-        "durationMs": 3163.613208
+        "durationMs": 3163.613
       }
     },
     {
@@ -242,9 +242,9 @@
           "runsPerSession": 3,
           "eventsPerRun": 2004,
           "totalEvents": 24048,
-          "emitMs": 93.20245900000009,
-          "drainMs": 1293.2115409999997,
-          "eventsPerSecond": 17345.46823676045,
+          "emitMs": 93.202,
+          "drainMs": 1293.212,
+          "eventsPerSecond": 17345.468,
           "latency": {
             "count": 0,
             "min": 0,
@@ -259,10 +259,10 @@
           "rssPeak": 146849792,
           "rssAfterGc": 146849792,
           "dbBytes": 12250736,
-          "apiRunsMs": 3.4822080000003552,
+          "apiRunsMs": 3.482,
           "problems": []
         },
-        "durationMs": 1820.49575
+        "durationMs": 1820.496
       }
     },
     {
@@ -514,7 +514,7 @@
           "afterRss": 181551104,
           "dbBytes": 1742576
         },
-        "durationMs": 8450.122125000002
+        "durationMs": 8450.122
       }
     },
     {
@@ -3116,9 +3116,9 @@
           "inversions": 0
         },
         "defaultRetry": {
-          "darkMs": 9994.461375000003
+          "darkMs": 9994.461
         },
-        "durationMs": 14112.589625
+        "durationMs": 14112.59
       }
     },
     {
@@ -3222,61 +3222,61 @@
       "data": {
         "runListScaling": {
           "runRatio": 8,
-          "msRatio": 2.0388049975896334
+          "msRatio": 2.039
         },
         "retention": {
           "curve": [
             {
               "runs": 25,
               "events": 5100,
-              "ms": 1.7126659999994445,
+              "ms": 1.713,
               "bytes": 4610
             },
             {
               "runs": 50,
               "events": 10200,
-              "ms": 1.9327919999996084,
+              "ms": 1.933,
               "bytes": 9210
             },
             {
               "runs": 75,
               "events": 15300,
-              "ms": 2.263542000000598,
+              "ms": 2.264,
               "bytes": 13810
             },
             {
               "runs": 100,
               "events": 20400,
-              "ms": 2.181165999998484,
+              "ms": 2.181,
               "bytes": 18410
             },
             {
               "runs": 125,
               "events": 25500,
-              "ms": 2.3973750000004657,
+              "ms": 2.397,
               "bytes": 23010
             },
             {
               "runs": 150,
               "events": 30600,
-              "ms": 2.5510839999988093,
+              "ms": 2.551,
               "bytes": 27610
             },
             {
               "runs": 175,
               "events": 35700,
-              "ms": 2.9006250000020373,
+              "ms": 2.901,
               "bytes": 32210
             },
             {
               "runs": 200,
               "events": 40800,
-              "ms": 3.4917920000007143,
+              "ms": 3.492,
               "bytes": 36810
             }
           ],
-          "afterBigMs": 3.771375000000262,
-          "beforeBigMs": 3.303749999999127,
+          "afterBigMs": 3.771,
+          "beforeBigMs": 3.304,
           "dbBefore": 25181832,
           "dbAfterPrune": 29779656,
           "dbAfterVacuum": 19849792,
@@ -3286,14 +3286,14 @@
             "ok": true,
             "runsDeleted": 151,
             "eventsDeleted": 30804,
-            "ms": 47.079167000000325,
+            "ms": 47.079,
             "db": 21016576,
             "wal": 8730312,
             "shm": 32768,
             "total": 29779656
           }
         },
-        "durationMs": 2652.3462499999987
+        "durationMs": 2652.346
       }
     },
     {
@@ -3488,11 +3488,11 @@
           "events": 12008,
           "nodes": 550,
           "edges": 549,
-          "parseMs": 15.076150000008056,
-          "ingestMs": 111.65826599992215,
-          "flushMs": 0.21533400000043912,
-          "flowMs": 0.6621249999989232,
-          "layoutMs": 5.861832999999024,
+          "parseMs": 15.076,
+          "ingestMs": 111.658,
+          "flushMs": 0.215,
+          "flowMs": 0.662,
+          "layoutMs": 5.862,
           "heapBytes": 27261672
         },
         "viewerSweeps": {
@@ -3500,56 +3500,56 @@
             {
               "events": 1545,
               "nodes": 233,
-              "parseMs": 2.4607810000597965,
-              "ingestMs": 9.133704999982001,
-              "flowMs": 0.238999999997759,
-              "layoutMs": 0.6019169999999576,
-              "totalMs": 12.435403000039514,
-              "perEventUs": 7.50452168287495,
+              "parseMs": 2.461,
+              "ingestMs": 9.134,
+              "flowMs": 0.239,
+              "layoutMs": 0.602,
+              "totalMs": 12.435,
+              "perEventUs": 7.505,
               "heapBytes": 31061576
             },
             {
               "events": 3021,
               "nodes": 264,
-              "parseMs": 3.9044550000544405,
-              "ingestMs": 13.237678000012238,
-              "flowMs": 0.22912500000165892,
-              "layoutMs": 0.8159579999992275,
-              "totalMs": 18.187216000067565,
-              "perEventUs": 5.674324064901251,
+              "parseMs": 3.904,
+              "ingestMs": 13.238,
+              "flowMs": 0.229,
+              "layoutMs": 0.816,
+              "totalMs": 18.187,
+              "perEventUs": 5.674,
               "heapBytes": -4677240
             },
             {
               "events": 6038,
               "nodes": 327,
-              "parseMs": 7.421556999852328,
-              "ingestMs": 26.99931600011405,
-              "flowMs": 0.3069580000010319,
-              "layoutMs": 1.6108749999984866,
-              "totalMs": 36.338705999965896,
-              "perEventUs": 5.700707684658227,
+              "parseMs": 7.422,
+              "ingestMs": 26.999,
+              "flowMs": 0.307,
+              "layoutMs": 1.611,
+              "totalMs": 36.339,
+              "perEventUs": 5.701,
               "heapBytes": 13957944
             },
             {
               "events": 12006,
               "nodes": 450,
-              "parseMs": 14.753642000017862,
-              "ingestMs": 67.41974600023241,
-              "flowMs": 0.3742500000007567,
-              "layoutMs": 4.3287080000009155,
-              "totalMs": 86.87634600025194,
-              "perEventUs": 6.844360153277551,
+              "parseMs": 14.754,
+              "ingestMs": 67.42,
+              "flowMs": 0.374,
+              "layoutMs": 4.329,
+              "totalMs": 86.876,
+              "perEventUs": 6.844,
               "heapBytes": 9395168
             },
             {
               "events": 24010,
               "nodes": 701,
-              "parseMs": 29.82787700042536,
-              "ingestMs": 199.4748479998707,
-              "flowMs": 0.5763330000008864,
-              "layoutMs": 11.247541999997338,
-              "totalMs": 241.12660000029427,
-              "perEventUs": 9.55030091629721,
+              "parseMs": 29.828,
+              "ingestMs": 199.475,
+              "flowMs": 0.576,
+              "layoutMs": 11.248,
+              "totalMs": 241.127,
+              "perEventUs": 9.55,
               "heapBytes": 56073624
             }
           ],
@@ -3557,106 +3557,106 @@
             {
               "events": 2003,
               "nodes": 269,
-              "parseMs": 2.8192979998420924,
-              "ingestMs": 15.988456000100996,
-              "flowMs": 0.16374999999970896,
-              "layoutMs": 1.4662499999976717,
-              "totalMs": 20.43775399994047,
-              "perEventUs": 9.389792311504287,
+              "parseMs": 2.819,
+              "ingestMs": 15.988,
+              "flowMs": 0.164,
+              "layoutMs": 1.466,
+              "totalMs": 20.438,
+              "perEventUs": 9.39,
               "heapBytes": -48855112
             },
             {
               "events": 2411,
               "nodes": 401,
-              "parseMs": 3.7068220000910514,
-              "ingestMs": 32.84068599989769,
-              "flowMs": 0.2909589999981108,
-              "layoutMs": 2.627666999997018,
-              "totalMs": 39.46613399998387,
-              "perEventUs": 15.158651182077453,
+              "parseMs": 3.707,
+              "ingestMs": 32.841,
+              "flowMs": 0.291,
+              "layoutMs": 2.628,
+              "totalMs": 39.466,
+              "perEventUs": 15.159,
               "heapBytes": 34485320
             },
             {
               "events": 4808,
               "nodes": 800,
-              "parseMs": 8.16508699985934,
-              "ingestMs": 207.6445170001898,
-              "flowMs": 0.47258399999918765,
-              "layoutMs": 10.752917000001617,
-              "totalMs": 227.03510500004995,
-              "perEventUs": 44.88552495841289,
+              "parseMs": 8.165,
+              "ingestMs": 207.645,
+              "flowMs": 0.473,
+              "layoutMs": 10.753,
+              "totalMs": 227.035,
+              "perEventUs": 44.886,
               "heapBytes": -29993016
             },
             {
               "events": 9610,
               "nodes": 1604,
-              "parseMs": 18.82104500008063,
-              "ingestMs": 1298.9415269999554,
-              "flowMs": 0.900459000004048,
-              "layoutMs": 44.09575000000041,
-              "totalMs": 1362.7587810000405,
-              "perEventUs": 137.12409698231383,
+              "parseMs": 18.821,
+              "ingestMs": 1298.942,
+              "flowMs": 0.9,
+              "layoutMs": 44.096,
+              "totalMs": 1362.759,
+              "perEventUs": 137.124,
               "heapBytes": -9444248
             },
             {
               "events": 19205,
               "nodes": 3203,
-              "parseMs": 42.53443499963032,
-              "ingestMs": 6251.381590000208,
-              "flowMs": 1.6529579999987618,
-              "layoutMs": 188.29870900000242,
-              "totalMs": 6483.86769199984,
-              "perEventUs": 327.72278182764063,
+              "parseMs": 42.534,
+              "ingestMs": 6251.382,
+              "flowMs": 1.653,
+              "layoutMs": 188.299,
+              "totalMs": 6483.868,
+              "perEventUs": 327.723,
               "heapBytes": 69222088
             }
           ],
           "appendPoints": [
             {
               "nodes": 300,
-              "ms": 16.01545900000201,
-              "perNodeUs": 53.384863333340036
+              "ms": 16.015,
+              "perNodeUs": 53.385
             },
             {
               "nodes": 438,
-              "ms": 26.211291999999958,
-              "perNodeUs": 59.84313242009122
+              "ms": 26.211,
+              "perNodeUs": 59.843
             },
             {
               "nodes": 880,
-              "ms": 88.72204200000124,
-              "perNodeUs": 100.82050227272867
+              "ms": 88.722,
+              "perNodeUs": 100.821
             },
             {
               "nodes": 1763,
-              "ms": 388.93645899999683,
-              "perNodeUs": 220.61058366420693
+              "ms": 388.936,
+              "perNodeUs": 220.611
             }
           ],
           "chainPoints": [
             {
               "depth": 500,
-              "ms": 7.578666000001249
+              "ms": 7.579
             },
             {
               "depth": 1000,
-              "ms": 34.75570800000423
+              "ms": 34.756
             },
             {
               "depth": 2000,
-              "ms": 134.62020800000028
+              "ms": 134.62
             },
             {
               "depth": 4000,
-              "ms": 569.2415829999954
+              "ms": 569.242
             },
             {
               "depth": 6000,
-              "ms": 1358.8191250000018,
+              "ms": 1358.819,
               "threw": "RangeError"
             }
           ]
         },
-        "durationMs": 14218.362915999998
+        "durationMs": 14218.363
       }
     },
     {
@@ -3745,7 +3745,7 @@
       "findings": [],
       "data": {
         "longrun": {
-          "minutes": 3.7542,
+          "minutes": 3.754,
           "gapSeconds": 75,
           "gapCount": 3,
           "events": 1600,
@@ -3760,7 +3760,7 @@
               "attachedAfter": true,
               "storedAfter": 402,
               "rss": 0,
-              "lagMs": 31.99474999999802
+              "lagMs": 31.995
             },
             {
               "phase": "after 75s idle",
@@ -3774,7 +3774,7 @@
               "attachedAfter": true,
               "storedAfter": 802,
               "rss": 101826560,
-              "lagMs": 45.22704200001317
+              "lagMs": 45.227
             },
             {
               "phase": "after 75s idle",
@@ -3788,7 +3788,7 @@
               "attachedAfter": true,
               "storedAfter": 1202,
               "rss": 93126656,
-              "lagMs": 50.503708000003826
+              "lagMs": 50.504
             },
             {
               "phase": "after 75s idle",
@@ -3802,14 +3802,14 @@
               "attachedAfter": true,
               "storedAfter": 1602,
               "rss": 91717632,
-              "lagMs": 49.27466599998297
+              "lagMs": 49.275
             }
           ],
           "serverLogs": [
             "app attached: soak"
           ]
         },
-        "durationMs": 225505.826125
+        "durationMs": 225505.826
       }
     }
   ]

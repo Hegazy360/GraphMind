@@ -113,7 +113,7 @@ describe('stats', () => {
         output: null,
         durationMs: 100,
         status: 'ok',
-        usage: { inputTokens: 1_000_000, outputTokens: 1_000_000 },
+        usage: { inputTokens: 1e6, outputTokens: 1e6 },
       }),
       ev('run.finished', { status: 'ok' }, { ts: 6000 }),
     ]);

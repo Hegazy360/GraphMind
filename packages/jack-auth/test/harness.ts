@@ -105,7 +105,7 @@ async function createIdp(controls: IdpControls) {
       token_type: 'Bearer',
       expires_in: controls.expiresIn,
       refresh_token: `rt:${rec.sub}:0`,
-      id_token: await sign(rec.sub, 'jack-client', { nonce, name: rec.sub === 'usera' ? 'User A' : rec.sub, email: `${rec.sub}@idp.test` }),
+      id_token: await sign(rec.sub, 'jack-client', { nonce, name: rec.sub === 'usera' ? 'User A' : rec.sub }),
     });
   });
   return app;

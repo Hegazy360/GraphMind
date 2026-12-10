@@ -244,12 +244,12 @@ export class LinkProvider {
   /** The URL to send the user's browser to. */
   start(requestId: string, returnUrl: string, scopes: string[]): string {
     const iat = Math.floor(this.now() / 1000);
-    const token = signHs256(
+    const signed = signHs256(
       { typ: LINK_TYP.request, iss: this.issuer, aud: this.audience, jti: requestId, return: returnUrl, scope: scopes.join(' '), iat, exp: iat + LINK_REQUEST_TTL_S },
       this.settings.secret,
     );
     const u = new URL(this.settings.linkUrl);
-    u.searchParams.set('request', token);
+    u.searchParams.set('request', signed);
     return u.href;
   }
 
@@ -271,11 +271,11 @@ export class LinkProvider {
   /** The per-call header: fresh, 60 s, single-use on the receiving side. */
   assertionHeaders(sub: string, scopes: readonly string[], grantId: string): Record<string, string> {
     const iat = Math.floor(this.now() / 1000);
-    const token = signHs256(
+    const signed = signHs256(
       { typ: LINK_TYP.assertion, iss: this.issuer, aud: this.audience, sub, grant_id: grantId, scope: scopes.join(' '), jti: randomToken(12), iat, exp: iat + ASSERTION_TTL_S },
       this.settings.secret,
     );
-    return { 'jack-assertion': token };
+    return { 'jack-assertion': signed };
   }
 }
 

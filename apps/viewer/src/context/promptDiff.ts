@@ -24,7 +24,7 @@ export interface EditOp {
 }
 
 /** Most (2d+3)-sized snapshots Myers may keep before giving up (~16 MB of Int32). */
-const DEFAULT_BUDGET = 4_000_000;
+const DEFAULT_BUDGET = 4e6;
 
 /**
  * Shortest edit script from `a` to `b`. `approximate` is set when the budget

@@ -27,7 +27,7 @@ function valid(type: EventType, payload: unknown): boolean {
   return parseEnvelope({ gm: PROTOCOL_VERSION, seq: 1, ts: 1, runId: 'r', type, payload }).kind === 'ok';
 }
 
-function keyed(prefix: string, count: number, value: unknown = 1): Json {
+function makeFields(prefix: string, count: number, value: unknown = 1): Json {
   const out: Json = {};
   for (let i = 0; i < count; i += 1) out[`${prefix}${i}`] = value;
   return out;
@@ -39,28 +39,28 @@ describe('rule A: the key cap', () => {
   const big = 'b'.repeat(600_000);
 
   it('keeps the first 256 keys of a field object and records how many were dropped', () => {
-    const result = serializePayload({ nodeId: 'n', durationMs: 1, status: 'ok', output: { ...keyed('k', 300), body: big } });
+    const result = serializePayload({ nodeId: 'n', durationMs: 1, status: 'ok', output: { ...makeFields('k', 300), body: big } });
     const output = (result.payload as Json)['output'] as Json;
     const keys = Object.keys(output);
-    expect(keys.slice(0, MAX_SHRINK_KEYS)).toEqual(Object.keys(keyed('k', 256)));
+    expect(keys.slice(0, MAX_SHRINK_KEYS)).toEqual(Object.keys(makeFields('k', 256)));
     expect(keys.slice(MAX_SHRINK_KEYS)).toEqual(['__graphmindTruncated', 'bytes', 'preview', 'keysDropped']);
     expect(output['keysDropped']).toBe(45); // k256..k299 and body
     expect(output['body']).toBeUndefined();
   });
 
   it('an object of exactly 256 keys is not capped; 257 drops one', () => {
-    const exact = serializePayload({ nodeId: 'n', output: { inner: keyed('e', 256), body: big } });
-    expect(((exact.payload as Json)['output'] as Json)['inner']).toEqual(keyed('e', 256));
-    const over = serializePayload({ nodeId: 'n', output: { inner: keyed('e', 257), body: big } });
+    const exact = serializePayload({ nodeId: 'n', output: { inner: makeFields('e', 256), body: big } });
+    expect(((exact.payload as Json)['output'] as Json)['inner']).toEqual(makeFields('e', 256));
+    const over = serializePayload({ nodeId: 'n', output: { inner: makeFields('e', 257), body: big } });
     expect(((over.payload as Json)['output'] as Json)['inner']).toEqual({
-      ...keyed('e', 256),
+      ...makeFields('e', 256),
       __graphmindTruncated: true,
       keysDropped: 1,
     });
   });
 
   it('caps at any depth, with only __graphmindTruncated and keysDropped below the top', () => {
-    const result = serializePayload({ output: { a: { b: { c: keyed('x', 1000) } }, body: big } });
+    const result = serializePayload({ output: { a: { b: { c: makeFields('x', 1000) } }, body: big } });
     const c = (((((result.payload as Json)['output'] as Json)['a'] as Json)['b'] as Json)['c']) as Json;
     expect(Object.keys(c)).toHaveLength(258);
     expect(c['__graphmindTruncated']).toBe(true);
@@ -98,11 +98,11 @@ describe('rule A: the key cap', () => {
   });
 
   it('the field trim is gated by MAX_TRIM_FIELDS (4,096), not MAX_SHRINK_KEYS: 257 small fields survive', () => {
-    const payload = { ...keyed('s', 300), giant: big };
+    const payload = { ...makeFields('s', 300), giant: big };
     expect((serializePayload(payload).payload as Json)['fields']).toEqual(['giant']);
     expect((serializePayload(payload).payload as Json)['s0']).toBe(payload['s0' as keyof typeof payload]);
     // ...and above 4,096 top-level fields the trim is not attempted (untyped -> whole marker).
-    const huge = { ...keyed('s', 4097), giant: big };
+    const huge = { ...makeFields('s', 4097), giant: big };
     expect(serializePayload(huge).payload).toEqual({
       __graphmindTruncated: true,
       bytes: utf8ByteLength(JSON.stringify(huge)),
@@ -112,7 +112,7 @@ describe('rule A: the key cap', () => {
 });
 
 describe('rule B: the optional type', () => {
-  const medium = keyed('f', 300, 'm'.repeat(3000));
+  const medium = makeFields('f', 300, 'm'.repeat(3000));
 
   it('without a type, or with a type the schema does not know, the tiers are unchanged', () => {
     const payload = { nodeId: 'n', durationMs: 1, status: 'ok', ...medium };
@@ -136,7 +136,7 @@ describe('rule B: the optional type', () => {
 describe('rule C: the skeleton', () => {
   it('replaces the whole-payload marker for a known type: required fields, plus optional scalars, in schema order', () => {
     const payload = {
-      ...keyed('f', 300, 'm'.repeat(3000)),
+      ...makeFields('f', 300, 'm'.repeat(3000)),
       status: 'ok',
       durationMs: 2,
       heldMs: 1.5,
@@ -160,7 +160,7 @@ describe('rule C: the skeleton', () => {
       'fields',
     ]);
     // usage is an optional OBJECT: dropped and listed.
-    expect(out['fields']).toEqual([...Object.keys(keyed('f', 300)), 'usage']);
+    expect(out['fields']).toEqual([...Object.keys(makeFields('f', 300)), 'usage']);
     expect(out['output']).toBe('short text');
     expect(out['bytes']).toBe(utf8ByteLength(JSON.stringify(payload)));
     expect(out['preview']).toBe(JSON.stringify(payload).slice(0, PREVIEW_CHARS));
@@ -182,7 +182,7 @@ describe('rule C: the skeleton', () => {
   });
 
   it('verbatim: a short string, a number, an empty array or an exact planned object is not listed in fields', () => {
-    const pad = keyed('p', 300, 'z'.repeat(2000));
+    const pad = makeFields('p', 300, 'z'.repeat(2000));
     const exactSdk = serializePayload({ ...pad, app: 'a'.repeat(SKELETON_CHARS), sdk: { name: 'ai', version: '1' } }, MAX_PAYLOAD_BYTES, 'run.started');
     expect((exactSdk.payload as Json)['fields']).toEqual(Object.keys(pad));
     expect((exactSdk.payload as Json)['app']).toBe('a'.repeat(SKELETON_CHARS));
@@ -234,13 +234,13 @@ describe('rule C: the skeleton', () => {
   });
 
   it('an event that was not valid to begin with still gets the whole-payload marker', () => {
-    const payload = { nodeId: 'n', durationMs: -1, status: 'ok', blob: 'x'.repeat(600_000), ...keyed('f', 300) };
+    const payload = { nodeId: 'n', durationMs: -1, status: 'ok', blob: 'x'.repeat(600_000), ...makeFields('f', 300) };
     const result = serializePayload(payload, MAX_PAYLOAD_BYTES, 'node.finished');
     expect(Object.keys(result.payload as Json)).toEqual(['__graphmindTruncated', 'bytes', 'preview']);
   });
 
   it('a non-plain value in a required field becomes the omitted marker (and fails validation honestly)', () => {
-    const payload = { ...keyed('f', 300, 'y'.repeat(2000)), nodeId: 'n', error: 'not an object' };
+    const payload = { ...makeFields('f', 300, 'y'.repeat(2000)), nodeId: 'n', error: 'not an object' };
     const result = serializePayload(payload, MAX_PAYLOAD_BYTES, 'node.error');
     // "not an object" is a string, so it stays a string, the skeleton is invalid, and the marker wins.
     expect(Object.keys(result.payload as Json)).toEqual(['__graphmindTruncated', 'bytes', 'preview']);
@@ -264,8 +264,8 @@ describe('rule C: the skeleton', () => {
         fc.integer({ min: 0, max: 3000 }),
         fc.integer({ min: 4096, max: 700_000 }),
         fc.boolean(),
-        (u, messageLength, extraKeys, maxBytes, extrasFirst) => {
-          const extras = keyed('x', extraKeys, u.repeat(20));
+        (u, messageLength, extraCount, maxBytes, extrasFirst) => {
+          const extras = makeFields('x', extraCount, u.repeat(20));
           const own = { name: u.repeat(300), message: u.repeat(messageLength) };
           const payload = { nodeId: u.repeat(500), error: extrasFirst ? { ...extras, ...own } : { ...own, ...extras } };
           const result = serializePayload(payload, maxBytes, 'node.error');
@@ -397,7 +397,7 @@ describe('field sizing from the payload JSON (topLevelSpans)', () => {
 describe('every known event type has a skeleton', () => {
   it('so the whole-payload marker is never the answer for a valid event', () => {
     for (const type of EVENT_TYPES) {
-      const huge = { ...keyed('f', 400, 'h'.repeat(3000)) };
+      const huge = { ...makeFields('f', 400, 'h'.repeat(3000)) };
       const base: Record<EventType, Json> = {
         'run.started': { app: 'a', sdk: { name: 'n', version: 'v' } },
         'run.finished': { status: 'ok' },

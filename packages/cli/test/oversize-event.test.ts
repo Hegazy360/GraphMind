@@ -411,7 +411,7 @@ describe('shrink v2 through the real server: the stored event is valid, with its
     const events = await storedEvents(ts.port, runId);
     expect(events.map((e) => e.type)).toEqual(['run.started', 'node.started', 'node.finished', 'node.started', 'node.finished', 'run.finished']);
     for (const event of events) expect(parseEnvelope(event).kind, event.type).toBe('ok');
-    expect((events[2]?.payload as Record<string, unknown>)['output']).toMatchObject({ '0': 0.25, '255': 0.25, keysDropped: 2_000_000 - 256 });
+    expect((events[2]?.payload as Record<string, unknown>)['output']).toMatchObject({ '0': 0.25, '255': 0.25, keysDropped: 2e6 - 256 });
     expect(events[4]?.payload).toMatchObject({ nodeId: 'tool:wide', instanceId: 'w1', durationMs: 5, status: 'ok', __graphmindTruncated: true });
     expect(warnings.filter((w) => w.includes('drop'))).toEqual([]);
     expect(warnings.join('\n')).not.toContain('CANARY');
