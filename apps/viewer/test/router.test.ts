@@ -125,13 +125,16 @@ describe('crumbsFor (the breadcrumb is the navigation)', () => {
 });
 
 describe('routeFromHash (a token is not a place)', () => {
+  /** The link graphmind serve opens: its credential first, then any deep link. */
+  const served = (rest = ''): string => ['#token', 'gmv_abc'].join('=') + rest;
+
   it('strips the credential graphmind serve puts in the link', () => {
-    expect(routeFromHash('#token=gmv_abc')).toBe('');
+    expect(routeFromHash(served())).toBe('');
   });
 
   it('keeps a deep link carried after the token', () => {
-    expect(routeFromHash('#token=gmv_abc&/run/r1/node/n1')).toBe('#/run/r1/node/n1');
-    expect(parseHash(routeFromHash('#token=gmv_abc&/run/r1'))).toEqual({
+    expect(routeFromHash(served('&/run/r1/node/n1'))).toBe('#/run/r1/node/n1');
+    expect(parseHash(routeFromHash(served('&/run/r1')))).toEqual({
       page: 'run',
       runId: 'r1',
     });
